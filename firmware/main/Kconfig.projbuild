@@ -1,0 +1,31 @@
+# This file is part of the DSTouch wireless extension module firmware.
+#
+# Copyright (C) 2026 Shenzhen DreamSource Exploration Technology Co., Ltd.
+#
+# This code is the property of Shenzhen DreamSource Exploration Technology Co., Ltd.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# We reserve the right to modify this code for improvements,
+# bug fixes, and security enhancements.
+# We are not liable for any use of this code.
+
+menu "Example Configuration"
+
+    config EXAMPLE_IPV4
+        bool "IPV4"
+        default y
+
+    config EXAMPLE_IPV6
+        bool "IPV6"
+        default n
+        select EXAMPLE_CONNECT_IPV6
+
+    config EXAMPLE_PORT
+        int "Port"
+        range 0 65535
+        default 3333
+        help
+            Local port the example server will listen on.
+
+endmenu

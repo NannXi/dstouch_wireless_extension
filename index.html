@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="璞石示波器（DSTouch）无线扩展项目指南：了解项目组成，按配网、烧录、上位机开发和实体控制器等需求查找文档与示例。">
+  <title>璞石示波器（DSTouch）无线扩展 · 项目指南</title>
+  <style>
+    :root { --ink:#182631; --muted:#5e6c76; --line:#dce2e5; --paper:#f5f6f4; --white:#fff; --accent:#bd4b24; --soft:#fcf0e9; --blue:#245f7a; --green:#346b54; --radius:16px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:92px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; font-size:15px; line-height:1.75; }
+    a { color:inherit; text-decoration:none; }
+    button,input { font:inherit; }
+    button,a,input { -webkit-tap-highlight-color:transparent; }
+    button { cursor:pointer; }
+    a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
+    [hidden] { display:none !important; }
+    img { display:block; max-width:100%; height:auto; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2,h3 { line-height:1.3; }
+    .container { width:min(1192px,calc(100% - 64px)); margin-inline:auto; }
+    .skip-link { position:fixed; top:-100px; left:20px; padding:12px 18px; background:var(--ink); color:white; z-index:10; }
+    .skip-link:focus { top:12px; }
+    .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--line); background:rgba(245,246,244,.97); }
+    .topbar-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:16px; font-size:18px; font-weight:750; white-space:nowrap; }
+    .brand-logo { display:block; width:160px; height:auto; flex-shrink:0; }
+    .brand-copy { padding-left:16px; border-left:1px solid #b7c0c5; }
+    .brand-title { display:block; line-height:1.4; }
+    .brand small { display:block; margin-top:4px; font-size:12px; color:var(--muted); font-weight:500; letter-spacing:.6px; }
+    nav { display:flex; align-items:center; gap:28px; font-size:13px; }
+    nav a:hover { color:var(--accent); }
+    .nav-file { padding:7px 13px; border:1px solid #bdc8cd; border-radius:7px; }
+    .hero { padding:66px 0 52px; display:grid; grid-template-columns:.95fr 1.05fr; gap:56px; align-items:center; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--accent); font-size:11px; font-weight:750; letter-spacing:2px; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:20px; height:2px; background:currentColor; }
+    h1 { margin:22px 0; font-size:clamp(36px,4.1vw,55px); font-weight:750; letter-spacing:-1.9px; line-height:1.22; }
+    h1 span { color:var(--accent); }
+    .hero-description { color:var(--muted); max-width:460px; font-size:16px; line-height:1.95; }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:22px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:24px; padding:12px 20px; border:1px solid var(--ink); border-radius:7px; background:var(--ink); color:white; font-size:14px; font-weight:650; }
+    .button:hover { background:#304653; }
+    .text-link { color:var(--muted); font-size:13px; border-bottom:1px solid #a9b7bd; }
+    .product-figure { margin:0; padding:15px; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 16px 35px #20344109; }
+    .figure-top { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:1px 3px 13px; font-family:Consolas,monospace; font-size:11px; color:var(--muted); letter-spacing:.8px; }
+    .figure-top span:first-child::before { content:""; display:inline-block; width:6px; height:6px; margin-right:7px; border-radius:50%; background:var(--green); }
+    .product-figure img { border-radius:8px; width:100%; aspect-ratio:3160/1900; object-fit:cover; }
+    figcaption { display:flex; justify-content:space-between; gap:15px; align-items:center; padding:14px 4px 0; font-size:12px; color:var(--muted); }
+    figcaption strong { color:var(--ink); font-weight:600; }
+    .overview-strip { display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr; align-items:center; gap:12px; padding:24px 30px; background:#e9edeb; border-radius:12px; }
+    .overview-part { display:flex; align-items:flex-start; gap:12px; }
+    .part-number { font-family:Consolas,monospace; font-size:12px; color:var(--green); margin-top:3px; }
+    .overview-part h2 { font-size:15px; margin-bottom:5px; }
+    .overview-part p { color:var(--muted); font-size:12px; }
+    .connector { font-size:20px; text-align:center; color:#748d80; }
+    .section { padding-top:76px; }
+    .section-header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:28px; }
+    .section-kicker { font-family:Consolas,monospace; font-size:11px; color:var(--accent); letter-spacing:2px; margin-bottom:10px; }
+    h2 { font-size:29px; font-weight:700; letter-spacing:-.6px; }
+    .section-description { color:var(--muted); font-size:13px; margin-top:12px; }
+    .directory-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:white; border-radius:var(--radius); overflow:hidden; }
+    .directory-item { padding:25px 24px; position:relative; }
+    .directory-item + .directory-item { border-left:1px solid var(--line); }
+    .folder-icon { width:29px; height:24px; color:var(--accent); margin-bottom:18px; }
+    .directory-path { font-family:Consolas,monospace; font-size:19px; font-weight:650; margin-bottom:8px; }
+    .directory-item h3 { font-size:14px; margin-bottom:9px; }
+    .directory-item p { font-size:12px; color:var(--muted); min-height:63px; }
+    .directory-item a { display:inline-flex; margin-top:16px; font-size:12px; font-weight:650; color:var(--blue); border-bottom:1px solid transparent; }
+    .directory-item a:hover { border-bottom-color:currentColor; }
+    .directory-footnote { margin-top:13px; font-size:12px; color:var(--muted); }
+    .catalog-section { padding-bottom:8px; }
+    .catalog-section .section-header { margin-bottom:23px; }
+    .catalog-top-note { max-width:270px; font-size:12px; color:var(--muted); text-align:right; }
+    .search-box { display:flex; align-items:center; gap:13px; padding:0 19px; background:white; border:1px solid #afbdc4; border-radius:10px; }
+    .search-box:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px #245f7a10; }
+    .search-box svg { width:21px; height:21px; flex-shrink:0; color:var(--muted); }
+    .search-box input { min-width:0; flex:1; height:60px; border:0; outline:none; background:transparent; color:var(--ink); font-size:15px; }
+    .search-box input:focus-visible { outline:none; }
+    .search-box input::placeholder { color:#7a878f; }
+    .search-box button { border:0; background:transparent; color:var(--blue); padding:7px 0 7px 12px; font-size:12px; }
+    .search-examples { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:12px 0 23px; font-size:12px; color:var(--muted); }
+    .search-examples button { border:0; border-radius:4px; background:#e8ecea; padding:4px 10px; color:#40594b; font-size:12px; }
+    .search-examples button:hover { background:#d8e3dc; }
+    .catalog-layout { display:grid; grid-template-columns:173px minmax(0,1fr); gap:25px; align-items:start; }
+    .filter-list { display:flex; flex-direction:column; gap:7px; position:sticky; top:99px; }
+    .filter-list button { display:flex; justify-content:space-between; align-items:center; text-align:left; border:1px solid transparent; padding:10px 12px; border-radius:7px; background:transparent; color:var(--muted); font-size:13px; }
+    .filter-list button:hover { background:#e8ecea; }
+    .filter-list button[aria-pressed="true"] { color:var(--ink); font-weight:650; background:white; border-color:var(--line); box-shadow:0 2px 5px #20344104; }
+    .filter-list button[aria-pressed="true"]::after { content:"↗"; color:var(--accent); }
+    .filter-caption { padding:16px 12px 0; margin-top:10px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); line-height:1.9; }
+    .results-line { display:flex; justify-content:space-between; gap:15px; color:var(--muted); font-size:11px; margin:0 0 13px; }
+    .document-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .document-card { display:flex; flex-direction:column; position:relative; background:var(--white); border:1px solid var(--line); border-radius:11px; padding:22px; transition:border-color .16s,box-shadow .16s; min-width:0; }
+    .document-card:hover { border-color:#93a6b1; box-shadow:0 6px 14px #20344108; }
+    .card-meta { display:flex; align-items:center; gap:9px; flex-wrap:wrap; font-size:10px; line-height:1.4; margin-bottom:14px; letter-spacing:.4px; }
+    .tag { display:inline-block; color:var(--blue); background:#edf3f6; border-radius:4px; padding:4px 7px; }
+    .tag-green { color:var(--green); background:#eef4ef; }
+    .tag-orange { color:#9b4824; background:var(--soft); }
+    .tag-neutral { color:var(--muted); background:#f1f3f3; }
+    .card-meta .status { color:#9b4824; font-size:10px; }
+    .document-card h3 { font-size:18px; margin-bottom:10px; letter-spacing:-.2px; }
+    .document-card h3 a::after { content:""; position:absolute; inset:0; border-radius:11px; }
+    .document-card h3 a:focus-visible { outline:none; }
+    .document-card:focus-within { outline:3px solid var(--blue); outline-offset:3px; }
+    .document-card p { color:var(--muted); font-size:13px; line-height:1.8; margin-bottom:15px; }
+    .card-topics { color:#466256; font-size:11px; margin-bottom:18px; }
+    .card-file { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid #edf0f1; color:#71818b; font-size:10px; line-height:1.6; }
+    .card-file code { font-family:Consolas,"Microsoft YaHei",monospace; overflow-wrap:anywhere; }
+    .card-file span { color:var(--accent); font-size:17px; }
+    .empty-state { padding:45px 24px; text-align:center; background:white; border:1px dashed #b7c4ca; border-radius:12px; }
+    .empty-state p { color:var(--muted); font-size:13px; margin:10px 0 20px; }
+    .empty-state button { border:1px solid var(--line); border-radius:6px; background:var(--paper); padding:8px 16px; color:var(--ink); }
+    .routes { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .route { padding:25px 0; border-top:2px solid #bdc9ce; }
+    .route:first-child { border-top-color:var(--accent); }
+    .route-label { color:var(--muted); font-size:11px; letter-spacing:1px; margin-bottom:11px; }
+    .route h3 { font-size:19px; margin-bottom:12px; }
+    .route > p { font-size:13px; color:var(--muted); min-height:47px; }
+    .reading-order { list-style:none; margin:21px 0 0; padding:0; counter-reset:reading; }
+    .reading-order li { counter-increment:reading; display:flex; align-items:baseline; gap:10px; margin-bottom:12px; font-size:12px; }
+    .reading-order li::before { content:counter(reading,decimal-leading-zero); font:11px Consolas,monospace; color:var(--accent); }
+    .reading-order a { border-bottom:1px solid #c2cdd1; }
+    .reading-order a:hover { color:var(--accent); }
+    .route-note { font-size:11px !important; color:var(--muted); margin-top:21px; padding-top:14px; border-top:1px solid var(--line); }
+    .before-start { display:grid; grid-template-columns:210px 1fr; gap:32px; margin-top:45px; padding:27px 30px; background:#e9edeb; border-radius:12px; }
+    .before-start h2 { font-size:19px; margin:4px 0 8px; }
+    .before-start > div > p { font-size:11px; color:var(--muted); }
+    .before-start ul { display:grid; grid-template-columns:1fr 1fr; gap:15px 28px; list-style:none; margin:0; padding:0; }
+    .before-start li { font-size:12px; color:var(--muted); }
+    .before-start strong { display:block; color:var(--ink); font-size:13px; margin-bottom:4px; }
+    .before-start a { text-decoration:underline; text-underline-offset:3px; }
+    footer { padding:36px 0 25px; margin-top:54px; border-top:1px solid var(--line); }
+    .footer-main { display:flex; align-items:baseline; justify-content:space-between; gap:24px; }
+    .footer-title { font-size:15px; font-weight:700; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:22px; font-size:12px; color:var(--muted); }
+    .footer-note { margin-top:13px; font-size:11px; color:var(--muted); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+    @media (min-width:1600px) { .hero { padding-top:80px; padding-bottom:66px; } }
+    @media (max-width:1000px) {
+      html { scroll-padding-top:150px; }
+      .topbar-inner { flex-wrap:wrap; gap:16px; padding:12px 0; }
+      .hero { gap:30px; } h1 { font-size:43px; } .hero-description { font-size:14px; }
+      .directory-grid { grid-template-columns:repeat(2,1fr); } .directory-item:nth-child(3) { border-left:0; } .directory-item:nth-child(n+3) { border-top:1px solid var(--line); }
+      .directory-item p { min-height:auto; } .catalog-layout { grid-template-columns:145px minmax(0,1fr); gap:18px; }
+      .document-card { padding:19px; } .before-start { grid-template-columns:170px 1fr; gap:20px; }
+    }
+    @media (max-width:760px) {
+      html { scroll-padding-top:115px; } .container { width:calc(100% - 36px); }
+      .topbar-inner { min-height:67px; flex-wrap:wrap; gap:8px; padding:13px 0 10px; }
+      .brand { gap:12px; font-size:16px; } .brand small { font-size:11px; } .brand-logo { width:120px; } .brand-copy { padding-left:12px; }
+      nav { width:100%; justify-content:space-between; gap:15px; font-size:12px; } .nav-file { padding:3px 9px; }
+      .hero { grid-template-columns:1fr; padding:36px 0 28px; gap:30px; } h1 { font-size:42px; letter-spacing:-1.3px; margin:17px 0; }
+      .hero-description { max-width:none; font-size:14px; } .hero-actions { margin-top:21px; } .product-figure { padding:12px; }
+      .overview-strip { grid-template-columns:1fr; padding:23px; gap:16px; } .connector { display:none; } .overview-part { gap:14px; }
+      .section { padding-top:48px; } h2 { font-size:25px; } .section-header { align-items:flex-start; flex-direction:column; gap:12px; }
+      .catalog-top-note { text-align:left; max-width:none; } .directory-item { padding:20px 16px; } .directory-path { font-size:17px; }
+      .catalog-layout { grid-template-columns:1fr; gap:18px; } .filter-list { position:static; flex-direction:row; flex-wrap:wrap; gap:6px; }
+      .filter-list button { padding:7px 11px; font-size:12px; } .filter-list button[aria-pressed="true"]::after,.filter-caption { display:none; }
+      .document-grid { gap:12px; } .document-card { padding:17px; } .document-card h3 { font-size:16px; } .document-card p { font-size:12px; }
+      .search-box { padding:0 13px; gap:9px; } .search-box input { height:55px; font-size:13px; }
+      .routes { grid-template-columns:1fr; gap:2px; } .route { padding:24px 0; } .route > p { min-height:auto; }
+      .reading-order { margin-top:16px; } .before-start { grid-template-columns:1fr; gap:20px; padding:23px; margin-top:25px; }
+      .footer-main { flex-direction:column; gap:16px; } footer { margin-top:35px; }
+    }
+    @media (max-width:440px) {
+      .brand { gap:10px; font-size:14px; } .brand-logo { width:100px; } .brand-copy { padding-left:10px; }
+      .document-grid { grid-template-columns:1fr; } .document-card { padding:20px; } .document-card h3 { font-size:18px; }
+      .directory-grid { grid-template-columns:1fr; } .directory-item + .directory-item { border-left:0; border-top:1px solid var(--line); }
+      .folder-icon { float:right; margin:3px 0 0 16px; } .directory-item a { margin-top:12px; }
+      .before-start ul { grid-template-columns:1fr; } .results-line { font-size:10px; } figcaption { font-size:11px; }
+    }
+    @media print {
+      .topbar,.hero-actions,.search-controls,.filter-list,.results-line,.skip-link { display:none; }
+      body { background:white; font-size:11px; } .container { width:100%; } .hero { padding:15px 0; }
+      .section { padding-top:25px; } .catalog-layout { display:block; } .document-card[hidden] { display:flex !important; }
+      .document-card,.route,.directory-item,.before-start { break-inside:avoid; } .product-figure { box-shadow:none; }
+      .document-grid { grid-template-columns:1fr 1fr; } h1 { font-size:32px; } h2 { font-size:23px; }
+    }
+  </style>
+  <noscript><style>.search-controls,.filter-list{display:none}.catalog-layout{display:block}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#documents">跳到文档导航</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="璞石示波器（DSTouch）无线扩展项目指南首页">
+        <!-- Company logo source: https://dreamsourcelab.cn/wp-content/uploads/2017/08/logo-retina1.png -->
+        <img class="brand-logo" src="web/html_assets/dreamsourcelab_logo.png" width="2172" height="724" alt="DreamSourceLab 公司 Logo">
+        <span class="brand-copy"><span class="brand-title">璞石示波器（DSTouch）</span><small>无线扩展 · 项目指南</small></span>
+      </a>
+      <nav aria-label="主导航"><a href="#project">项目组成</a><a href="#documents">找文档</a><a href="#reading">从哪里开始</a><a class="nav-file" href="web/reader.html?doc=README.md">README ↗</a></nav>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">璞石示波器无线扩展</div>
+        <h1 id="hero-title">认识整个项目，<br><span>找到你的起点。</span></h1>
+        <p class="hero-description">为璞石示波器增加无线连接能力：用 DSWave 查看采集波形，或开发自己的控制程序与实体按键。这里带你看懂各部分的用途，找到下一步需要的资料。</p>
+        <div class="hero-actions"><a class="button" href="#documents">按需求找文档 <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading">第一次接触？看推荐顺序 ↗</a></div>
+      </div>
+      <figure class="product-figure">
+        <div class="figure-top"><span>ESP32-C5 / WIRELESS MODULE</span><span>实物示意</span></div>
+        <img src="docs/images/01_quick_start/esp32_install.jpg" width="3160" height="1900" alt="无线扩展模块安装在璞石示波器左侧，示波器屏幕显示采集波形">
+        <figcaption><strong>左侧：无线扩展模块</strong><span>与璞石示波器配合使用</span></figcaption>
+      </figure>
+    </section>
+    <div class="overview-strip" aria-label="设备与软件各自的作用">
+      <div class="overview-part"><span class="part-number">01</span><div><h2>璞石示波器</h2><p>连接待测信号，完成参数设置与采集。</p></div></div>
+      <div class="connector" aria-hidden="true">↔</div>
+      <div class="overview-part"><span class="part-number">02</span><div><h2>无线扩展模块</h2><p>让仪器接入局域网，提供外部连接入口。</p></div></div>
+      <div class="connector" aria-hidden="true">↔</div>
+      <div class="overview-part"><span class="part-number">03</span><div><h2>电脑 / 实体控制器</h2><p>通过 DSWave 查看波形，或通过示例控制仪器。</p></div></div>
+    </div>
+
+    <section class="section" id="project" aria-labelledby="project-title">
+      <div class="section-header"><div><p class="section-kicker">01 / PROJECT MAP</p><h2 id="project-title">四个目录，各司其职。</h2><p class="section-description">先知道资料放在哪里。日常连接使用，从 docs/ 开始即可。</p></div></div>
+      <div class="directory-grid">
+        <article class="directory-item"><svg class="folder-icon" viewBox="0 0 28 23" fill="none" aria-hidden="true"><path d="M2 20V3h9l3 3h12v14H2Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h24" stroke="currentColor"/></svg><div class="directory-path">firmware/</div><h3>模块运行的固件源码</h3><p>完整 ESP-IDF 工程。需要修改无线模块功能，或自行构建固件时看这里。</p><a href="web/reader.html?doc=docs%2F02_build_and_flash.md#source-build">先看环境与构建说明 ↗</a></article>
+        <article class="directory-item"><svg class="folder-icon" viewBox="0 0 28 23" fill="none" aria-hidden="true"><path d="M2 20V3h9l3 3h12v14H2Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h24" stroke="currentColor"/></svg><div class="directory-path">hardware/</div><h3>模块的硬件设计资料</h3><p>包含 KiCad 工程、Gerber、基础 BOM 和工程本地库。工程打开方法、器件选型和装配约定见硬件指南。</p><a href="web/reader.html?doc=hardware%2FREADME.md">查看硬件资料说明 ↗</a></article>
+        <article class="directory-item"><svg class="folder-icon" viewBox="0 0 28 23" fill="none" aria-hidden="true"><path d="M2 20V3h9l3 3h12v14H2Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h24" stroke="currentColor"/></svg><div class="directory-path">examples/</div><h3>固件入口与开发示例</h3><p>01 预编译模块固件、02 实体按键控制器、03 Python 网络客户端，按目标选择。</p><a href="web/reader.html?doc=examples%2FREADME.md">查看三个示例入口 ↗</a></article>
+        <article class="directory-item"><svg class="folder-icon" viewBox="0 0 28 23" fill="none" aria-hidden="true"><path d="M2 20V3h9l3 3h12v14H2Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h24" stroke="currentColor"/></svg><div class="directory-path">docs/</div><h3>操作手册与外部协议</h3><p>解决怎么连接、怎么烧录、怎么开发的问题。protocols/ 专门解释外部网络接口。</p><a href="web/reader.html?doc=docs%2FREADME.md">查看文档总览 ↗</a></article>
+      </div>
+      <p class="directory-footnote">本项目提供无线扩展模块相关内容；DSWave 和示波器本体固件是配套使用的软件，不包含在本项目中。</p>
+    </section>
+
+    <section class="section catalog-section" id="documents" aria-labelledby="documents-title">
+      <div class="section-header"><div><p class="section-kicker">02 / FIND YOUR DOCUMENT</p><h2 id="documents-title">你想了解什么？</h2><p class="section-description">每张卡片都说明“什么时候看、能找到什么”，点击即可打开图文手册。</p></div><p class="catalog-top-note">手册直接在浏览器中阅读，包含图片、表格和章节目录，无需安装阅读器。</p></div>
+      <div class="search-controls">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6"/></svg><label class="sr-only" for="document-search">搜索文档用途、标题或路径</label><input id="document-search" type="search" placeholder="想配网、烧录、写程序，还是查 SCPI 命令？" autocomplete="off" spellcheck="false"><button id="clear-search" type="button" aria-label="清除搜索并显示全部文档" hidden>清除</button></div>
+        <div class="search-examples"><span>试试：</span><button type="button" data-query="配网">连接 Wi-Fi</button><button type="button" data-query="烧录">烧录固件</button><button type="button" data-query="按键">制作按键</button><button type="button" data-query="SCPI">查控制命令</button><button type="button" data-query="故障">遇到问题</button></div>
+      </div>
+      <div class="catalog-layout">
+        <aside class="filter-list" aria-label="按资料用途筛选">
+          <button type="button" data-category="all" aria-pressed="true">全部资料</button><button type="button" data-category="use" aria-pressed="false">连接与使用</button><button type="button" data-category="firmware" aria-pressed="false">构建与烧录</button><button type="button" data-category="develop" aria-pressed="false">二次开发</button><button type="button" data-category="project" aria-pressed="false">项目与硬件</button>
+          <p class="filter-caption">只需读与你当前目标<br>相关的资料。<br>不必从头阅读全部文档。</p>
+        </aside>
+        <div>
+          <div class="results-line"><p id="result-count" role="status" aria-live="polite" aria-atomic="true">共 14 份资料</p><span>点击卡片打开文件 ↗</span></div>
+          <div class="document-grid" id="document-grid">
+            <article class="document-card" data-categories="use" data-keywords="wifi wi-fi 无线 网络 配置 安装 连接不上 找不到 搜不到 热点 绿灯 红灯 触摸 锁屏 上传 波形 故障 排障 同步 非同步 DSWave DS4T1012 DS4T252">
+              <div class="card-meta"><span class="tag tag-green">连接与使用</span><span>第一次使用从这里开始</span></div><h3><a href="web/reader.html?doc=docs%2F01_quick_start.md">快速开始</a></h3><p>已有可用模块，想尽快看到波形？这里介绍模块安装、Wi-Fi 配网、连接 DSWave，以及两种模式的操作。</p><div class="card-topics">安装 · 配网 · 波形上传 · 常见问题</div><div class="card-file"><code>docs/01_quick_start.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="firmware" data-keywords="固件 编译 下载 更新 复位 调试 串口 故障 排障 接线 供电 flash bin idf esp32 c5 esp-idf vscode">
+              <div class="card-meta"><span class="tag tag-orange">构建与烧录</span><span>两种准备路线，一份手册</span></div><h3><a href="web/reader.html?doc=docs%2F02_build_and_flash.md">开发环境、接线、烧录与调试</a></h3><p>需要准备或更新模块固件？从现成 BIN 或源码构建中选择一条路线，接着完成接线、烧录、复位和检查。</p><div class="card-topics">开发工具 · 源码构建 · 烧录步骤 · 故障处理</div><div class="card-file"><code>docs/02_build_and_flash.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="firmware" data-keywords="下载 固件 文件 二进制 bin flash c5 esp32 预编译 更新 版本">
+              <div class="card-meta"><span class="tag tag-orange">固件入口 / 01</span><span class="status">完整合并 BIN</span></div><h3><a href="web/reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md">无线模块预编译固件</a></h3><p>想直接烧录现成固件？这里是模块完整合并 BIN 的入口，说明适用硬件、版本与烧录方式。</p><div class="card-topics">完整合并 BIN · 固件属性 · 烧录入口</div><div class="card-file"><code>examples/01_prebuilt_firmware/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="控制器 按钮 按键 六键 旋钮 硬件 s3 esp32 Wi-Fi 采集 停止 RUN STOP GPIO 故障 排障">
+              <div class="card-meta"><span class="tag">实体控制器 / 02</span><span>ESP32-S3 六键示例</span></div><h3><a href="web/reader.html?doc=examples%2F02_physical_controller%2FREADME.md">无线按键演示</a></h3><p>想用实体按钮控制仪器？从六键演示开始，查准备清单、接线、开发板配置、按键功能与退出操作。</p><div class="card-topics">按键接线 · 工程配置 · 采集与参数控制</div><div class="card-file"><code>examples/02_physical_controller/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="python 脚本 上位机 自动化 批量 任务 远程 软件 编程 控制 程序 cli scpi 命令 参数 故障 排障">
+              <div class="card-meta"><span class="tag">网络客户端 / 03</span><span>Python 命令行示例</span></div><h3><a href="web/reader.html?doc=examples%2F03_network_client%2FREADME.md">命令行远程控制</a></h3><p>想自己写控制程序？先用 Python 示例发现设备、连接、发送命令、读取参数，再用命令文件顺序执行任务。</p><div class="card-topics">交互控制 · 命令文件 · 参数读取与核对</div><div class="card-file"><code>examples/03_network_client/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="协议 接口 api sdk 开发 Wi-Fi udp scpi 网络 接入 软件 上位机">
+              <div class="card-meta"><span class="tag">协议入口</span><span>自主开发先读这份</span></div><h3><a href="web/reader.html?doc=docs%2Fprotocols%2FREADME.md">开发接入导航</a></h3><p>想了解公开接口的整体分工？这里解释连接、网络报文、SCPI 三份协议分别解决什么问题，以及当前支持范围。</p><div class="card-topics">接入路线 · 协议分工 · 能力边界</div><div class="card-file"><code>docs/protocols/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="发现 登录 心跳 断线 重连 退出 恢复 同步 非同步 触摸 连接 会话 模式 状态 故障">
+              <div class="card-meta"><span class="tag">外部协议 / 01</span><span>先理解连接流程</span></div><h3><a href="web/reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a></h3><p>客户端应该按什么顺序操作？查发现、登录、会话维持、同步与非同步切换，以及断开与恢复本机操作。</p><div class="card-topics">连接流程 · 工作模式 · 退出与恢复</div><div class="card-file"><code>docs/protocols/01_connection_and_modes.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="数据包 协议 报文 UDP 端口 字节 序 长度 ACK 分片 token socket 参数 读回 收发 封装">
+              <div class="card-meta"><span class="tag">外部协议 / 02</span><span>实现收发时查阅</span></div><h3><a href="web/reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a></h3><p>程序具体要发送和接收哪些字节？查 UDP 端口、报文布局、会话封装、参数数据和下行分片确认。</p><div class="card-topics">字段定义 · 报文收发 · 参数布局 · ACK</div><div class="card-file"><code>docs/protocols/02_network_protocol.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop" data-keywords="scpi 命令 控制 时基 通道 触发 参数 设置 采集 停止 白名单 范围 单位 返回值">
+              <div class="card-meta"><span class="tag">外部协议 / 03</span><span>查询可用命令</span></div><h3><a href="web/reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a></h3><p>能调哪些参数，命令怎么写？查受支持的命令、参数格式、可用范围，以及如何判断操作结果。</p><div class="card-topics">命令清单 · 参数与单位 · 使用限制</div><div class="card-file"><code>docs/protocols/03_scpi.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="project" data-keywords="硬件 原理图 PCB Gerber 制造 BOM 物料清单 设计 制板 装配 kicad libraries 本地库 符号 封装 J2 DNP 3D 板厚">
+              <div class="card-meta"><span class="tag tag-neutral">硬件资料</span><span class="status">KiCad · BOM · Gerber</span></div><h3><a href="web/reader.html?doc=hardware%2FREADME.md">无线扩展模块硬件资料</a></h3><p>先了解硬件资料组成与使用入口，再按需安装 KiCad，打开原理图和 PCB，核对 BOM、J2 不装配约定与本地库，并了解 Gerber 压缩包的制板用法。</p><div class="card-topics">KiCad 安装 · BOM 与本地库 · 工程打开 · Gerber 使用</div><div class="card-file"><code>hardware/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="project" data-keywords="项目 总览 简介 目录 概述 支持 型号 范围 版本 状态 固件">
+              <div class="card-meta"><span class="tag tag-neutral">项目总览</span><span>文字版统一入口</span></div><h3><a href="web/reader.html?doc=README.md">根目录 README</a></h3><p>第一次打开项目？先了解项目用途和各目录内容，再按需求找到使用入口，查阅版本要求与支持范围。</p><div class="card-topics">项目用途 · 目录说明 · 使用入口 · 支持范围</div><div class="card-file"><code>README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="use project" data-keywords="手册 文档 目录 索引 导航 阅读 说明">
+              <div class="card-meta"><span class="tag tag-neutral">手册索引</span><span>文档目录入口</span></div><h3><a href="web/reader.html?doc=docs%2FREADME.md">文档中心</a></h3><p>已经进入 docs/，想知道手册之间的关系？查看操作说明、构建烧录、开发协议的清单与查阅入口。</p><div class="card-topics">文档清单 · 按需查阅 · 问题定位</div><div class="card-file"><code>docs/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="develop firmware" data-keywords="示例 examples 目录 索引 预编译 实体 控制器 python 客户端 对比 选择">
+              <div class="card-meta"><span class="tag tag-neutral">示例索引</span><span>先选适合的示例</span></div><h3><a href="web/reader.html?doc=examples%2FREADME.md">预编译固件与二次开发示例</a></h3><p>不确定三个编号目录分别做什么？在这里区分模块固件、实体控制器和网络客户端，核对示例范围与版本要求。</p><div class="card-topics">三个入口 · 示例用途 · 版本与适用型号</div><div class="card-file"><code>examples/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="document-card" data-categories="project" data-keywords="license Apache-2.0 CERN-OHL-W-2.0 CC-BY-4.0 授权 版权 商用 商业 开源 许可 分发 修改 复制">
+              <div class="card-meta"><span class="tag tag-neutral">授权说明</span><span class="status">使用与分发条件</span></div><h3><a href="web/reader.html?doc=LICENSES%2FREADME.md">项目许可证</a></h3><p>查阅固件与示例代码、无线扩展硬件、协议说明与文档各自适用的许可证及全文。</p><div class="card-topics">许可范围 · 第三方材料</div><div class="card-file"><code>LICENSES/README.md</code><span aria-hidden="true">↗</span></div>
+            </article>
+          </div>
+          <div class="empty-state" id="empty-state" hidden><h3>还没找到对应资料</h3><p>试试更短的词，例如“连接”“固件”“参数”或“按键”。<br>也可以回到全部资料，按用途浏览。</p><button type="button" id="reset-filters">显示全部资料</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reading" aria-labelledby="reading-title">
+      <div class="section-header"><div><p class="section-kicker">03 / WHERE TO START</p><h2 id="reading-title">选一个目标，沿着这条路线读。</h2><p class="section-description">已有可用模块可直接连接；需要准备固件时，再进入构建与烧录手册。</p></div></div>
+      <div class="routes">
+        <article class="route"><div class="route-label">路线 A / 使用设备</div><h3>我想在电脑上查看波形</h3><p>准备已烧录并测试的模块、配套璞石示波器和 Windows 电脑。</p><ol class="reading-order"><li><a href="https://dreamsourcelab.cn/download/" target="_blank" rel="noopener noreferrer">官网下载 DSWave（联网访问）</a></li><li><a href="web/reader.html?doc=docs%2F01_quick_start.md">快速开始：安装 → 配网 → 连接</a></li><li><a href="web/reader.html?doc=docs%2F01_quick_start.md#5-%E9%9D%9E%E5%90%8C%E6%AD%A5%E6%A8%A1%E5%BC%8F%E5%9C%A8%E7%A4%BA%E6%B3%A2%E5%99%A8%E4%B8%8A%E9%87%87%E9%9B%86%E5%B9%B6%E4%B8%8A%E4%BC%A0">选择模式，完成采集与波形上传</a></li></ol><p class="route-note">完成后应能在 DSWave 看到本次采集的波形。使用操作以 DSWave 1.3.0 文档为准。</p></article>
+        <article class="route"><div class="route-label">路线 B / 软件开发</div><h3>我想写自己的控制程序</h3><p>先完成模块配网，安装 Python 3.10+，让电脑与模块处于同一局域网。</p><ol class="reading-order"><li><a href="web/reader.html?doc=examples%2F03_network_client%2FREADME.md">命令行示例：先走通一次控制流程</a></li><li><a href="web/reader.html?doc=docs%2Fprotocols%2FREADME.md">接入导航：了解协议的整体分工</a></li><li><a href="web/reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">按需查网络报文与 SCPI 命令</a></li></ol><p class="route-note">模块支持 DS4T252、DS4T1012；本示例的参数档位和输入校验按 DS4T252 设置。查看波形使用 DSWave。</p></article>
+        <article class="route"><div class="route-label">路线 C / 实体控制</div><h3>我想用按键控制示波器</h3><p>先完成模块配网，再准备 ESP32-S3 开发板、六个按键与开发环境。</p><ol class="reading-order"><li><a href="web/reader.html?doc=examples%2F02_physical_controller%2FREADME.md">无线按键演示：准备与接线</a></li><li><a href="web/reader.html?doc=examples%2F02_physical_controller%2FREADME.md">按示例配置、构建并烧录控制器</a></li><li><a href="web/reader.html?doc=docs%2Fprotocols%2F03_scpi.md">需要扩展控制时，查公开 SCPI 命令</a></li></ol><p class="route-note">S3 按键控制器与 C5 无线模块是两个不同工程。配置、接线和操作步骤见各自说明。</p></article>
+      </div>
+    </section>
+    <aside class="before-start" aria-labelledby="before-start-title">
+      <div><h2 id="before-start-title">开始前，记住这几件事。</h2><p>帮助你选择正确的资料与操作方式。</p></div>
+      <ul><li><strong>实时控制前，先进入同步模式</strong>非同步模式下，外部 SCPI 参数命令不会实时接收和生效。</li><li><strong>一次使用一个控制客户端</strong>切换到自己的程序或按键控制器前，先断开 DSWave 的设备连接。</li><li><strong>停止采集并传输后，查看本次波形</strong>DSWave 在传输完成后显示本次波形；采集期间不会实时刷新本次波形。</li><li><strong>版本与适用范围，查对应手册</strong>示例适配模块固件 1.0.0。功能范围、使用步骤与适用限制见 <a href="web/reader.html?doc=examples%2FREADME.md">示例说明</a>。</li></ul>
+    </aside>
+  </main>
+  <footer><div class="container"><div class="footer-main"><p class="footer-title">璞石示波器无线扩展 <span style="font-weight:400;color:var(--muted)">/ 项目指南</span></p><div class="footer-links"><a href="web/reader.html?doc=README.md">项目说明 ↗</a><a href="web/reader.html?doc=docs%2FREADME.md">文档中心 ↗</a><a href="web/reader.html?doc=LICENSES%2FREADME.md">许可证 ↗</a><a href="#top">回到顶部 ↑</a></div></div><p class="footer-note">本页可离线浏览，文档与图片使用项目内的相对路径。请保留完整项目目录；官网下载入口需要联网。详细操作请查对应文档。</p></div></footer>
+  <script>
+    (() => {
+      "use strict";
+      const searchInput = document.getElementById("document-search");
+      const clearButton = document.getElementById("clear-search");
+      const resultCount = document.getElementById("result-count");
+      const emptyState = document.getElementById("empty-state");
+      const documentCards = Array.from(document.querySelectorAll(".document-card"));
+      const categoryButtons = Array.from(document.querySelectorAll("[data-category]"));
+      const documentEntries = documentCards.map((card) => ({
+        card,
+        categories: card.dataset.categories.split(" "),
+        searchableText: normalizeSearchText(`${card.textContent} ${card.dataset.keywords}`)
+      }));
+      let selectedCategory = "all";
+
+      function normalizeSearchText(value) {
+        return value.normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\s\-_/.]+/gu, "");
+      }
+
+      function updateDocumentList() {
+        const searchTerms = searchInput.value.trim().split(/\s+/u).map(normalizeSearchText).filter(Boolean);
+        let visibleCount = 0;
+        for (const entry of documentEntries) {
+          const categoryMatches = selectedCategory === "all" || entry.categories.includes(selectedCategory);
+          const searchMatches = searchTerms.every((term) => entry.searchableText.includes(term));
+          entry.card.hidden = !(categoryMatches && searchMatches);
+          if (!entry.card.hidden) visibleCount += 1;
+        }
+        for (const button of categoryButtons) button.setAttribute("aria-pressed", String(button.dataset.category === selectedCategory));
+        resultCount.textContent = visibleCount === documentEntries.length ? `共 ${visibleCount} 份资料` : `找到 ${visibleCount} / ${documentEntries.length} 份资料`;
+        emptyState.hidden = visibleCount !== 0;
+        clearButton.hidden = !searchInput.value && selectedCategory === "all";
+      }
+
+      function resetDocumentFilters() {
+        selectedCategory = "all";
+        searchInput.value = "";
+        updateDocumentList();
+        searchInput.focus({ preventScroll: true });
+      }
+
+      searchInput.addEventListener("input", updateDocumentList);
+      searchInput.addEventListener("keydown", (event) => { if (event.key === "Escape") resetDocumentFilters(); });
+      clearButton.addEventListener("click", resetDocumentFilters);
+      document.getElementById("reset-filters").addEventListener("click", resetDocumentFilters);
+      for (const button of categoryButtons) button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+        updateDocumentList();
+      });
+      for (const button of document.querySelectorAll("[data-query]")) button.addEventListener("click", () => {
+        selectedCategory = "all";
+        searchInput.value = button.dataset.query;
+        updateDocumentList();
+      });
+      updateDocumentList();
+    })();
+  </script>
+</body>
+</html>

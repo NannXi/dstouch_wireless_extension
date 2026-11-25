@@ -1,0 +1,10 @@
+sync
+wait 0.5
+:ANALOG:CHANNEL:Coupling 0x0,0x0
+expect ch1.coupling 0
+:PROBEunit 0x0,0x0
+expect ch1.unit 0
+:ANALOG:CHANNEL:Vdiv 0x0,0xF4240
+expect ch1.vdiv_uv 1000000
+params
+local

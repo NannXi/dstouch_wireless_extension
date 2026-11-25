@@ -1,0 +1,25 @@
+# 在设备停止、已连接并进入同步模式后执行。
+# 只设置与核对模块参数；实际应用由随后手动 RUN 验证。
+help timebase
+help ch1.scale
+help depth
+help ch1.coupling
+help ch1.ratio
+
+timebase 200us
+expect time_base_ps 2000000000
+ch1.scale 1V
+expect ch1.vdiv_uv 1000000
+
+# 示例使用 2M 深度，并将触发位置设为中点。
+depth 2M
+expect depth 2000000
+trigger.position 1000000
+expect trigger.position 1000000
+ch1.coupling DC
+expect ch1.coupling 0
+ch1.ratio 1x
+expect ch1.ratio_x1000 1000
+
+params
+params --json

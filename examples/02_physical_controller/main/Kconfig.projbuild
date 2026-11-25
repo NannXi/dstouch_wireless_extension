@@ -1,0 +1,56 @@
+menu "DSTouch button controller"
+
+    config BUTTON_CONTROLLER_WIFI_SSID
+        string "2.4 GHz Wi-Fi SSID"
+        default ""
+
+    config BUTTON_CONTROLLER_WIFI_PASSWORD
+        string "Wi-Fi password (stored in local sdkconfig and firmware)"
+        default ""
+
+    config BUTTON_CONTROLLER_DEVICE_ID
+        string "Target module ID (12 uppercase hex digits; empty requires one discovery result)"
+        default ""
+        help
+            Use the module ID printed by discovery, without colons.
+            This is the wireless module ID, not the controller board MAC.
+            With an empty value, multiple discovered modules prevent login.
+
+    config BUTTON_CONTROLLER_GPIO
+        int "Active-low BOOT exit button GPIO (hold 2 seconds)"
+        range 0 48
+        default 0
+        help
+            ESP32-S3 boards normally connect BOOT to GPIO0. Check your board.
+
+    config BUTTON_CONTROLLER_RUN_GPIO
+        int "D: active-low RUN key GPIO"
+        range 0 48
+        default 7
+
+    config BUTTON_CONTROLLER_STOP_GPIO
+        int "A: active-low STOP key GPIO"
+        range 0 48
+        default 4
+
+    config BUTTON_CONTROLLER_TIMEBASE_GPIO
+        int "B: active-low timebase cycle key GPIO"
+        range 0 48
+        default 5
+
+    config BUTTON_CONTROLLER_INVERT_GPIO
+        int "E: active-low CH1 Invert key GPIO"
+        range 0 48
+        default 8
+
+    config BUTTON_CONTROLLER_VDIV_GPIO
+        int "C: active-low CH1 V/div cycle key GPIO"
+        range 0 48
+        default 6
+
+    config BUTTON_CONTROLLER_PROBE_RATIO_GPIO
+        int "F: active-low CH1 probe ratio cycle key GPIO"
+        range 0 48
+        default 9
+
+endmenu

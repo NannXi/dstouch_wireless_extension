@@ -1,0 +1,6 @@
+sync
+wait 0.5
+run
+wait 5
+stop
+wait 30

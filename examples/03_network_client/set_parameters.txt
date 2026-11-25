@@ -1,0 +1,26 @@
+# 批量设置并核对模块参数。运行前停止采集，核对接线及参数适用性。
+# 修改设置值时，同步修改下一行 expect 的目标值（使用原始协议单位）。
+sync
+wait 0.5
+
+# 时基 100 us/格；协议值为 10 格总时间，单位 ps。
+timebase 100us
+expect time_base_ps 1000000000
+
+ch1.enabled on
+expect ch1.enabled 1
+ch1.coupling DC
+expect ch1.coupling 0
+ch1.ratio 1x
+expect ch1.ratio_x1000 1000
+ch1.scale 1V
+expect ch1.vdiv_uv 1000000
+
+depth 2M
+expect depth 2000000
+trigger.position 1000000
+expect trigger.position 1000000
+
+查看
+# 本文件不发起采集。读回匹配不证明示波器已应用设置。
+local

@@ -1,0 +1,31 @@
+# ESP-IDF build output and local configuration
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# KiCad local settings and cache
+*.kicad_prl
+fp-info-cache
+
+# Personal editor and local environment files
+.vscode/
+.idea/
+*.user
+*.local
+.env
+.env.*
+
+# Secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS files
+.DS_Store
+Thumbs.db

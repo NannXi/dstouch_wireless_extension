@@ -1,0 +1,4368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="璞石示波器（DSTouch）无线扩展离线图文手册">
+  <title>文档阅读 · 璞石示波器（DSTouch）无线扩展</title>
+  <style>
+    :root { --ink:#182631; --muted:#64747e; --line:#dde4e6; --paper:#f5f6f4; --accent:#b94924; --blue:#245f7a; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:100px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.9 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+    a { color:var(--blue); text-underline-offset:4px; overflow-wrap:anywhere; }
+    a:hover { color:var(--accent); }
+    a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+    button,select { font:inherit; }
+    [hidden] { display:none !important; }
+    .skip-link { position:fixed; top:-100px; left:20px; padding:10px 15px; background:var(--ink); color:white; z-index:10; }
+    .skip-link:focus { top:10px; }
+    .reader-header { position:sticky; top:0; z-index:4; background:rgba(245,246,244,.98); border-bottom:1px solid var(--line); }
+    .header-inner { max-width:1280px; margin:auto; min-height:74px; padding:14px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:16px; color:var(--ink); font-size:18px; font-weight:750; text-decoration:none; white-space:nowrap; }
+    .brand-logo { display:block; width:160px; height:auto; flex-shrink:0; }
+    .brand-copy { padding-left:16px; border-left:1px solid #b7c0c5; }
+    .brand-title { display:block; line-height:1.4; }
+    .brand small { display:block; margin-top:4px; font-size:12px; color:var(--muted); font-weight:500; letter-spacing:.6px; }
+    .header-actions { display:flex; align-items:center; gap:22px; font-size:13px; }
+    .header-actions a { text-decoration:none; }
+    .reader-layout { max-width:1280px; margin:34px auto 55px; padding:0 30px; display:grid; grid-template-columns:238px minmax(0,1fr); gap:28px; align-items:start; }
+    .reader-sidebar { position:sticky; top:100px; max-height:calc(100vh - 120px); overflow:auto; padding:0 10px 16px 0; }
+    .document-label { font-size:12px; font-weight:600; display:block; margin-bottom:9px; }
+    #document-select { width:100%; max-width:100%; padding:10px 8px; border:1px solid #bdcbd1; border-radius:7px; color:var(--ink); background:white; font-size:12px; }
+    .document-location { font:11px/1.7 Consolas,"Microsoft YaHei",monospace; color:var(--muted); overflow-wrap:anywhere; margin:11px 0 24px; }
+    .toc { border-top:1px solid var(--line); padding-top:15px; }
+    .toc summary { font-size:13px; font-weight:650; cursor:pointer; padding:3px 0 12px; }
+    .toc nav { display:flex; flex-direction:column; gap:4px; }
+    .toc a { display:block; color:var(--muted); padding:5px 9px; font-size:12px; text-decoration:none; line-height:1.65; border-left:2px solid transparent; }
+    .toc a:hover,.toc a[aria-current="location"] { color:var(--accent); background:#fcefe7; border-left-color:var(--accent); }
+    .toc a[data-level="3"] { padding-left:21px; font-size:11px; }
+    .reader-article { min-width:0; padding:38px 44px 42px; background:white; border:1px solid var(--line); border-radius:13px; }
+    .article-eyebrow { font:11px/1.6 Consolas,"Microsoft YaHei",monospace; color:var(--accent); letter-spacing:1.4px; border-bottom:1px solid var(--line); padding-bottom:17px; margin-bottom:26px; }
+    .document-body { overflow-wrap:anywhere; }
+    .document-body h1 { font-size:31px; letter-spacing:-.6px; line-height:1.4; margin:0 0 25px; }
+    .document-body h2 { font-size:23px; line-height:1.5; margin:42px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+    .document-body h3 { font-size:18px; line-height:1.6; margin:30px 0 13px; }
+    .document-body h4 { font-size:15px; margin:25px 0 10px; }
+    .document-body p { margin:14px 0; }
+    .document-body ul,.document-body ol { padding-left:25px; margin:15px 0; }
+    .document-body li { margin:7px 0; }
+    .document-body strong { font-weight:700; }
+    .document-body blockquote { margin:20px 0; padding:5px 20px; background:#fcf1e9; border-left:3px solid #ce7747; color:#654934; border-radius:0 6px 6px 0; }
+    .document-body code { font-family:Consolas,"Microsoft YaHei",monospace; font-size:.88em; background:#eef2f4; padding:2px 5px; border-radius:4px; color:#264d63; overflow-wrap:anywhere; }
+    .document-body pre { margin:20px 0; padding:18px 20px; background:#192c38; color:#e0eaf1; border-radius:8px; overflow-x:auto; white-space:pre; line-height:1.75; font-size:13px; }
+    .document-body pre code { background:none; color:inherit; border-radius:0; padding:0; font-size:inherit; overflow-wrap:normal; }
+    .document-body img { display:block; max-width:100%; height:auto; margin:24px auto; border-radius:7px; border:1px solid #e5e9eb; }
+    .document-body img[src$="/qq_group.png"] { margin-left:0; }
+    .document-body a:has(>img) { display:block; }
+    .table-scroll { overflow-x:auto; margin:23px 0; border:1px solid var(--line); border-radius:8px; }
+    .document-body table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.75; }
+    .document-body th,.document-body td { padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; min-width:94px; }
+    .document-body th { background:#edf2f2; color:#354f5b; font-weight:650; }
+    .document-body tr:last-child td { border-bottom:0; }
+    .document-body tbody tr:nth-child(even) { background:#fafbfa; }
+    .document-body hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+    .diagram-scroll { overflow:auto; margin:24px 0; padding:20px 10px; background:#fafcfb; border:1px solid var(--line); border-radius:8px; }
+    .document-body .mermaid { text-align:center; background:transparent; color:var(--ink); padding:0; margin:0; }
+    .mermaid svg { max-width:100%; height:auto; }
+    .diagram-note { color:var(--accent); font-size:12px; }
+    .reader-footer { display:flex; justify-content:space-between; gap:18px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+    .reader-error { padding:15px 0; }
+    .reader-error h1 { font-size:26px; }
+    .reader-error p { color:var(--muted); margin:15px 0; }
+    .noscript { margin:20px; padding:20px; background:white; }
+    @media (max-width:1000px) { .reader-layout { grid-template-columns:205px minmax(0,1fr); gap:22px; padding:0 22px; } .reader-article { padding:28px; } }
+    @media (max-width:760px) {
+      html { scroll-padding-top:140px; }
+      .header-inner { padding:12px 18px; min-height:65px; gap:12px; flex-wrap:wrap; } .brand { gap:12px; font-size:16px; } .brand-logo { width:120px; } .brand-copy { padding-left:12px; } .brand small { font-size:11px; } .header-actions { width:100%; justify-content:space-between; font-size:11px; gap:16px; }
+      .reader-layout { display:block; padding:0 14px; margin-top:20px; } .reader-sidebar { position:static; max-height:none; padding:0; margin-bottom:20px; }
+      .document-location { margin-bottom:15px; } .toc { padding:12px 15px 4px; background:white; border:1px solid var(--line); border-radius:8px; }
+      .reader-article { padding:25px 20px; } .document-body { font-size:14px; } .document-body h1 { font-size:25px; } .document-body h2 { font-size:20px; margin-top:32px; }
+      .document-body h3 { font-size:17px; } .document-body pre { font-size:12px; padding:15px; } .document-body th,.document-body td { padding:9px 11px; font-size:12px; }
+      .article-eyebrow { font-size:10px; margin-bottom:21px; } .reader-footer { flex-direction:column; gap:10px; }
+    }
+    @media (max-width:440px) { .brand { gap:10px; font-size:14px; } .brand-logo { width:100px; } .brand-copy { padding-left:10px; } }
+    @media print { .reader-header,.reader-sidebar,.article-eyebrow,.reader-footer,.skip-link { display:none; } body { background:white; } .reader-layout { display:block; margin:0; padding:0; } .reader-article { border:0; padding:0; } .document-body pre { white-space:pre-wrap; } .table-scroll { overflow:visible; } .document-body img,.diagram-scroll,tr { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#document-content">跳到正文</a>
+  <header class="reader-header"><div class="header-inner"><a class="brand" href="../index.html"><img class="brand-logo" src="html_assets/dreamsourcelab_logo.png" width="2172" height="724" alt="DreamSourceLab 公司 Logo"><span class="brand-copy"><span class="brand-title">璞石示波器（DSTouch）</span><small>无线扩展 · 图文手册</small></span></a><nav class="header-actions" aria-label="阅读页导航"><a href="../index.html#documents">← 返回项目指南</a><a id="document-top" href="#document-content">回到正文顶部 ↑</a></nav></div></header>
+  <div class="reader-layout">
+    <aside class="reader-sidebar" id="reader-sidebar"><label class="document-label" for="document-select">切换文档</label><select id="document-select"></select><p class="document-location" id="document-location"></p><details class="toc" id="document-toc" open><summary>本页目录</summary><nav id="toc-links" aria-label="本页章节"></nav></details></aside>
+    <main class="reader-article" id="document-content" tabindex="-1"><div class="article-eyebrow">璞石示波器无线扩展 / 图文手册</div><article class="document-body" id="document-body" aria-label="文档正文"><p>正在打开文档…</p></article><div class="reader-error" id="reader-error" hidden><h1>未找到这份文档</h1><p>链接中的文档名称无效，或当前阅读页尚未包含这份资料。</p><a href="../index.html#documents">返回项目指南，重新选择文档</a></div><footer class="reader-footer"><span id="source-caption"></span><a href="../index.html#documents">继续查找其他资料 ↗</a></footer></main>
+  </div>
+  <noscript><p class="noscript">请启用浏览器 JavaScript，以打开内置的离线文档。阅读时不需要联网或启动服务器。</p></noscript>
+  <!-- BEGIN GENERATED DOCUMENTS -->
+<template data-document-path="README.md" data-document-title="璞石示波器（DSTouch）无线扩展">
+<h1 id="璞石示波器dstouch无线扩展">璞石示波器（DSTouch）无线扩展</h1>
+<p>璞石示波器无线扩展模块通过 Wi-Fi 将示波器连接到 DSWave，用于上传、显示和分析采集波形；也可通过公开网络接口开发远程控制程序或实体按键控制器。</p>
+<p>本项目提供无线扩展模块的 <strong>ESP32-C5 固件源码、硬件设计资料、使用文档和开发示例</strong>，不包含璞石示波器本体固件或 DSWave 源码。</p>
+<p>下载并解压完整项目后，可双击根目录的 <a href="../index.html">index.html</a> 打开离线项目指南，查找和阅读文档。请保留完整目录，确保网页、图片和配套资源可用。</p>
+<h2 id="项目目录">项目目录</h2>
+<p>根目录中的各部分用途如下。普通使用从 <code>docs/</code> 开始，需要开发或制作硬件时，再进入对应目录。</p>
+<table>
+<thead>
+<tr>
+<th>目录或文件</th>
+<th>内容与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reader.html?doc=docs%2FREADME.md">docs/</a></td>
+<td>使用手册和外部网络协议，包括模块安装、配网、连接 DSWave、构建烧录及客户端接入说明。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=examples%2FREADME.md">examples/</a></td>
+<td>预编译模块固件，以及实体按键控制器和 Python 网络客户端示例，子目录见下方。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=firmware%2FREADME.md">firmware/</a></td>
+<td>ESP32-C5 无线扩展模块的完整 ESP-IDF 工程；修改模块功能或自行编译固件时使用。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=hardware%2FREADME.md">hardware/</a></td>
+<td>KiCad 工程、原理图、PCB、Gerber、基础 BOM 和工程本地库；查看设计或准备制作模块时使用。</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>离线网页阅读器 <code>reader.html</code>、配套资源 <code>html_assets/</code> 和文档更新脚本 <code>update_html_reader.py</code>；日常阅读从根目录 <code>index.html</code> 进入。</td>
+</tr>
+<tr>
+<td><a href="../index.html">index.html</a></td>
+<td>离线项目指南入口，提供项目地图、文档搜索和阅读导航。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=LICENSE">LICENSE</a></td>
+<td>Apache-2.0 许可证全文，适用于本项目编写的固件和示例代码。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=LICENSES%2FREADME.md">LICENSES/</a></td>
+<td>许可资料目录，按固件、硬件和文档说明各自的适用许可，收录三份许可证全文和固件第三方许可声明。</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Git 文件忽略规则，用于排除构建产物、本地配置和缓存等文件。</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>本文，提供项目总览、目录说明和使用入口。</td>
+</tr>
+</tbody>
+</table>
+<p><code>examples/</code> 按内容分为三个子目录：</p>
+<table>
+<thead>
+<tr>
+<th>子目录</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md">01_prebuilt_firmware/</a></td>
+<td>无线扩展模块的完整合并 BIN、文件校验和烧录入口，无需自行编译。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=examples%2F02_physical_controller%2FREADME.md">02_physical_controller/</a></td>
+<td>ESP32-S3 六键无线控制器工程，通过 Wi-Fi 控制璞石示波器。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=examples%2F03_network_client%2FREADME.md">03_network_client/</a></td>
+<td>Python 命令行客户端，演示设备连接、SCPI 远程控制、参数读取和命令文件执行。</td>
+</tr>
+</tbody>
+</table>
+<p>ESP32-S3 按键控制器与 ESP32-C5 无线扩展模块是两个独立工程，源码和固件不能混用。</p>
+<h2 id="从哪里开始">从哪里开始</h2>
+<p>根据使用目标选择一条路线：</p>
+<table>
+<thead>
+<tr>
+<th>你的目标</th>
+<th>阅读入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接 DSWave，查看采集波形</td>
+<td>已有可用模块时，按<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>完成安装、配网、连接和波形上传。</td>
+</tr>
+<tr>
+<td>开发网络上位机</td>
+<td>从<a href="reader.html?doc=examples%2F03_network_client%2FREADME.md">命令行远程控制示例</a>走通一次控制流程，再按<a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">开发接入导航</a>查阅公开接口。</td>
+</tr>
+<tr>
+<td>开发实体控制器</td>
+<td>从 <a href="reader.html?doc=examples%2F02_physical_controller%2FREADME.md">ESP32-S3 无线按键演示</a>开始，完成控制器接线、配置和运行检查。</td>
+</tr>
+</tbody>
+</table>
+<p>需要先准备模块固件或查看硬件设计时，使用以下入口：</p>
+<ul>
+<li><strong>直接烧录现成固件：</strong> 查看<a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md">预编译固件说明</a>和<a href="reader.html?doc=docs%2F02_build_and_flash.md#prebuilt-firmware">图文烧录流程</a>，无需安装 ESP-IDF。</li>
+<li><strong>修改源码并自行编译：</strong> 查看<a href="reader.html?doc=docs%2F02_build_and_flash.md#source-build">开发环境与源码构建</a>，环境要求、接线、烧录和调试步骤统一在该文档中说明。</li>
+<li><strong>查看或制作硬件：</strong> 查看<a href="reader.html?doc=hardware%2FREADME.md">硬件工程指南</a>，了解工程文件、BOM、装配约定和 Gerber 用法。</li>
+</ul>
+<h2 id="版本与支持范围">版本与支持范围</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模块固件</td>
+<td><code>1.0.0</code>，预编译固件和二次开发示例以此版本为基线。</td>
+</tr>
+<tr>
+<td>DSWave 操作说明</td>
+<td>以 <code>1.3.0</code> 为文档基线，使用准备见快速开始。</td>
+</tr>
+<tr>
+<td>模块支持型号</td>
+<td>DS4T252、DS4T1012。</td>
+</tr>
+<tr>
+<td>两个开发示例</td>
+<td>面向 DS4T252，参数档位和输入校验按该型号设置。</td>
+</tr>
+<tr>
+<td>二次开发范围</td>
+<td>通过公开网络接口实现 SCPI 远程控制和参数读取；不包含原始波形接收保存、解析和显示，查看波形请使用 DSWave。</td>
+</tr>
+</tbody>
+</table>
+<p>二次开发以<a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">公开网络协议</a>为接入依据。固件内部实现不作为稳定外部 API，也不提供跨硬件或产品代际兼容承诺。</p>
+<h2 id="官网与交流">官网与交流</h2>
+<ul>
+<li><a href="https://dreamsourcelab.cn/">梦源科技官网</a></li>
+<li><a href="https://qm.qq.com/q/bk3rcO5tzq">加入「梦源科技-璞石示波器-交流群」</a>（QQ 群号 <code>272632389</code>）</li>
+</ul>
+<p>也可用手机 QQ 扫描下方二维码入群。</p>
+<p><img src="../docs/images/qq_group.png" alt="梦源科技璞石示波器 QQ 交流群二维码" width="224"></p>
+<h2 id="许可证">许可证</h2>
+<table>
+<thead>
+<tr>
+<th>项目内容</th>
+<th>许可证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-C5 无线扩展固件中的项目自有代码、ESP32-S3 按键控制器和 Python 网络客户端示例代码</td>
+<td><a href="../LICENSES/Apache-2.0.txt">Apache-2.0</a></td>
+</tr>
+<tr>
+<td>无线扩展板的原创硬件设计，包括原理图、PCB 和相应制造资料</td>
+<td><a href="../LICENSES/CERN-OHL-W-2.0.txt">CERN-OHL-W-2.0</a></td>
+</tr>
+<tr>
+<td>公开网络协议说明、使用手册、各目录 README 和原创说明图</td>
+<td><a href="../LICENSES/CC-BY-4.0.txt">CC-BY-4.0</a></td>
+</tr>
+</tbody>
+</table>
+<p>第三方代码、器件库及其他第三方材料沿用各自的许可证。各项许可的适用范围见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+</template>
+
+<template data-document-path="firmware/README.md" data-document-title="璞石示波器（DSTouch）无线扩展模块固件">
+<h1 id="璞石示波器dstouch无线扩展模块固件">璞石示波器（DSTouch）无线扩展模块固件</h1>
+<p>本目录提供璞石示波器无线扩展模块的 ESP32-C5 固件源码，用于模块通过 Wi-Fi 与 DSWave 或外部网络客户端通信。</p>
+<p>项目目录、使用路线和支持范围见<a href="reader.html?doc=README.md">项目首页</a>。固件版本定义见 <a href="../firmware/main/include/app_version.h">app_version.h</a>。</p>
+<h2 id="开发环境与默认配置">开发环境与默认配置</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>默认配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>芯片</td>
+<td>ESP32-C5</td>
+</tr>
+<tr>
+<td>ESP-IDF</td>
+<td>v5.5.3</td>
+</tr>
+<tr>
+<td>Flash</td>
+<td>8 MB，DIO，80 MHz</td>
+</tr>
+<tr>
+<td>PSRAM</td>
+<td>Quad，40 MHz</td>
+</tr>
+<tr>
+<td>应用与 Bootloader 日志级别</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>串口监视波特率</td>
+<td>115200</td>
+</tr>
+</tbody>
+</table>
+<p>工程默认配置保存在 <a href="../firmware/sdkconfig.defaults">sdkconfig.defaults</a>，Flash 分区由 <a href="../firmware/partitions.csv">partitions.csv</a> 定义，采用双 OTA 应用分区。</p>
+<p>首次配置工程时，ESP-IDF 使用默认配置生成本机 <code>sdkconfig</code>。通过 <code>idf.py menuconfig</code> 修改并保存后，后续构建使用 <code>sdkconfig</code> 中的配置；修改 defaults 不会强制覆盖其中已保存的选择。</p>
+<p>默认日志保留警告和错误。排障需要 Info 日志时，在 <code>menuconfig</code> 中调整对应日志级别并重新构建；应用与 Bootloader 的日志级别分别设置。</p>
+<h2 id="构建与烧录">构建与烧录</h2>
+<p>开发环境安装、接线、进入下载模式、烧录、复位和串口调试统一见<a href="reader.html?doc=docs%2F02_build_and_flash.md#source-build">开发环境、接线、烧录与调试</a>。</p>
+<p>在已加载 ESP-IDF v5.5.3 环境的终端中，进入本目录（公开仓库中的 <code>firmware/</code>），执行：</p>
+<pre><code class="language-powershell">idf.py build
+</code></pre>
+<p>构建成功时终端显示 <code>Project build complete</code>。随后按上述手册完成烧录，再按<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>进行配网、连接 DSWave 和波形传输检查。</p>
+<h2 id="工程文件">工程文件</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main/</code></td>
+<td>固件应用源码、头文件和机型参数。</td>
+</tr>
+<tr>
+<td><code>.clangd</code></td>
+<td>clangd 代码补全和静态诊断配置，不参与固件构建。</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td>ESP-IDF 工程构建入口。</td>
+</tr>
+<tr>
+<td><code>partitions.csv</code></td>
+<td>Flash 分区表。</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>本文，说明固件开发环境、构建入口和工程文件。</td>
+</tr>
+<tr>
+<td><code>sdkconfig.defaults</code></td>
+<td>工程默认配置。</td>
+</tr>
+</tbody>
+</table>
+<p>本机构建生成的 <code>build/</code>、<code>sdkconfig</code>、<code>sdkconfig.old</code> 和个人 IDE 配置不随源码提交。</p>
+<h2 id="外部开发与许可证">外部开发与许可证</h2>
+<p>开发上位机或实体控制器时，请使用<a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">公开网络接口</a>。固件中与示波器对接的实现不作为稳定对外 API。</p>
+<p>本目录的源码范围仅为无线扩展模块，不包含璞石示波器固件或 DSWave 源码。项目自有固件代码采用 Apache-2.0，第三方代码的许可见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+</template>
+
+<template data-document-path="docs/01_quick_start.md" data-document-title="快速开始">
+<h1 id="快速开始">快速开始</h1>
+<p>本文适用于已完成烧录和测试的无线扩展模块，介绍模块安装、Wi-Fi 配网，以及使用 DSWave 完成非同步和同步波形传输的方法。上位机操作以 DSWave 1.3.0 为基准。</p>
+<p>适用的璞石示波器（DSTouch）型号为 <strong>DS4T252、DS4T1012</strong>。两款型号使用相同的无线模块，安装、配网及同步和非同步操作流程一致。文中的 DSWave 截图以 DS4T252 为例，设备名称和标签页请以实际连接的型号为准。</p>
+<p>自行制作的模块，请先参考<a href="reader.html?doc=hardware%2FREADME.md">硬件资料</a>完成制作和硬件检查，再按<a href="reader.html?doc=docs%2F02_build_and_flash.md">构建与烧录</a>烧录固件并完成适用测试，然后按本文操作。</p>
+<p>使用过程中如遇问题，请查看文末的<a href="#7-首次使用问题速查">常见问题速查</a>。</p>
+<h2 id="1-使用前准备">1. 使用前准备</h2>
+<ul>
+<li>已完成烧录和测试的璞石示波器无线扩展模块。</li>
+<li>与模块配套使用的璞石示波器（DS4T252 或 DS4T1012）。</li>
+<li>Windows PC，并已从 <a href="https://dreamsourcelab.cn/download/">DreamSourceLab 下载中心</a> 下载并安装 DSWave 1.3.0。</li>
+<li>可供模块与 PC 通信的局域网，以及 Wi-Fi 名称和密码。</li>
+<li>用于首次配网的手机或具备 Wi-Fi 功能的 PC。</li>
+</ul>
+<p>发布版本支持连接 5 GHz Wi-Fi。建议使用稳定的路由器局域网，让 PC 与模块处于同一局域网，并确保设备之间可以互相访问。手机热点的稳定性较差，不建议作为波形传输的首选网络。</p>
+<p>模块建立的 <code>DSTouch-xxxxxx</code> 热点用于填写网络配置。配网完成后，PC 应回到模块接入的局域网，再使用 DSWave 连接设备。</p>
+<p><img alt="从安装到首次波形显示的步骤" src="../docs/images/01_quick_start/quick_start_flow.svg"></p>
+<h2 id="2-安装模块">2. 安装模块</h2>
+<p>将无线扩展模块插入璞石示波器左侧的 HDMI 接口即可使用。模块由示波器供电，不需要独立电源，支持热插拔，可在示波器开机状态下随时插入或拔出。</p>
+<p><img src="../docs/images/01_quick_start/esp32_install.jpg" alt="无线扩展模块插入璞石示波器左侧 HDMI 接口的实拍图" width="800"></p>
+<p><em>无线扩展模块插入璞石示波器左侧 HDMI 接口后的状态。</em></p>
+<p>模块只有一个配网指示灯。指示灯亮起表示模块已供电，颜色含义如下：</p>
+<table>
+<thead>
+<tr>
+<th>指示灯</th>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配网指示灯</td>
+<td>红色常亮</td>
+<td>尚未连接 Wi-Fi，或正在等待配网</td>
+</tr>
+<tr>
+<td>配网指示灯</td>
+<td>绿色常亮</td>
+<td>已连接目标 Wi-Fi 并取得 IP 地址</td>
+</tr>
+</tbody>
+</table>
+<p>配网灯变绿表示网络连接成功；还需要在 DSWave 中连接设备，才能进行波形传输。</p>
+<p>模块上的两个按键分别为：</p>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RST</code></td>
+<td>按下</td>
+<td>复位 ESP32 模块</td>
+</tr>
+<tr>
+<td><code>Link</code></td>
+<td>长按约 2 秒</td>
+<td>进入配网模式，连接或更换 Wi-Fi 网络</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-首次配网">3. 首次配网</h2>
+<p>模块上电后，按图中 ①～④ 操作：</p>
+<ol>
+<li>
+<p>在手机或 PC 的 Wi-Fi 列表中找到 <code>DSTouch-</code> 开头的热点，<strong>记下名称末尾的标识后缀</strong>，再连接该热点。热点没有密码，提示“无 Internet”时保持连接。</p>
+<p>配网热点名称与稍后在 DSWave 中发现的设备名称使用相同的标识后缀。例如，图中的热点 <code>DSTouch-1F26DC</code> 对应设备 <code>DS4T252-1F26DC</code>，可通过相同的 <code>1F26DC</code> 识别对应模块。实际使用时，请按自己的模块后缀匹配。</p>
+</li>
+<li>
+<p>打开浏览器，在地址栏手动输入 <code>http://192.168.1.1/</code>，进入配网页。</p>
+</li>
+<li>在 <code>WiFi name</code> 中填写目标路由器的 Wi-Fi 名称，在 <code>WiFi password</code> 中填写对应密码。</li>
+<li>点击 <code>Save</code> 保存。</li>
+</ol>
+<p><img alt="按标注顺序连接模块热点、打开配网页并保存 Wi-Fi 信息" src="../docs/images/01_quick_start/wifi_config_01.png"></p>
+<p>图中的热点后缀和路由器名称仅为示例，请选择自己的模块并填写实际网络信息。</p>
+<p>保存后，页面显示 <code>config success.</code>，表示配置已提交。</p>
+<p><img alt="配网页显示 config success." src="../docs/images/01_quick_start/wifi_config_02.png"></p>
+<p>等待模块的<strong>配网指示灯变绿</strong>，才表示已连接目标 Wi-Fi。随后让 PC 接入同一局域网，继续连接 DSWave。模块重新上电会使用已保存的网络信息连接。</p>
+<p>找不到热点、填错密码或需要更换网络时，长按模块的 <code>Link</code> 配网按键约 2 秒，再按以上步骤配网。</p>
+<h2 id="4-在-dswave-中连接设备">4. 在 DSWave 中连接设备</h2>
+<p>确认模块配网灯为绿色，PC 已接入模块所在的局域网，然后打开 DSWave，按图中 ①～④ 操作：</p>
+<ol>
+<li>点击窗口左上角的 <code>+</code>。</li>
+<li>选择 <code>DSTouch</code>，打开连接窗口。</li>
+<li>在设备名下拉列表中，选择实际型号对应、且后缀与配网时记录一致的设备。</li>
+<li>点击“确定”连接。</li>
+</ol>
+<p>模块已有 DSWave 窗口或其他客户端连接时，不会出现在新窗口的搜索结果中。需要换一个窗口连接时，先在原窗口断开连接或关闭对应设备标签页，再重新搜索；原客户端异常退出时，等待模块判定离线后再试。</p>
+<p><img alt="按标注顺序添加并连接璞石示波器" src="../docs/images/01_quick_start/dswave_connect_01.png"></p>
+<p>连接成功后，窗口顶部新增对应设备的标签页，如图中的 <code>DS4T252</code>。后续操作和波形显示在该标签页中进行。</p>
+<p><img alt="连接成功后新增的璞石示波器标签页" src="../docs/images/01_quick_start/dswave_connect_02.png"></p>
+<h2 id="5-非同步模式在示波器上采集并上传">5. 非同步模式：在示波器上采集并上传</h2>
+<p>连接成功后，默认进入非同步模式。在璞石示波器上设置参数、完成采集并停止，再点击 Wi-Fi 图标上传波形，由 DSWave 接收、显示和分析。</p>
+<p>如需在 DSWave 中实时调整示波器参数，请先切换到同步模式。</p>
+<h3 id="51-采集并上传">5.1 采集并上传</h3>
+<ol>
+<li>在璞石示波器上接入待测信号，设置通道、时基和触发等参数。</li>
+<li>完成一次采集并停止，确认屏幕显示“已停止”。</li>
+<li>点击屏幕顶部高亮的 Wi-Fi 图标，开始上传。</li>
+</ol>
+<p><img alt="璞石示波器停止采集后，顶部 Wi-Fi 图标高亮" src="../docs/images/01_quick_start/un_control_use_01.png"></p>
+<h3 id="52-等待传输完成">5.2 等待传输完成</h3>
+<p>上传期间，璞石示波器显示“无线传输”窗口和进度百分比，DSWave 显示传输等待窗口。保持设备和网络连接，等待传输完成。</p>
+<p><img src="../docs/images/01_quick_start/un_control_use_02.jpg" alt="璞石示波器显示传输进度，DSWave 等待接收波形" width="480"></p>
+<h3 id="53-查看波形">5.3 查看波形</h3>
+<p>传输窗口关闭后，DSWave 当前设备标签页显示收到的波形。下图展示方波和正弦波的接收结果。</p>
+<p><img alt="DSWave 收到并显示方波和正弦波" src="../docs/images/01_quick_start/un_control_use_03.png"></p>
+<p><strong>成功判据：</strong> DSWave 显示本次采集的波形，通道、时基等参数与璞石示波器本次采集一致，波形形状与输入信号相符。</p>
+<p>如果提示“无波形数据用于传输”，先在璞石示波器完成采集并停止，再尝试上传。</p>
+<h2 id="6-同步模式在-dswave-中控制采集并上传">6. 同步模式：在 DSWave 中控制采集并上传</h2>
+<p>同步模式由 DSWave 控制璞石示波器。进入同步后，璞石示波器的触摸操作被禁用。</p>
+<h3 id="61-切换模式并开始采集">6.1 切换模式并开始采集</h3>
+<p>确认 DSWave 已连接设备，当前没有正在进行的波形传输，按图中 ①～③ 操作：</p>
+<ol>
+<li>点击左侧“选项”，打开设备选项面板。</li>
+<li>在“其他参数”的“操作模式”中选择“同步”，并在 DSWave 中设置通道、时基和触发等采集参数。</li>
+<li>点击顶部绿色采集按钮开始采集。</li>
+</ol>
+<blockquote>
+<p>在同步模式下，开始采集前可先调整参数，此时示波器仍保持原有设置。点击“采集”后，当前设置的参数统一生效；采集过程中继续调整参数，修改会实时生效。</p>
+</blockquote>
+<p><img alt="按标注顺序打开选项、选择同步模式并开始采集" src="../docs/images/01_quick_start/control_use_01.png"></p>
+<p>进入同步模式后，璞石示波器左下角显示锁图标，如下图所示。</p>
+<p><img src="../docs/images/01_quick_start/control_use_02.jpg" alt="璞石示波器同步模式下左下角的锁图标" width="640"></p>
+<h3 id="62-停止采集并查看波形">6.2 停止采集并查看波形</h3>
+<p>再次点击顶部采集按钮停止采集，波形会自动上传，无需点击璞石示波器的 Wi-Fi 图标。等待传输窗口关闭后，在 DSWave 中查看本次波形。</p>
+<blockquote>
+<p><strong>单次采集说明：</strong> 同步模式下，示波器完成单次采集后会自动停止，但不会自动向 DSWave 上传波形。即使示波器已显示停止，仍需在 DSWave 中点击“停止”，才能启动本次波形上传。等待传输完成后，即可查看波形。</p>
+</blockquote>
+<p>下面的动图展示停止采集、自动传输和波形显示的过程。</p>
+<p><img alt="同步模式停止采集后自动上传并显示波形" src="../docs/images/01_quick_start/control_use_transfer_01.gif"></p>
+<p><strong>成功判据：</strong> DSWave 显示本次采集的波形，参数与本次设置一致，波形与输入信号相符。</p>
+<p>需要恢复示波器触摸操作时，可以在 DSWave 中切回“非同步”，或短按璞石示波器侧面的电源键（屏幕左下角锁图标附近的侧面）。确认左下角锁图标消失、触摸操作恢复。不再使用该设备时，直接关闭 DSWave 中对应的设备标签页即可，模块会通知璞石示波器退出同步模式，无需事先手动切换。</p>
+<p>无论使用同步还是非同步模式，DSWave 都在停止采集并完成波形传输后显示本次波形，采集期间不会实时刷新本次波形。</p>
+<h2 id="7-首次使用问题速查">7. 首次使用问题速查</h2>
+<h3 id="71-常见使用问题">7.1 常见使用问题</h3>
+<p><strong>为什么 DSWave 的“自动测量”是空白的？</strong></p>
+<p>“自动测量”需要在采集过程中计算。无线模式下，波形在采集结束后才上传，示波器上的测量值也不会随波形上传。传输完成后，可使用 DSWave 的“区域测量”等功能。</p>
+<p><strong>同步模式下，单次采集已经停止，怎么上传波形？</strong></p>
+<p>示波器自动停止后，在 <strong>DSWave 顶部点击“停止”</strong>，即可上传本次波形。</p>
+<p><strong>有多个无线扩展模块，怎么选对设备？</strong></p>
+<p>配网时记下模块热点名称的末六位，在 DSWave 中选择相同后缀的设备。例如，热点 <code>DSTouch-1F26DC</code> 对应设备 <code>DS4T252-1F26DC</code>。<a href="#3-首次配网">查看配网图示</a></p>
+<p><strong>DSWave 能同步哪些参数？</strong></p>
+<p>当前支持时基、采样深度，以及通道和触发设置中的具体参数。支持范围以文档列出的项目为准，未列出的项目暂不保证支持同步。<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#4-%E5%BD%93%E5%89%8D%E5%8F%82%E6%95%B0%E5%91%BD%E4%BB%A4%E7%99%BD%E5%90%8D%E5%8D%95">查看支持同步的参数列表</a></p>
+<h3 id="72-按现象排查">7.2 按现象排查</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模块未亮灯</td>
+<td>核对示波器供电和模块安装情况</td>
+</tr>
+<tr>
+<td>配网页打不开</td>
+<td>确认已连接模块热点，并在浏览器地址栏手动输入 <code>http://192.168.1.1/</code></td>
+</tr>
+<tr>
+<td>页面提示成功，但配网灯仍为红色</td>
+<td>核对网络名称、密码和信号；长按 <code>Link</code> 配网按键约 2 秒后重新配置</td>
+</tr>
+<tr>
+<td>DSWave 搜索不到设备</td>
+<td>先确认设备未被其他窗口或客户端连接；断开原连接后重新搜索。再确认配网灯为绿色、PC 已回到同一局域网，检查路由器是否阻止客户端互访</td>
+</tr>
+<tr>
+<td>璞石示波器提示未检测到模块</td>
+<td>检查供电与安装，确认模块配网成功并等待初始化完成</td>
+</tr>
+<tr>
+<td>使用过程中示波器与模块突然断联，Wi-Fi 图标带斜杠并闪烁</td>
+<td>按下无线扩展模块上的 <code>RST</code> 按键，复位 ESP32 模块</td>
+</tr>
+<tr>
+<td>璞石示波器提示确认已连接 DSWave</td>
+<td>在 DSWave 中搜索并连接设备，确认设备标签页已经出现</td>
+</tr>
+<tr>
+<td>非同步模式没有可传输波形</td>
+<td>在璞石示波器完成一次采集并停止，再点击高亮 Wi-Fi 图标</td>
+</tr>
+<tr>
+<td>同步模式触摸屏不可操作</td>
+<td>属于同步模式的正常行为；需要触摸操作时切回非同步</td>
+</tr>
+<tr>
+<td>传输中断</td>
+<td>恢复网络并重新连接设备，重新采集、上传；不要将未完成的传输作为有效结果</td>
+</tr>
+</tbody>
+</table>
+<p>烧录和启动相关问题见<a href="reader.html?doc=docs%2F02_build_and_flash.md#troubleshooting">烧录问题速查</a>。其他问题先记录 DSWave 版本、操作步骤、模块指示灯状态和界面截图，再向维护方反馈。</p>
+</template>
+
+<template data-document-path="docs/02_build_and_flash.md" data-document-title="开发环境、接线、烧录与调试">
+<h1 id="开发环境接线烧录与调试">开发环境、接线、烧录与调试</h1>
+<p>本文适用于璞石示波器（DSTouch）无线扩展模块（ESP32-C5-WROOM-1），包含使用现成 BIN 和自行编译源码两种方式。从准备软件、接线、烧录到复位运行，均在本篇完成。已烧录且正常运行的模块直接阅读<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。</p>
+<p>配图可点击查看原图，便于核对接口丝印和接线细节。</p>
+<h2 id="1-选择烧录方式">1. 选择烧录方式</h2>
+<p>选择一条准备路线，再按箭头完成接线、烧录和运行检查。</p>
+<p><img alt="两条烧录路线：分别准备现成 BIN 或编译源码，共用接线与供电；分别设置图形工具或终端，再进入下载模式、烧录并复位运行" src="../docs/images/02_build_and_flash/flashing_routes.svg"></p>
+<ul>
+<li><strong>直接使用现成固件：</strong> <a href="#prebuilt-firmware">从 2.1 开始</a>，跳过 2.2 和 4.2。</li>
+<li><strong>修改源码后自行编译：</strong> <a href="#source-build">从 2.2 开始</a>，跳过 2.1 和 4.1。</li>
+</ul>
+<p><a id="prepare"></a></p>
+<h2 id="2-准备固件和软件">2. 准备固件和软件</h2>
+<p><a id="prebuilt-firmware"></a></p>
+<h3 id="21-使用现成-bin准备合并固件和图形烧录工具">2.1 使用现成 BIN：准备合并固件和图形烧录工具</h3>
+<h4 id="获取固件">获取固件</h4>
+<p>固件存放在 <a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md"><code>examples/01_prebuilt_firmware/</code></a>。先阅读该目录说明，核对固件版本、适用硬件及对已有配置的影响，再将对应 BIN 保存到电脑。</p>
+<p>下载或复制文件后，按<a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md#%E6%96%87%E4%BB%B6%E6%A0%A1%E9%AA%8C">预编译固件说明</a>核对文件大小与 SHA-256，确认文件一致后再烧录。</p>
+<p>本路线使用包含引导程序、分区表和应用等烧录内容的<strong>完整合并固件</strong>，实际文件名和版本以预编译固件说明为准，从 <strong><code>0x00</code></strong> 地址烧录。该地址只适用于本项目提供的完整合并固件；自行编译得到的独立应用 BIN 不适用，应使用构建生成的烧录参数。</p>
+<h4 id="准备图形烧录工具">准备图形烧录工具</h4>
+<p>工具下载及完整使用说明见<a href="https://docs.espressif.com/projects/esp-test-tools/zh_CN/latest/esp32/production_stage/tools/flash_download_tool.html">乐鑫官方 Flash 下载工具用户指南</a>。需要了解图形界面、按钮或其他参数的含义时，可继续查阅该指南。本手册图示使用 <code>flash_download_tool_3.9.11.exe</code>。</p>
+<p><a href="../docs/images/02_build_and_flash/figure-08.png"><img src="../docs/images/02_build_and_flash/figure-08.png" alt="烧录软件启动文件" width="640"></a></p>
+<p>双击启动程序，按下表选择芯片与下载方式，然后点击 <strong>OK</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChipType</td>
+<td>ESP32-C5</td>
+</tr>
+<tr>
+<td>WorkMode</td>
+<td>Develop</td>
+</tr>
+<tr>
+<td>LoadMode</td>
+<td>UART</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/flash_download_tool_01.png"><img src="../docs/images/02_build_and_flash/flash_download_tool_01.png" alt="烧录工具启动设置：ESP32-C5、Develop、UART" width="209"></a></p>
+<p><strong>准备完成的判据：</strong> 已获取适用硬件的完整合并 BIN，并打开 ESP32-C5 的烧录软件主界面。接下来直接进入<a href="#hardware-connection">第 3 节</a>，跳过 2.2 节。</p>
+<p><a id="source-build"></a></p>
+<h3 id="22-自行编译准备开发环境并构建">2.2 自行编译：准备开发环境并构建</h3>
+<p><a id="development-environment"></a></p>
+<h4 id="安装和检查开发环境">安装和检查开发环境</h4>
+<p>本工程使用 <strong>VS Code + ESP-IDF v5.5.3</strong>，目标芯片为 <strong>ESP32-C5</strong>。以下官方资料用于补充本手册未展开的工具用法，也便于进一步学习：</p>
+<table>
+<thead>
+<tr>
+<th>想了解的内容</th>
+<th>官方资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code 基本界面、资源管理器、命令面板和编辑器操作</td>
+<td><a href="https://code.visualstudio.com/docs/editing/getting-started/userinterface">VS Code 用户界面说明（英文）</a></td>
+</tr>
+<tr>
+<td>ESP-IDF 开发环境搭建与基本开发流程</td>
+<td><a href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.3/esp32c5/get-started/index.html">ESP-IDF v5.5.3 入门指南（ESP32-C5）</a></td>
+</tr>
+<tr>
+<td>在 VS Code 中安装和配置 ESP-IDF 扩展</td>
+<td><a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/installation.html">ESP-IDF 扩展安装说明</a></td>
+</tr>
+<tr>
+<td>使用扩展的图形界面完成构建、烧录和查看日志</td>
+<td><a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/buildproject.html">构建项目</a> · <a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/flashdevice.html">烧录项目</a> · <a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/monitoroutput.html">监视输出</a></td>
+</tr>
+<tr>
+<td>ESP-IDF 扩展的其他功能和完整教程</td>
+<td><a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/index.html">ESP-IDF 扩展官方文档</a></td>
+</tr>
+</tbody>
+</table>
+<p>官方教程中的示例开发板和软件版本可能与本项目不同。本模块的版本要求、接线、固件选择和烧录参数按本手册对应章节执行。</p>
+<p>安装时选择 <strong>ESP-IDF v5.5.3</strong>。使用 VS Code 打开仓库中的 <code>firmware/</code> 目录，即同时包含 <code>CMakeLists.txt</code>、<code>main/</code> 和 <code>partitions.csv</code> 的目录。在命令面板（<code>Ctrl+Shift+P</code>）中运行 <strong>ESP-IDF: Open ESP-IDF Terminal</strong>。本篇所有 <code>idf.py</code> 命令均在这个终端、<code>firmware/</code> 目录下执行。</p>
+<pre><code class="language-powershell">idf.py --version
+</code></pre>
+<p>输出应显示 <code>ESP-IDF v5.5.3</code>。若提示找不到 <code>idf.py</code> 或版本不符，先检查扩展选用的 ESP-IDF 环境。</p>
+<p><a id="project-configuration"></a></p>
+<h4 id="检查项目配置">检查项目配置</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前工程配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标芯片</td>
+<td>ESP32-C5（<code>esp32c5</code>）</td>
+</tr>
+<tr>
+<td>Flash 配置容量 / 模式 / 频率</td>
+<td>8 MB / DIO / 80 MHz</td>
+</tr>
+<tr>
+<td>PSRAM</td>
+<td>Quad / 40 MHz</td>
+</tr>
+<tr>
+<td>CPU 频率</td>
+<td>240 MHz</td>
+</tr>
+<tr>
+<td>分区表</td>
+<td><code>partitions.csv</code></td>
+</tr>
+<tr>
+<td>日志波特率</td>
+<td>115200</td>
+</tr>
+</tbody>
+</table>
+<p>这些值可在 <a href="../firmware/sdkconfig.defaults"><code>firmware/sdkconfig.defaults</code></a>、构建时的本地 <code>firmware/sdkconfig</code> 和 <a href="../firmware/partitions.csv"><code>firmware/partitions.csv</code></a> 中核对。表中的 Flash 容量是工程配置值，不代表所有硬件版本的实际芯片容量。</p>
+<p>使用当前配置前，确认模块实际 Flash 容量至少为 8 MB；4 MB 硬件不能直接使用当前分区布局。沿用旧版 <code>sdkconfig</code> 时，应先核对 Flash 容量配置和分区表是否与当前工程一致。</p>
+<p><code>sdkconfig.defaults</code> 提供默认配置，实际构建使用本地 <code>sdkconfig</code>；已有 <code>sdkconfig</code> 时，默认配置不会自动覆盖其中的设置。不要为了执行教程而重置已有配置或修改分区表。</p>
+<p>首次获取源码、尚无本地 <code>sdkconfig</code> 时，先执行：</p>
+<pre><code class="language-powershell">idf.py set-target esp32c5
+</code></pre>
+<p>已有 <code>sdkconfig</code> 且目标为 <code>esp32c5</code> 时，直接进入编译步骤。<code>set-target</code> 会清理构建目录并重新生成配置，原配置通常保存为 <code>sdkconfig.old</code>；确需切换目标时，先另外备份自己的配置。</p>
+<h4 id="编译固件">编译固件</h4>
+<pre><code class="language-powershell">idf.py build
+</code></pre>
+<p>正常完成后，终端显示 <code>Project build complete</code>，并给出烧录提示。默认构建目录下的主要产物为：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build/bootloader/bootloader.bin</code></td>
+<td>引导程序</td>
+</tr>
+<tr>
+<td><code>build/partition_table/partition-table.bin</code></td>
+<td>分区表</td>
+</tr>
+<tr>
+<td><code>build/dstouch_ext_32.bin</code></td>
+<td>独立应用固件，不能作为合并 BIN 从 <code>0x00</code> 烧录</td>
+</tr>
+</tbody>
+</table>
+<p>修改源码后，再次执行 <code>idf.py build</code>。编译失败时先处理终端中的首个错误，成功后再烧录。</p>
+<p><strong>准备完成的判据：</strong> 环境版本正确，构建成功并生成烧录产物。保持 ESP-IDF 终端打开，继续第 3 节；本路线直接使用 <code>idf.py flash</code>，无需手工合并 BIN。</p>
+<p><a id="hardware-connection"></a></p>
+<h2 id="3-连接硬件与供电">3. 连接硬件与供电</h2>
+<h3 id="31-工具准备">3.1 工具准备</h3>
+<p>两种烧录方式均通过 USB 转 TTL 串口工具连接模块。模块由已开机的璞石示波器供电。</p>
+<table>
+<thead>
+<tr>
+<th>物品</th>
+<th>要求 / 用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB 转 TTL 工具</td>
+<td>提供 GND、RX / RXD、TX / TXD 接点，串口信号电平适用于 3.3 V 模块；安装对应驱动</td>
+</tr>
+<tr>
+<td>快速烧录用弹簧探针</td>
+<td>4 Pin（4 针），针间距 1.25 mm，带连接线；标记其中一端</td>
+</tr>
+<tr>
+<td>持续调试用焊线</td>
+<td>需要反复下载或查看日志时，将下载孔焊线引出；焊接时断电</td>
+</tr>
+<tr>
+<td>璞石示波器及扩展模块</td>
+<td>模块插入主机对应接口，由开机的主机提供 3.3 V 电源</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/figure-03.png"><img src="../docs/images/02_build_and_flash/figure-03.png" alt="USB 转 TTL 串口工具 UTS-T04 示例" width="600"></a></p>
+<p>图示为 UTS-T04，可使用符合上述要求的其他 USB 转 TTL 工具。本流程使用 GND、RX、TX 三路连接，USB 转 TTL 的 VCC 不连接模块。</p>
+<p><a href="../docs/images/02_build_and_flash/figure-04.png"><img src="../docs/images/02_build_and_flash/figure-04.png" alt="用于快速下载程序的手持弹簧探针" width="600"></a></p>
+<p>照片用于说明器材，不限定采购型号。</p>
+<h3 id="32-识别模块与下载接口">3.2 识别模块与下载接口</h3>
+<p><a href="../docs/images/02_build_and_flash/figure-01.png"><img src="../docs/images/02_build_and_flash/figure-01.png" alt="元件面：模组、Link / RST 按键及 D1 指示灯位置" width="320"></a>
+<a href="../docs/images/02_build_and_flash/figure-02.png"><img src="../docs/images/02_build_and_flash/figure-02.png" alt="背面：电路板标识与 J2 下载接口丝印" width="320"></a></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>图示设备信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模组标识</td>
+<td>ESP32-C5-WROOM-1</td>
+</tr>
+<tr>
+<td>板上标识</td>
+<td><code>DSTOUCH_ESP32_V221_P20260921</code></td>
+</tr>
+<tr>
+<td>J2 接口顺序</td>
+<td>从方形 GND 焊盘起：GND → BOOT → TX0 → RX0</td>
+</tr>
+<tr>
+<td>复位按键</td>
+<td>RST</td>
+</tr>
+</tbody>
+</table>
+<p>接线以手中电路板丝印为准。若板型或接口排列与图示不同，应先取得对应硬件的接线说明。</p>
+<h3 id="33-选择探针或焊线接法">3.3 选择探针或焊线接法</h3>
+<h4 id="方式一弹簧探针适合快速烧录">方式一：弹簧探针，适合快速烧录</h4>
+<p>以探针上选定并标记的一端为 1 号，按下表接线：</p>
+<table>
+<thead>
+<tr>
+<th>探针序号</th>
+<th>对应模块 J2</th>
+<th>连接 USB 转 TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1（标记端）</td>
+<td>GND（方形焊盘）</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOOT</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TX0</td>
+<td>RX / RXD</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RX0</td>
+<td>TX / TXD</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/figure-05.png"><img src="../docs/images/02_build_and_flash/figure-05.png" alt="探针标记端对准模块方形 GND 焊盘" width="640"></a></p>
+<p>当串口工具只有一个 GND 接点时，将探针第 1、2 路短接。图示锡桥位于探针侧，仅连接这两路接地线。图片方向可以变化，对位始终以针号和模块丝印为准。</p>
+<p><a href="../docs/images/02_build_and_flash/figure-06.png"><img src="../docs/images/02_build_and_flash/figure-06.png" alt="USB 转 TTL 工具与弹簧探针的完整接线" width="300"></a></p>
+<p>烧录时需要持续按压探针，保持四个触点接触稳定，直至软件提示完成。需要持续查看运行日志时，使用下面的焊线方式。</p>
+<h4 id="方式二焊线适合反复下载和串口调试">方式二：焊线，适合反复下载和串口调试</h4>
+<p>将 J2 下载孔通过导线引出，BOOT 单独引出一根导线：</p>
+<table>
+<thead>
+<tr>
+<th>模块 J2 焊盘</th>
+<th>连接 USB 转 TTL</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>公共地线</td>
+</tr>
+<tr>
+<td>TX0</td>
+<td>RX / RXD</td>
+<td>接收模块发出的串口信息</td>
+</tr>
+<tr>
+<td>RX0</td>
+<td>TX / TXD</td>
+<td>向模块发送串口数据</td>
+</tr>
+<tr>
+<td>BOOT</td>
+<td>单独引出导线</td>
+<td>进入下载模式时临时接 GND；正常运行时解除接地</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/figure-13.png"><img src="../docs/images/02_build_and_flash/figure-13.png" alt="下载孔焊接导线引出示例" width="640"></a></p>
+<h3 id="34-检查串口并由主机供电">3.4 检查串口并由主机供电</h3>
+<ol>
+<li>核对 GND、BOOT、TX0、RX0 的接线和引脚对应关系。</li>
+<li>将 USB 转 TTL 工具插入电脑，在 Windows 设备管理器中确认设备及其实际串口；未识别时先安装对应驱动。</li>
+<li>将扩展模块插入璞石示波器对应接口，再将主机开机，为模块供电。</li>
+<li>关闭占用该串口的串口助手、监视器或其他烧录程序。</li>
+</ol>
+<p><a href="../docs/images/02_build_and_flash/figure-07.png"><img src="../docs/images/02_build_and_flash/figure-07.png" alt="扩展模块接入璞石示波器并由主机供电" width="640"></a></p>
+<p><strong>连接完成的判据：</strong> 接线与表格一致，主机已开机，电脑能识别 USB 转 TTL 串口。此时继续第 4 节准备烧录操作，进入下载模式的具体顺序见第 4.3 节。</p>
+<p>下文命令中的 <strong><code>&lt;实际串口&gt;</code></strong> 必须替换成设备管理器中的端口，例如 <code>COM5</code>；示例端口不是固定值。</p>
+<p><a id="flash"></a></p>
+<h2 id="4-烧录程序">4. 烧录程序</h2>
+<p>按所选路线完成 4.1 或 4.2，然后执行共用的 4.3。烧录前核对固件与硬件是否匹配；更新已有设备时，先阅读<a href="#configuration-reset">配置保留条件</a>并记录需要恢复的设置。</p>
+<h3 id="41-使用现成-bin设置图形烧录工具">4.1 使用现成 BIN：设置图形烧录工具</h3>
+<p>在第 2.1 节打开的烧录软件主界面中设置：</p>
+<table>
+<thead>
+<tr>
+<th>操作项</th>
+<th>设置方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固件文件</td>
+<td>点击固件行的“…”选择本项目提供的完整合并 BIN，并勾选该行</td>
+</tr>
+<tr>
+<td>地址</td>
+<td>填写 <code>0x00</code>，仅用于上述完整合并固件</td>
+</tr>
+<tr>
+<td>COM</td>
+<td>选择 USB 转 TTL 的实际串口</td>
+</tr>
+<tr>
+<td>BAUD</td>
+<td>可设置为 <code>1152000</code>；截图使用 <code>115200</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/flash_download_tool_02.png"><img src="../docs/images/02_build_and_flash/flash_download_tool_02.png" alt="烧录参数设置：选择合并 BIN 和 0x00 地址、实际串口及 115200 波特率，START 按钮在左下角" width="393"></a></p>
+<p>图中标号 <strong>1</strong> 对应固件行及烧录地址，<strong>2</strong> 对应 COM，<strong>3</strong> 对应 BAUD，<strong>4</strong> 对应 START。截图中的文件路径和 <code>COM13</code> 仅为示例，应分别选择自己的完整合并 BIN 和实际串口。</p>
+<p><strong>波特率说明：</strong> 本文烧录工具截图中的 BAUD 均为 <code>115200</code>，实际烧录时可设置为 <code>1152000</code>。如果下载不稳定，可改回 <code>115200</code> 重试。此处为烧录通信波特率，第 5.2 节查看运行日志时仍使用 <code>115200</code>。</p>
+<p>确认固件行已勾选、地址和串口正确。<strong>暂不点击 START</strong>，跳过 4.2，继续 4.3 进入下载模式后再开始下载。</p>
+<h3 id="42-自行编译准备-esp-idf-终端">4.2 自行编译：准备 ESP-IDF 终端</h3>
+<p>保持第 2.2 节的 ESP-IDF 终端位于 <code>firmware/</code>，确认构建成功、实际串口已确定且未被其他程序占用。继续 4.3，进入下载模式后执行其中的烧录命令。</p>
+<p>该路线由 ESP-IDF 按构建生成的参数写入引导程序、分区表和应用等烧录文件，无需手工填写各 BIN 地址。</p>
+<p><a id="download-mode"></a></p>
+<h3 id="43-进入下载模式并开始下载">4.3 进入下载模式并开始下载</h3>
+<h4 id="第一步按接线方式进入下载模式">第一步：按接线方式进入下载模式</h4>
+<p>模块保持主机供电。选择与你的接线方式对应的操作：</p>
+<table>
+<thead>
+<tr>
+<th>接线方式</th>
+<th>操作顺序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弹簧探针</td>
+<td>标记端对准方形 GND 焊盘，持续按压四个触点 → 按一下模块 <strong>RST</strong> → 保持探针接触，执行下面的下载操作</td>
+</tr>
+<tr>
+<td>焊线</td>
+<td>将 BOOT 导线临时接 GND → 按一下模块 <strong>RST</strong> → 解除 BOOT 接地 → 执行下面的下载操作</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/figure-11.png"><img src="../docs/images/02_build_and_flash/figure-11.png" alt="主机供电时的探针对位及 RST 按键位置" width="640"></a></p>
+<p>探针方式下，从进入下载模式到烧录完成都要持续按压；复位使用板上标注 <strong>RST</strong> 的按键。</p>
+<h4 id="第二步启动对应的烧录操作">第二步：启动对应的烧录操作</h4>
+<ul>
+<li><strong>使用现成 BIN：</strong> 点击图形烧录工具的 <strong>START</strong>。</li>
+<li><strong>自行编译：</strong> 在已准备好的 ESP-IDF 终端执行：</li>
+</ul>
+<pre><code class="language-powershell">idf.py -p &lt;实际串口&gt; -b 115200 flash
+</code></pre>
+<p>等待写入和校验完成，期间保持主机供电和接线稳定。出现错误时按<a href="#troubleshooting">问题速查</a>处理，再重新进入下载模式重试。</p>
+<p>图形工具的烧录过程可对照以下两张截图：</p>
+<p><strong>SYNC / 同步：</strong> 工具正在与模块建立下载通信，此状态不表示烧录完成。若一直停在此处，按<a href="#troubleshooting">问题速查</a>检查串口、接线和下载模式。</p>
+<p><a href="../docs/images/02_build_and_flash/flash_download_tool_03.png"><img src="../docs/images/02_build_and_flash/flash_download_tool_03.png" alt="烧录工具显示 SYNC / 同步，正在建立下载通信" width="393"></a></p>
+<p><strong>Download / 下载中：</strong> 工具正在下载固件。保持主机供电和接线稳定；使用探针时继续按压，等待 FINISH。</p>
+<p><a href="../docs/images/02_build_and_flash/flash_download_tool_04.png"><img src="../docs/images/02_build_and_flash/flash_download_tool_04.png" alt="烧录工具显示 Download / 下载中，底部显示下载进度" width="393"></a></p>
+<h4 id="第三步确认下载完成">第三步：确认下载完成</h4>
+<table>
+<thead>
+<tr>
+<th>烧录方式</th>
+<th>下载完成的判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图形工具</td>
+<td>显示 <strong>FINISH / 完成</strong>，没有下载失败提示</td>
+</tr>
+<tr>
+<td>ESP-IDF</td>
+<td>烧录命令完成写入、校验并正常结束，没有错误退出</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../docs/images/02_build_and_flash/flash_download_tool_05.png"><img src="../docs/images/02_build_and_flash/flash_download_tool_05.png" alt="烧录工具显示 FINISH / 完成" width="393"></a></p>
+<p><strong>烧录完成表示固件已写入，仍需执行第 5 节的复位与功能检查。</strong></p>
+<p><a id="run-and-debug"></a></p>
+<h2 id="5-复位运行与串口调试">5. 复位运行与串口调试</h2>
+<h3 id="51-退出下载模式并复位">5.1 退出下载模式并复位</h3>
+<ol>
+<li>确认烧录已经完成。</li>
+<li>探针方式下，移开探针；焊线方式下，确认 BOOT 已解除接地，GND、TX0、RX0 可继续保留用于调试。</li>
+<li>保持主机开机供电，再按一下模块 <strong>RST</strong>，使模块正常启动。</li>
+</ol>
+<p>接下来按<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>完成配网、连接 DSWave 和波形传输检查。需要查看启动过程或排查运行问题时，继续下面的串口调试步骤。</p>
+<h3 id="52-持续查看串口日志">5.2 持续查看串口日志</h3>
+<p>使用第 3.3 节的焊线接法，保持 BOOT 解除接地、模块由主机供电。先关闭烧录工具对串口的占用，再选择下面一种查看方式；同一端口同时只由一个程序打开。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>串口助手</td>
+<td>打开 USB 转 TTL 对应的实际 COM 口，波特率设置为 <code>115200</code>，查看接收窗口</td>
+</tr>
+<tr>
+<td>ESP-IDF monitor</td>
+<td>在本工程 ESP-IDF 终端执行下面的命令，按 <code>Ctrl+]</code> 退出</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-powershell">idf.py -p &lt;实际串口&gt; monitor
+</code></pre>
+<p>打开接收窗口后，需要重新观察完整启动过程时按一下模块 RST。以下为当前源码中的日志示例，是否输出取决于固件版本及日志级别；未出现某行日志本身不能证明启动失败。</p>
+<table>
+<thead>
+<tr>
+<th>日志片段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reset reason = ...</code></td>
+<td>启动时打印的复位原因</td>
+</tr>
+<tr>
+<td><code>build for dstouch.</code></td>
+<td>运行璞石示波器固件分支</td>
+</tr>
+<tr>
+<td><code>has no config, go to run config service</code></td>
+<td>未加载到完整 Wi-Fi 配置，进入配网分支</td>
+</tr>
+<tr>
+<td><code>the config is exits, go to connect wifi.</code></td>
+<td>已有 Wi-Fi 配置，开始连接路由器；不代表已连接成功</td>
+</tr>
+</tbody>
+</table>
+<p><strong>运行检查的判据：</strong> 模块没有持续重启或启动错误，并能按快速开始完成配网、连接和波形传输。串口有输出不能代替实际功能检查。</p>
+<p><a id="reflash-and-troubleshooting"></a></p>
+<h2 id="6-重新烧录清除配置与问题处理">6. 重新烧录、清除配置与问题处理</h2>
+<p><a id="configuration-reset"></a></p>
+<h3 id="61-配置保留与清除">6.1 配置保留与清除</h3>
+<p><strong>现成合并 BIN：</strong> 按<a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md#%E9%87%8D%E6%96%B0%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE">对应固件的配置说明</a>准备需要恢复的设置；当前提供的完整合并 BIN 不保留模块原有配置，烧录后需要重新配网并核对设备参数，不能套用下面普通 <code>idf.py flash</code> 的保留条件。</p>
+<p><strong>自行编译：</strong> 在分区布局不变、烧录范围不覆盖 NVS 的前提下，普通 <code>idf.py flash</code> 保留已存储的 Wi-Fi 和设备参数，因此重新烧录后不一定重新进入首次配网。</p>
+<p>如果从旧版 <code>factory</code> 分区布局升级，NVS 的位置和大小已经变化，上述配置保留条件不成立。先记录需要恢复的 Wi-Fi 和设备设置，再按当前工程生成的完整烧录参数更新，不能只替换应用 BIN。启动后核对设置并按需重新配网。</p>
+<p>只有明确需要清除全部配置时，才执行以下命令；先确认目标串口、记录需要保留的信息，并确保已有可用构建产物。按第 4.3 节进入下载模式后执行擦除；擦除结束后再次进入下载模式，再执行烧录：</p>
+<pre><code class="language-powershell">idf.py -p &lt;实际串口&gt; erase-flash
+# 擦除结束后，按第 4.3 节重新进入下载模式，再执行下一条命令。
+idf.py -p &lt;实际串口&gt; -b 115200 flash
+</code></pre>
+<p><code>erase-flash</code> 会清除整片 Flash，包括固件、Wi-Fi 和设备参数。重新烧录后，按第 5 节复位运行并重新配网。</p>
+<p>当前源码工程的分区表采用 8 MB Flash 双 OTA 槽布局：<code>ota_0</code> 偏移 <code>0x020000</code>、<code>ota_1</code> 偏移 <code>0x400000</code>，各 3968 KB；NVS 偏移 <code>0x009000</code>，大小 24 KB，另有 <code>otadata</code> 和 <code>phy_init</code> 分区。完整布局见 <a href="../firmware/partitions.csv"><code>firmware/partitions.csv</code></a>。本篇采用有线烧录流程。</p>
+<p><a id="troubleshooting"></a></p>
+<h3 id="62-问题速查">6.2 问题速查</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预编译固件目录没有 BIN，或文件校验不一致</td>
+<td>重新获取完整项目或对应 BIN，并核对<a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md#%E6%96%87%E4%BB%B6%E6%A0%A1%E9%AA%8C">固件说明</a>中的文件大小与 SHA-256；也可按第 2.2 节自行构建</td>
+</tr>
+<tr>
+<td>找不到 <code>idf.py</code></td>
+<td>使用 ESP-IDF 扩展提供的终端，检查环境安装及选用版本</td>
+</tr>
+<tr>
+<td>编译失败或目标芯片不符</td>
+<td>检查 ESP-IDF 版本、本地配置及首个错误；不要盲目重置已有 <code>sdkconfig</code></td>
+</tr>
+<tr>
+<td>找不到串口或串口无法打开</td>
+<td>检查设备管理器、USB 转 TTL 驱动和实际端口，关闭占用串口的软件</td>
+</tr>
+<tr>
+<td>一直停在 <code>Connecting...</code> 或图形工具无法开始下载</td>
+<td>核对端口、主机供电、TX/RX 交叉接线及 GND；按第 4.3 节检查 BOOT 与 RST 的操作顺序</td>
+</tr>
+<tr>
+<td>写入中途失败</td>
+<td>检查主机供电、线缆和探针触点，确认使用 115200 烧录波特率，重新进入下载模式后重试</td>
+</tr>
+<tr>
+<td>烧录完成但无法运行</td>
+<td>移开探针或解除 BOOT 接地后按 RST；核对使用的是完整合并 BIN 还是独立应用 BIN，并检查固件与硬件是否匹配</td>
+</tr>
+<tr>
+<td>日志乱码或没有输出</td>
+<td>检查焊线、串口、115200 波特率和串口占用；确认 BOOT 已解除接地、模块正常启动，并核对固件日志级别</td>
+</tr>
+<tr>
+<td>重新烧录后仍连接原 Wi-Fi</td>
+<td>按第 6.1 节区分合并 BIN 与普通源码烧录的配置保留条件；需要清除时再执行擦除操作</td>
+</tr>
+</tbody>
+</table>
+<p>本节未覆盖的环境配置、扩展运行或其他通用软件问题，可进一步查阅 <a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/troubleshooting.html">ESP-IDF 扩展故障排除</a>和<a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/zh_CN/latest/faqs.html">常见问题</a>。</p>
+</template>
+
+<template data-document-path="examples/01_prebuilt_firmware/README.md" data-document-title="无线扩展模块预编译固件">
+<h1 id="无线扩展模块预编译固件">无线扩展模块预编译固件</h1>
+<p>本目录提供璞石示波器（DSTouch）无线扩展模块的完整合并 BIN，供用户通过图形烧录工具直接烧录，无需安装 ESP-IDF。需要修改源码时，可使用 <a href="reader.html?doc=firmware%2FREADME.md"><code>firmware/</code></a> 中的工程。</p>
+<h2 id="固件说明">固件说明</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用途</td>
+<td>璞石示波器无线扩展模块固件</td>
+</tr>
+<tr>
+<td>固件文件</td>
+<td><a href="../examples/01_prebuilt_firmware/dstouch_esp32_flashtool_v1.0.0.bin">dstouch_esp32_flashtool_v1.0.0.bin</a></td>
+</tr>
+<tr>
+<td>发布版本</td>
+<td><code>1.0.0</code></td>
+</tr>
+<tr>
+<td>适用示波器</td>
+<td>DS4T252、DS4T1012</td>
+</tr>
+<tr>
+<td>适用模块</td>
+<td>ESP32-C5 无线扩展模块，8 MB Flash</td>
+</tr>
+<tr>
+<td>文件形式</td>
+<td>包含引导程序、分区表和应用等烧录内容的完整合并 BIN</td>
+</tr>
+<tr>
+<td>文件大小</td>
+<td>1,189,376 字节</td>
+</tr>
+<tr>
+<td>烧录起始地址</td>
+<td><code>0x00</code>，仅适用于本目录提供的完整合并固件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="重新烧录与配置">重新烧录与配置</h2>
+<p><strong>按完整合并 BIN 从 <code>0x00</code> 烧录时，不保留模块原有的 Wi-Fi 和设备参数配置。</strong> 此文件包含模块配置存储区域，烧录前请记录需要恢复的 Wi-Fi 和设备设置；烧录完成后重新配网，并核对设备参数。</p>
+<p>具体接线、工具设置、下载模式和复位步骤统一见下方的图文烧录流程。</p>
+<h2 id="文件校验">文件校验</h2>
+<p>下载或复制文件后，可核对文件大小与 SHA-256。该文件的 SHA-256 为：</p>
+<pre><code class="language-text">36ae778ff9b48d823141547a4a2f32ae0f33d8278b8733125d258ff59fb90816
+</code></pre>
+<p>在项目根目录打开 PowerShell，执行：</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\examples\01_prebuilt_firmware\dstouch_esp32_flashtool_v1.0.0.bin
+</code></pre>
+<p>输出的 <code>Hash</code> 应与上面的值一致，字母大小写不影响比较。文件校验一致后，再按烧录流程操作；烧录完成后仍需确认模块能够配网、连接并传输波形。</p>
+<h2 id="使用入口">使用入口</h2>
+<ul>
+<li><a href="reader.html?doc=docs%2F02_build_and_flash.md#prebuilt-firmware">使用现成 BIN：准备软件、接线、烧录和复位运行</a>。全部操作在同一篇文档内完成，接线图和烧录步骤统一维护在该文档。</li>
+<li><a href="reader.html?doc=docs%2F02_build_and_flash.md#source-build">修改源码并自行构建</a>。</li>
+<li><a href="reader.html?doc=docs%2F01_quick_start.md">已烧录模块：配网并连接 DSWave</a>。</li>
+</ul>
+<h2 id="第三方许可">第三方许可</h2>
+<p>分发本版本的 BIN 时，请随附<a href="../LICENSES/firmware_1.0.0_third_party.txt">固件 1.0.0 第三方许可（TXT）</a>。</p>
+</template>
+
+<template data-document-path="examples/02_physical_controller/README.md" data-document-title="ESP32-S3 无线按键演示">
+<h1 id="esp32-s3-无线按键演示">ESP32-S3 无线按键演示</h1>
+<p>用 ESP32-S3-N16R8 开发板外接六个低电平有效按键，通过 Wi-Fi 控制 DS4T252：<strong>采集、停止、时基循环、CH1 Invert 开关、CH1 垂直档位循环、CH1 探头比率循环。板载 BOOT 长按 2 秒结束演示。</strong> 此示例不包含波形保存、显示或测量预设。</p>
+<p>演示期间保持同步模式，璞石示波器（DSTouch）本机触摸暂不可用；结束会话后应恢复触摸。</p>
+<p><strong>模块版本要求：</strong> 本示例适配模块固件 <strong><code>1.0.0</code></strong>，使用 token 登录、40 字节波形头和本机退出同步请求。登录及上行封装见下文“会话 token 适配”，完整定义见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>。</p>
+<p><strong>适用机型：DS4T252。</strong> 本示例的时基和垂直档位循环按 DS4T252 设置。开发 DS4T1012 控制器时，应按对应型号调整参数档位。</p>
+<p>首次使用时，按本文末尾的检查步骤核对目标板卡、网络和仪器的实际状态。使用条件见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+<h2 id="1-准备">1. 准备</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制器</td>
+<td>ESP32-S3-N16R8 最小系统开发板，USB 供电</td>
+</tr>
+<tr>
+<td>按钮</td>
+<td>MAX-Key 六键板或六个独立数字按键，3.3V 供电、按下低电平；另保留 GPIO0 板载 BOOT 用于长按退出。RST 仅复位</td>
+</tr>
+<tr>
+<td>仪器</td>
+<td>DS4T252，装有现有无线扩展模块，已完成配网</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>开发板与无线模块位于同一 IPv4 局域网；开发板连接 2.4 GHz Wi-Fi，路由器允许广播且未开启客户端隔离</td>
+</tr>
+<tr>
+<td>开发环境</td>
+<td>ESP-IDF v5.5.3，安装 ESP32-S3 工具链</td>
+</tr>
+</tbody>
+</table>
+<p>模块配网与仪器操作见<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。先退出 DSWave 的设备连接，以及其他网络客户端：模块只允许一个客户端登录。</p>
+<p>首次建议只开一台待演示模块。若现场有多个模块，在配置中指定目标模块 ID；没有指定且发现多个模块时，示例拒绝自动选择。串口会打印发现的模块 ID、名称和产品标识，需由操作者确认目标是 DS4T252。这里只统计能够回复发现请求的模块。</p>
+<h3 id="六键接线">六键接线</h3>
+<p>先断开开发板 USB 电源，再按丝印接线。按键板供应方已说明可使用 3.3V，但商品参数表写为 3.5～5V；首次使用先只接 V/G，测量信号松开约 3.3V、按下约 0V 后再接 GPIO。不要用 5V 供电后直接把信号接到 S3。</p>
+<table>
+<thead>
+<tr>
+<th>按键板接口</th>
+<th>S3 开发板丝印</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V（六个独立模块的 V 均接此电源）</td>
+<td>3V3</td>
+<td>按键供电</td>
+</tr>
+<tr>
+<td>G（所有模块共地）</td>
+<td>GND</td>
+<td>地</td>
+</tr>
+<tr>
+<td>A／第一个按键 S</td>
+<td>4（GPIO4）</td>
+<td>停止</td>
+</tr>
+<tr>
+<td>B／第二个按键 S</td>
+<td>5（GPIO5）</td>
+<td>时基切换下一档</td>
+</tr>
+<tr>
+<td>C／第三个按键 S</td>
+<td>6（GPIO6）</td>
+<td>CH1 V/div 切换下一档</td>
+</tr>
+<tr>
+<td>D／第四个按键 S</td>
+<td>7（GPIO7）</td>
+<td>开始采集</td>
+</tr>
+<tr>
+<td>E／第五个按键 S</td>
+<td>8（GPIO8）</td>
+<td>CH1 Invert 开／关</td>
+</tr>
+<tr>
+<td>F／第六个按键 S</td>
+<td>9（GPIO9）</td>
+<td>CH1 探头比率切换下一档</td>
+</tr>
+</tbody>
+</table>
+<p>GPIO 编号不是排针序号。不同开发板的排针布局和板载外设可能不同，请按实际丝印与原理图确认 GPIO4～9 已引出且没有其他外设占用。</p>
+<p>选脚依据为《ESP32-S3-WROOM-1 &amp; WROOM-1U 技术规格书》v1.4 第 11～13 页：GPIO4～9 可作数字输入；避开 GPIO0/3/45/46 启动配置、GPIO19/20 USB、GPIO43/44 UART0，以及 N16R8 的 GPIO35～37 PSRAM。即使软件不启用 PSRAM，后者也不能用于按键。板载 BOOT 已使用 GPIO0，保持原接法，不接外部功能键。</p>
+<h2 id="2-配置烧录">2. 配置、烧录</h2>
+<p>环境安装方法见<a href="reader.html?doc=docs%2F02_build_and_flash.md#development-environment">开发环境安装说明</a>。<strong>该文档其余部分针对无线模块 ESP32-C5；本示例目标是 ESP32-S3，请使用下面的目录和命令，不复制模块的配置或烧录文件。</strong></p>
+<p>在 ESP-IDF 终端中，从仓库根目录执行：</p>
+<pre><code class="language-powershell">cd examples/02_physical_controller
+idf.py set-target esp32s3
+idf.py menuconfig
+</code></pre>
+<p>首次设置目标时运行 <code>set-target</code>。后续目标已正确时无需重复；它会重建配置，有已有本地配置时请先备份。</p>
+<p>进入 <code>DSTouch button controller</code>，填写：</p>
+<ul>
+<li><code>2.4 GHz Wi-Fi SSID</code>：开发板要连接的 Wi-Fi 名称。</li>
+<li><code>Wi-Fi password</code>：对应密码；开放网络可留空。</li>
+<li><code>Target module ID</code>：单模块演示可留空；多模块时填写目标无线模块的 12 位大写十六进制 ID，不带冒号，不是本开发板的 MAC。</li>
+<li>功能键 A～F 依次接 GPIO <code>4/5/6/7/8/9</code>，对应停止、时基、CH1 垂直档位、开始采集、CH1 Invert、CH1 探头比率；菜单标签带 A～F。</li>
+<li><code>Active-low BOOT exit button GPIO (hold 2 seconds)</code>：默认 <code>0</code>，长按用于退出，短按不控制开始／停止。</li>
+</ul>
+<p>从旧布局升级时，在菜单中将 RUN/STOP/TIMEBASE/INVERT/VDIV/PROBE_RATIO GPIO 分别设为 <code>7/4/5/8/6/9</code>；新默认值不会覆盖已有配置。重新打开并保存 <code>menuconfig</code> 以生成新增配置，保留原 Wi-Fi 和目标模块设置。重复 GPIO 或存储器、USB、UART、启动配置保留脚会在启动时被拒绝；仍需自行确认板载外设占用。</p>
+<p>若编译提示 <code>CONFIG_BUTTON_CONTROLLER_RUN_GPIO</code> 等新增 GPIO 宏未定义，说明构建目录仍使用旧配置。在本示例目录的 ESP-IDF 终端先执行 <code>idf.py reconfigure</code>，再编译；不要直接修改生成的 <code>build/config/sdkconfig.h</code>，也无需删除含 Wi-Fi 设置的 <code>sdkconfig</code>。</p>
+<p>采用默认 GPIO 配置时，烧录后检查启动日志应包含 <code>RUN=7 STOP=4 TIMEBASE=5 CH1_INVERT=8 CH1_VDIV=6 CH1_PROBE_RATIO=9</code>。修改过引脚时，按实际配置核对日志。S3 启动日志不是对无线模块版本的自动检测。</p>
+<p>默认按 N16R8 的 16 MB Flash 配置，采用 DIO / 40 MHz，不启用 PSRAM。示例无需使用板上的 8 MB PSRAM。默认串口日志走 UART0；使用带 USB 转串口的下载接口。如果开发板只有原生 USB，请按板卡说明将 <code>Component config → ESP System Settings → Channel for console output</code> 改为 USB Serial/JTAG，并连接对应接口。</p>
+<p>UDP 接收队列默认设为 <code>CONFIG_LWIP_UDP_RECVMBOX_SIZE=64</code>，用于接收 STOP 后的突发分片，会增加队列缓存时的内存占用。已有旧版 <code>sdkconfig</code> 时，<code>sdkconfig.defaults</code> 不会覆盖旧值；请在 <code>Component config → LWIP → UDP → Default UDP receive mail box size</code> 核对为 <code>64</code>，保存后重新编译。无需重新设置目标或清除 Wi-Fi 配置。</p>
+<p>保存配置后执行：</p>
+<pre><code class="language-powershell">idf.py build
+idf.py -p &lt;实际串口&gt; flash monitor
+</code></pre>
+<p>将 <code>&lt;实际串口&gt;</code> 替换成设备管理器中这块 <strong>S3 开发板</strong>的串口。烧录完成后按第 3 节确认连接和按键操作。</p>
+<p>若无法自动进入下载模式，可按开发板说明按住 BOOT、短按 RST，再松开 BOOT 后烧录。正常演示启动时不要按住 BOOT，以免进入下载模式。监视器默认 115200 波特率，<code>Ctrl+]</code> 退出监视器不会结束开发板中的演示程序。</p>
+<p>首次配置时由 <code>sdkconfig.defaults</code> 生成本地 <code>sdkconfig</code>，Wi-Fi 名称和密码需要自行填写。Wi-Fi 配置会进入烧录固件；本目录已忽略 <code>sdkconfig</code>、<code>sdkconfig.old</code> 和 <code>build/</code>。打包或分享示例时排除这些文件及个人 IDE 设置，不要把密码写入 <code>sdkconfig.defaults</code>。分享日志前移除真实网络凭据和设备标识。</p>
+<h2 id="3-演示操作">3. 演示操作</h2>
+<ol>
+<li>接通璞石示波器和无线模块，确认模块已联网，关闭其他客户端的设备连接。</li>
+<li>给 S3 开发板上电，打开串口监视器。首次获得 IP 后，程序自动发现模块、登录并请求同步模式，<strong>不会自动开始采集</strong>。</li>
+<li>观察璞石示波器，确认处于受控状态、本机触摸禁用。日志出现 <code>Ready for button input</code> 后，才能进行下一步。该日志只表示程序允许按键，不是模式切换成功回执。</li>
+<li><strong>按下采集键 D</strong>，消抖后即发送请求，日志出现 <code>RUN REQUEST sent</code>，无需等松开。确认璞石示波器实际开始采集。按住不会重复发送；已请求 RUN 时重复按采集键不会再次发送 RUN。</li>
+<li><strong>短按停止键 A</strong>，日志出现 <code>STOP REQUEST sent</code>。确认仪器实际停止。开发板持续处理 STOP 引起的下行波形分片，回复 ACK 后丢弃负载；停止键不会切换成开始。</li>
+<li>等到 <code>Transfer quiet</code>，确认仪器仍受控，再按采集键开始下一轮，或按 B/C/E/F 调参数。停止后不会退出同步；收发波形期间功能键被忽略，不会延后补执行。</li>
+<li><strong>长按 BOOT 达到 2 秒</strong>，结束演示，松开时不再触发短按。若此前请求了 RUN，先请求 STOP，并在有限时间内继续处理波形；随后发送 LOGOUT、关闭会话。观察璞石示波器锁图标消失、触摸恢复。</li>
+</ol>
+<p>退出后，首次按采集键只重新发现、登录和请求同步模式，不发送 RUN。确认受控后，再按采集键开始。其他功能键不触发重新连接；断线或异常后也使用这个流程。</p>
+<h3 id="参数键的循环规则">参数键的循环规则</h3>
+<p>每次按 B/C/E/F，按下稳定 40 ms 后通过公开命令 <code>1</code> 请求模块当前参数，收到完整参数响应时立即回复累计 ACK，再只修改对应字段。请求在按下消抖后发送，无需等待松开；松开后再按才能产生下一次操作，按住不连续调节。参数读取最长等待 3 秒；超时退出会话，不猜测当前值，不自动重发。读取尚未完成时再次按键会被忽略，不积压操作；STOP 可打断参数读取。实际响应时间受网络、模块处理和仪器刷新影响。</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>顺序（从模块当前档位的下一档开始）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B：时基</td>
+<td>5、10、20、50、100、200、500 ns/div → 1、2、5、10、20、50、100、200、500 µs/div → 相同序列 ms/div → 1、2、5、10 s/div → 回到 5 ns/div</td>
+</tr>
+<tr>
+<td>E：Invert</td>
+<td>CH1 关闭反相 → 开启反相 → 关闭反相；不改变时基或垂直档位</td>
+</tr>
+<tr>
+<td>C：垂直档位</td>
+<td>CH1 的 1、2、5、10、20、50、100、200、500 mV/div → 1、2、5 V/div → 回到 1 mV/div</td>
+</tr>
+<tr>
+<td>F：探头比率</td>
+<td>CH1 的 0.1×、0.2×、0.5×、1×、2×、5×、10×、20×、50×、100×、200×、500×、1000× → 回到 0.1×</td>
+</tr>
+</tbody>
+</table>
+<p>档位表见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#41-%E6%8C%89%E5%9E%8B%E5%8F%B7%E9%80%89%E6%8B%A9%E6%A1%A3%E4%BD%8D">公开 SCPI 规范中的 DS4T252 列</a>。时基报文填写 10 格总时间 ps；V/div 填 µV/div，通道固定为 CH1（协议通道 0）。探头比率通过 <code>:PROBEfactor</code> 发送倍率 ×1000 的值，例如 10× 填 10000；它修改仪器的探头倍率设置，不会改变实体探头上的衰减开关，测量时两者应匹配。模块返回不在表内的档位或非法 Invert 值时，不发送设置，打印原因。垂直档位指 V/div，不是 ADC 位数。</p>
+<p>在允许按键的空闲或已请求采集状态均可请求调参，STOP 传输期间不调参。串口打印目标值供对照；参数读取返回的是模块保存值，发送成功也不是仪器执行成功，需观察仪器实际时基、CH1 档位、探头比率和波形反相效果。</p>
+<p><strong>演示前需确认采集参数适合输入信号。</strong> 本示例不设置测量预设；RUN 使用模块当前保存的参数，不能承诺保留刚刚在仪器本机修改的设置。先使用合适的输入信号完成一次开始／停止，并核对仪器上的实际参数。</p>
+<p>如果没有看到预期效果，长按 BOOT 退出、检查仪器状态后重新连接。仪器端发起退出同步时，当前固件发送退出请求；按键板自动按下文处理。该事件不是模式查询或已退出确认。</p>
+<h2 id="4-程序范围与异常处理">4. 程序范围与异常处理</h2>
+<h3 id="会话-token-适配">会话 token 适配</h3>
+<p>所有多字节整数均为小端；保留字节发送时填零。</p>
+<table>
+<thead>
+<tr>
+<th>报文</th>
+<th>当前处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发现</td>
+<td>保留原 4 字节请求，解析响应前 68 字节设备信息，允许固件附加版本和连接状态字段</td>
+</tr>
+<tr>
+<td>登录请求</td>
+<td>24 字节：命令号偏移 0，固定协议识别值偏移 8（8 字节），token 偏移 16（4 字节），尾部保留 4 字节；本示例新登录 token 填 0</td>
+</tr>
+<tr>
+<td>登录响应</td>
+<td>16 字节：命令号偏移 0，结果码偏移 4（4 字节），token 偏移 8（4 字节），重连保护剩余秒数偏移 12（2 字节）；仅结果码 0 且 token 非零时进入会话</td>
+</tr>
+<tr>
+<td>客户端会话上行</td>
+<td>在原 2 字节命令号后插入 4 字节 token，再接原报文其余字节（含原有填充）；用于参数请求、SCPI、心跳、ACK 和 LOGOUT</td>
+</tr>
+<tr>
+<td>上行长度</td>
+<td>参数请求／心跳／LOGOUT 为 6 字节；ACK 为 16 字节（token 偏移 2、原填充偏移 6、批次偏移 8、位图偏移 12）；SCPI 文本从偏移 6 开始，本示例限制完整数据报不超过 100 字节</td>
+</tr>
+<tr>
+<td>模块下行</td>
+<td>心跳响应仍为 2 字节，可靠分片头和参数／波形负载不加 token；ACK 调度及有限重试见下文</td>
+</tr>
+<tr>
+<td>参数响应</td>
+<td>仍为 152 字节；六键使用的时基及 CH1 字段偏移未变；完整新版布局见网络报文</td>
+</tr>
+<tr>
+<td>波形头</td>
+<td>负载 40 字节，含外层共 50 字节；校验长度与命令号后记录头事件，不保存波形</td>
+</tr>
+<tr>
+<td>本机退出同步请求</td>
+<td><code>user_cmd=11</code>、零负载，含外层共 10 字节；立即安排 ACK 并自动结束控制</td>
+</tr>
+</tbody>
+</table>
+<p>登录结果码 <code>1</code> 表示已有客户端，<code>2</code> 表示重连保护，<code>3</code> 表示 token 无效。按日志提示退出其他客户端或等待保护结束，再按 D 重新连接；本示例不无限重试登录、不保存 token 到 Flash，也不自动恢复采集。退出或故障时清除本地 token，随后使用 token=0 建立新会话。当前固件允许同源 IP 的新登录替换旧会话，不能把 token=0 理解为一定拒绝接管。登录响应长度不匹配或成功响应 token 为零时，停止连接并打印原因。</p>
+<h3 id="操作和恢复">操作和恢复</h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>示例处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按键抖动、长按</td>
+<td>每键独立 40 ms 消抖；功能键按下稳定后触发一次，按住不重复、松开不补发；仅 BOOT 长按 2 秒退出；上电按住的键需先松开再按</td>
+</tr>
+<tr>
+<td>快速重复操作</td>
+<td>无固定 1 秒按键间隔；每次调参仍先读当前值。读取参数、连接、停止传输期间不缓存功能操作，期间按住的键在恢复可操作后也不补发；STOP 在可控阶段可取消待调参数</td>
+</tr>
+<tr>
+<td>参数响应 ACK</td>
+<td>完整参数响应通过长度和分片校验后，首次收到立即发送累计 ACK，再处理对应参数设置；重复分片按下述接收空闲策略确认</td>
+</tr>
+<tr>
+<td>无模块、多模块、登录被占用</td>
+<td>不发送采集命令，打印原因；处理后按采集键重新连接</td>
+</tr>
+<tr>
+<td>心跳中断或 Wi-Fi 掉线</td>
+<td>关闭旧会话，清除本地请求状态；Wi-Fi 可重连，但会话需要短按重新建立，不自动 RUN</td>
+</tr>
+<tr>
+<td>STOP 后波形传输</td>
+<td>同一 socket 持续 ACK；观察到波形头和结束事件、且至少 1 秒没有分片后，才允许下一次 RUN</td>
+</tr>
+<tr>
+<td>ACK 时序</td>
+<td>新分片使同批 32 位全部收齐时立即发送完整 ACK。不完整批次和重复分片只安排待发 ACK，在当前模块报文接收空闲约 200 ms 后发送；心跳响应也重新开始该空闲计时。没有新分片或重复分片时，不周期性重发 ACK。看到新批次后取消旧批次待发 ACK，丢弃迟到的旧批次分片</td>
+</tr>
+<tr>
+<td>接收调度</td>
+<td>每轮最多处理 32 个数据报，然后检查心跳和按键；使用 socket 可读等待，有数据即继续接收，队列有数据时不固定休眠 10 ms。无数据时最多等待约 10 ms 后继续检查按键，不新增接收任务</td>
+</tr>
+<tr>
+<td>ACK 发送资源不足</td>
+<td><code>ENOMEM</code> 等暂时错误保留最新位图，在主循环中有限重试；开始重试后不再等待接收空闲，连续失败约 100 ms 后退出，不无限重发</td>
+</tr>
+<tr>
+<td>传输失败、取消、30 秒未结束</td>
+<td>尝试 LOGOUT 并关闭会话；需核对仪器后重新连接，不自动重发 RUN/STOP</td>
+</tr>
+<tr>
+<td>长按结束</td>
+<td>使用协议规定的 LOGOUT 结束会话并请求恢复本机操作，无退出回执</td>
+</tr>
+<tr>
+<td>本机请求退出同步</td>
+<td>ACK <code>user_cmd=11</code>，取消待调参数；已请求 RUN 时只发一次 STOP，已有 STOP 传输则继续等待；未请求采集或上一轮已结束时直接 LOGOUT，不再请求新波形。有未完成传输时，收到头和结束事件、ACK 完成并空闲至少 1 秒后 LOGOUT；沿用 STOP 起最多 30 秒期限，重复事件不重发 STOP、不延长等待</td>
+</tr>
+<tr>
+<td>直接断电或按 RST</td>
+<td>模块需等待旧会话超时；这不等于正常退出。查看仪器是否恢复，优先用长按结束</td>
+</tr>
+</tbody>
+</table>
+<p>连接时仍保留 1 秒同步准备时间；STOP 传输后仍需至少 1 秒接收空闲，最多等待 30 秒，<strong>这些时间都不是仪器执行确认</strong>。STOP 后的波形结束事件也不是逐条 SCPI 成功回执。本地状态记录的是已发送请求，当前公开协议没有实际 RUN/STOP 状态查询，因此不适用于需要可靠状态闭环的控制任务。</p>
+<h3 id="排障日志">排障日志</h3>
+<p><code>[DEBUG-s3ack]</code> 日志用于定位分片与 ACK 时序。正常接收期间仅在内存记录，不逐包打印；收到失败或取消事件时，输出最近 8 个批次的位图和时间。<code>full_ms</code> 是首次收齐整批的时间，<code>first_ack_start_ms</code>／<code>first_ack_return_ms</code> 是首次成功发送完整 ACK 的调用起止时间，重复 ACK 不覆盖它们；时间均为 S3 启动后的毫秒数，<code>0</code> 表示对应事件尚未记录。<code>ack_return_ms</code> 是最近一次成功 ACK 调用返回时间，<code>ack_age_ms</code> 从该返回时间计算，<code>-1</code> 表示尚未成功发送。发送成功只代表本地协议栈接受。</p>
+<p>每轮结束或异常退出时另输出一行 <code>[DEBUG-s3ack] timing</code>：<code>max_send_call_ms</code> 为本轮最长 <code>sendto()</code> 调用耗时，<code>cmd</code> 和 <code>started_ms</code> 指出对应命令与开始时间，覆盖 ACK 和心跳等发送；三者均为 <code>0</code> 表示未记录到至少 1 ms 的调用。<code>max_receive_gap_ms</code> 为相邻两次 <code>recvfrom()</code> 调用入口的最大间隔。这些时间包含调度等待，不能单独解释成无线链路耗时；失败事件之后的发送耗时也不能解释此前失败。</p>
+<p>STOP 传输成功结束或异常退出时，打印一行 <code>Transfer summary</code>：<code>fragments</code> 为校验通过的分片接收次数（含重复和旧批次），<code>duplicates</code> 为当前批次重复分片，<code>retired</code> 为丢弃的旧批次分片，<code>invalid</code> 为分片长度／序号校验失败次数，<code>ack_sent</code> 为本地发送成功次数，<code>ack_send_errors</code> 为本地发送失败次数；<code>head/end</code> 表示是否收到波形头和结束事件。计数仅用于定位，ACK 本地发送成功不证明对端收到，丢弃波形负载也不等于验证了整帧。</p>
+<p>排障时保留从 S3 启动到结束的完整日志。正常一轮应看到 <code>Wave end received</code>、<code>Transfer summary</code>（<code>head=1 end=1</code>）、<code>Transfer quiet</code>，并能再次开始／停止采集。单轮完成不能代替连续多轮验证。</p>
+<p>无法恢复触摸时，按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#63-%E6%81%A2%E5%A4%8D%E7%92%9E%E7%9F%B3%E7%A4%BA%E6%B3%A2%E5%99%A8%E6%9C%AC%E6%9C%BA%E6%93%8D%E4%BD%9C">连接与模式</a>在仪器端解除同步。连接不成功时，先核对 2.4 GHz 网络、广播隔离和客户端占用；Wi-Fi 密码不正确时，重新配置、烧录。串口若报告 NVS 初始化错误，程序不会自行擦除 Flash，请先核对是否残留其他工程的数据再决定处理方式。</p>
+<h2 id="5-从哪里改">5. 从哪里改</h2>
+<table>
+<thead>
+<tr>
+<th>文件／函数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../examples/02_physical_controller/main/Kconfig.projbuild">main/Kconfig.projbuild</a></td>
+<td>Wi-Fi、目标模块 ID、按键 GPIO 配置</td>
+</tr>
+<tr>
+<td><a href="../examples/02_physical_controller/main/button_controller.c">main/button_controller.c</a> 中的 <code>handle_button()</code></td>
+<td>六键分派、参数读取请求和 BOOT 长按退出</td>
+</tr>
+<tr>
+<td><code>TIMEBASE_PS_PER_DIV</code>、<code>VDIV_UV_PER_DIV</code>、<code>PROBE_RATIO_MILLI</code>、<code>apply_parameter_step()</code></td>
+<td>档位循环、CH1 反相、参数读取后发送单项设置</td>
+</tr>
+<tr>
+<td><code>begin_discovery()</code>、<code>begin_login()</code>、<code>tick_session()</code></td>
+<td>发现、会话、心跳及超时</td>
+</tr>
+<tr>
+<td><code>handle_fragment()</code>、<code>flush_pending_acks()</code></td>
+<td>累计并合并 ACK 位图、有限重试、丢弃波形负载、处理结束事件</td>
+</tr>
+<tr>
+<td><code>poll_button()</code></td>
+<td>按键消抖和长短按识别</td>
+</tr>
+</tbody>
+</table>
+<p>示例是独立的 S3 客户端工程，仅通过外部 Wi-Fi 接口工作，不依赖 <code>firmware/</code> 内部源码。此版本登录和上行 token 封装按本文“会话 token 适配”处理；下行分片和参数布局查阅<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>，SCPI 文本查阅<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a>。</p>
+<h2 id="6-首次使用检查">6. 首次使用检查</h2>
+<p>在自己的板卡和网络环境中按下表检查操作结果。出现问题时记录 S3 板卡型号、模块固件版本、DS4T252 版本、操作步骤和观察结果。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上电连接</td>
+<td>只进入受控状态，不自动开始采集；核对六个功能键与 BOOT 引脚；上电按住功能键再松开不误触发</td>
+</tr>
+<tr>
+<td>token 登录和会话</td>
+<td>S3 出现 <code>Session-token login accepted</code>，模块不再报登录包无效或会话 token 无效；空闲心跳持续正常；占用／保护时明确拒绝，不自动 RUN</td>
+</tr>
+<tr>
+<td>开始／停止多轮</td>
+<td>每次有效短按对应一次请求，仪器实际响应；RUN 后无黑屏或异常重启</td>
+</tr>
+<tr>
+<td>STOP 后大数据量传输</td>
+<td>使用双通道、2 MSa 深度，出现 <code>Wave end received</code> 和 <code>Transfer quiet</code>；可再次开始／停止，最后长按可恢复触摸；ACK 不作为波形完整性验证</td>
+</tr>
+<tr>
+<td>连续操作与传输异常</td>
+<td>连续执行 RUN→STOP→等待结束，核对每轮仪器状态；遇到失败时保留完整日志，包含 <code>[DEBUG-s3ack]</code> 和 <code>Transfer summary</code>，不要把失败或超时当作完成</td>
+</tr>
+<tr>
+<td>抖动、快按、长按松开</td>
+<td>功能键按下消抖后即发请求，不等松开；按住和松开均无重复命令；忙碌期间的按键不积压，跨过恢复时刻仍按住也不补发</td>
+</tr>
+<tr>
+<td>参数响应速度</td>
+<td>保持同一采集配置，先每隔约 300 ms 按一次 B 或 C 共 5 次，核对每次请求及仪器实际逐档变化；记录丢按或屏幕延迟，不把本地发送日志当作仪器已生效。读取未完成时快按仍应被忽略</td>
+</tr>
+<tr>
+<td>参数和循环边界</td>
+<td>从当前档位切换下一档；10 s/div 回到 5 ns/div，5 V/div 回到 1 mV/div，探头比率 1000× 回到 0.1×；Invert 连按两次恢复，CH2 和其他参数不变；逐档观察仪器</td>
+</tr>
+<tr>
+<td>参数异常和停止优先</td>
+<td>读参数超时不发设置、不自动 RUN；无效档位不猜值；等参数时按停止取消调参并处理波形；重连后重新读取当前参数</td>
+</tr>
+<tr>
+<td>结束</td>
+<td>空闲、已请求 RUN、STOP 传输期间长按均能有限等待后退出，仪器恢复触摸</td>
+</tr>
+<tr>
+<td>本机请求退出</td>
+<td>在首次 RUN 前、上一轮已出现 <code>Transfer quiet</code>、采集中和 STOP 传输中分别从仪器端发起退出；前两种应出现 <code>Device requested exit sync; no RUN/transfer pending</code> 并直接退出，无额外 STOP 或 30 秒波形等待；后两种不再调参或 RUN，处理本轮传输后退出。观察仪器恢复触摸；重复事件不重发 STOP，传输失败时有限退出并明确报错</td>
+</tr>
+<tr>
+<td>故障恢复</td>
+<td>掉 Wi-Fi、模块重启、无传输结束事件时不自动 RUN；重新连接后状态不沿用</td>
+</tr>
+<tr>
+<td>目标选择</td>
+<td>DSWave 占用时不控制；多模块且未指定 ID 时不随意选择</td>
+</tr>
+</tbody>
+</table>
+</template>
+
+<template data-document-path="examples/03_network_client/README.md" data-document-title="命令行远程控制示例">
+<h1 id="命令行远程控制示例">命令行远程控制示例</h1>
+<p>通过公开 Wi-Fi/UDP 接口控制 DS4T252。启动后输入一条命令，执行一个操作；把多条命令写入文本文件，即可按顺序执行自己的测量任务。</p>
+<p>只有一个 Python 标准库程序 <a href="../examples/03_network_client/control_cli.py">control_cli.py</a>，无需安装第三方依赖。支持发现、登录、SCPI、参数读取和核对；等待输入或执行任务时，后台持续处理心跳和下行分片 ACK。波形负载确认后丢弃，不接收保存完整波形，不显示波形或判断信号合格。</p>
+<p><strong>模块版本要求：</strong> 本示例适配模块固件 <strong><code>1.0.0</code></strong>，使用会话 token、40 字节波形头和本机退出同步请求，支持参数设置、读取和 <code>expect</code> 核对。</p>
+<p><strong>适用机型：DS4T252。</strong> 本示例的命令输入和档位校验按 DS4T252 设置。开发 DS4T1012 客户端时，应按对应型号调整参数档位与输入校验。</p>
+<p>首次使用时，按本文的操作步骤与成功判据核对设备实际状态。</p>
+<p>登录成功后，客户端在内存中保存模块返回的 token，自动附加到 SCPI、参数查询、心跳、ACK 和 LOGOUT，无需手动填写 token。断开后清除 token，不自动重连或恢复任务。旧版发现响应仍可显示，但不承诺兼容旧登录或旧参数布局；运行前用 <code>discover</code> 核对模块版本为 <code>1.0.0</code>。</p>
+<h2 id="常用参数直接输入">常用参数直接输入</h2>
+<p>连接并 <code>sync</code> 后，直接输入 <code>timebase 100us</code> 等指令，每行修改一个参数。输入 <code>查看</code> 读取当前参数；不使用编号菜单。</p>
+<p>输入 <code>help</code> 查看全部功能，输入 <code>help timebase</code>、<code>help ch1.scale</code>、<code>help depth</code> 查看用法和全部支持档位；<code>help interpolation</code>、<code>help collect_mode</code> 查看插值方式和采集模式的可选值。帮助无需连接设备。以下命令可逐条输入，也可直接写进 UTF-8 命令文件：</p>
+<pre><code class="language-text">sync
+wait 0.5
+ch1.enabled on
+ch1.unit V
+ch1.coupling DC
+ch1.ratio 1x
+ch1.scale 1V
+timebase 100us
+depth 20k
+trigger.mode auto
+trigger.edge rising
+trigger.source ch1
+trigger.position 10000
+params
+</code></pre>
+<p>先确认设备已进入受控状态。<code>timebase 100us</code> 表示每格 100 微秒，<code>ch1.scale 1V</code> 表示协议电压档位 1 V/格，<code>depth 20k</code> 表示 20000 个采样点。数值和单位紧连，不写 <code>/div</code>；时间支持 ns/us/ms/s，释抑还支持 ps；量程支持 uV/mV/V，倍率支持小数和 x。单位不区分大小写，也接受 µs、μs、×。不支持的档位会被拒绝，通过对应 <code>help</code> 查看支持值。</p>
+<p><code>ch1</code> 可替换为 <code>ch2</code>。<code>help</code> 还会列出反相、带宽、触发迟滞、释抑等全部已支持的设置。垂直位置和触发电平使用 10～245 的 ADC 码，不能直接输入电压；垂直档位使用 V/div，不提供 A/div 输入。采样率只读。</p>
+<p><code>查看</code> 默认显示带单位的易读列表，<code>查看 --json</code> 输出原始 JSON；英文命令 <code>params</code>、<code>params --json</code> 保留兼容。<code>expect</code> 仍使用原始字段和协议单位，例如 <code>expect time_base_ps 1000000000</code>；输入 <code>help expect</code> 查看全部字段。原始 SCPI 仍可使用，<code>help scpi</code> 列出支持的命令。这些友好命令只是本 Python 示例的输入方式，不是新增的设备协议。</p>
+<h2 id="1-准备">1. 准备</h2>
+<ul>
+<li>Windows 电脑安装 Python 3.10 或更高版本。</li>
+<li>DS4T252 无线模块已烧录并完成<a href="reader.html?doc=docs%2F01_quick_start.md">配网</a>，电脑与模块处于同一 IPv4 局域网，允许 UDP 通信。</li>
+<li>退出 DSWave 或断开其设备连接；模块仅有一个有效会话。同一电脑的新登录可能替换旧会话并使旧 token 失效，因此不要同时运行多个客户端。发现响应会报告连接状态，发现设备不代表当前可以登录。</li>
+<li>在设备本机确认信号接线、输入电平、探头倍率、通道及触发设置。示例不会替用户选择完整的测量配置。</li>
+</ul>
+<p>已有模块无需为了运行本示例重新编译。需要更新固件时，见<a href="reader.html?doc=docs%2F02_build_and_flash.md">构建与烧录</a>。</p>
+<h2 id="2-逐条输入命令">2. 逐条输入命令</h2>
+<p>在仓库根目录打开 PowerShell：</p>
+<pre><code class="language-powershell">python examples/03_network_client/control_cli.py
+</code></pre>
+<p>出现 <code>dstouch&gt;</code> 提示符后，每输入一行按一次回车。先发现设备：</p>
+<pre><code class="language-text">discover
+</code></pre>
+<p>返回列表中包含模块 IP、名称和产品标识；新版响应还显示 <code>firmware_version</code>、<code>compatible_firmware_versions</code>、<code>connection_state</code> 和 <code>reconnect_remaining_seconds</code>。连接状态定义为 <code>idle</code>（空闲）、<code>online</code>（已有连接）、<code>reconnecting</code>（重连保护中）；剩余时间单位为秒。当前固件在已有客户端连接时不回应发现，因此不会通过搜索列出该在线模块。<code>[]</code> 表示本次未发现，不会自动选择设备或登录；先断开其他 DSWave 窗口或客户端的连接再搜索。多网卡或广播受限时，可指定当前子网的广播地址：<code>discover 广播地址</code>。</p>
+<p>按发现结果连接。<strong>以下 <code>192.0.2.10</code> 是文档示例地址，必须替换为真实模块 IP。</strong></p>
+<pre><code class="language-text">connect 192.0.2.10
+params
+sync
+</code></pre>
+<p>登录成功才会建立会话并开始心跳。<code>sync</code> 只是发送同步请求；确认璞石示波器（DSTouch）已受控、本机触摸禁用后，再发送设置和采集命令。例如设置 100 µs/div，然后核对并开始采集：</p>
+<pre><code class="language-text">timebase 100us
+expect time_base_ps 1000000000
+run
+</code></pre>
+<p>在璞石示波器上确认实际采集状态。结束时逐条输入：</p>
+<pre><code class="language-text">stop
+wait 1
+local
+quit
+</code></pre>
+<p><code>stop</code> 和 <code>local</code> 是独立命令；前者只请求停止采集，后者请求恢复本机操作。固定等待时间不保证波形已经传完，也不代替设备状态确认。会话存续期间会继续 ACK 并丢弃波形。</p>
+<p>已知 IP 时，也可在启动参数中连接：</p>
+<pre><code class="language-powershell">python examples/03_network_client/control_cli.py --host 192.0.2.10
+</code></pre>
+<p>仍需把地址替换为实际 IP；程序不会自动发送同步或采集命令。</p>
+<h2 id="3-用命令文件连续执行任务">3. 用命令文件连续执行任务</h2>
+<p>每行一条，空行和 <code>#</code> 后的内容视为注释。文件使用 UTF-8，支持 BOM。它是本工具读取的命令列表，不是 PowerShell、Python 或系统 shell 脚本；不会执行任意系统命令。</p>
+<p>仓库提供 <a href="../examples/03_network_client/capture_task.txt">capture_task.txt</a>：进入同步 → 设置 CH1、时基和深度 → 读回核对 → RUN → 等待 → STOP → 恢复本机操作。文件不指定真实设备地址，也不强制固定某种输入信号。</p>
+<p>其他命令文件可按用途选用：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+<th>是否发起采集</th>
+<th>文件末尾恢复本机操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../examples/03_network_client/capture_task.txt">capture_task.txt</a></td>
+<td>设置 CH1、100 µs/div、20 kSa，核对后执行一次采集流程</td>
+<td>是</td>
+<td>发送 <code>local</code></td>
+</tr>
+<tr>
+<td><a href="../examples/03_network_client/set_parameters.txt">set_parameters.txt</a></td>
+<td>批量设置并核对 CH1、100 µs/div、2 MSa 及触发位置</td>
+<td>否</td>
+<td>发送 <code>local</code></td>
+</tr>
+<tr>
+<td><a href="../examples/03_network_client/check_task.txt">check_task.txt</a></td>
+<td>用原始 SCPI 设置并核对 CH1 耦合、单位与垂直档位</td>
+<td>否</td>
+<td>发送 <code>local</code></td>
+</tr>
+<tr>
+<td><a href="../examples/03_network_client/demo.txt">demo.txt</a></td>
+<td>设置时基、双通道垂直档位和探头比率</td>
+<td>否</td>
+<td>保持同步</td>
+</tr>
+<tr>
+<td><a href="../examples/03_network_client/run_task.txt">run_task.txt</a></td>
+<td>使用当前参数 RUN、等待 5 秒、STOP，再等待 30 秒</td>
+<td>是</td>
+<td>保持同步</td>
+</tr>
+<tr>
+<td><a href="../examples/03_network_client/verify_units.txt">verify_units.txt</a></td>
+<td>查看单位帮助，设置并核对时基、CH1 和 2 MSa 深度；需事先进入同步模式</td>
+<td>否</td>
+<td>保持同步</td>
+</tr>
+</tbody>
+</table>
+<p>上表描述命令文件自身的操作。用 <code>source</code> 执行后仍保持会话；用 <code>--file</code> 执行完毕会退出程序并尝试 LOGOUT。固定等待时间不能证明传输已经结束，是否恢复本机操作仍需在仪器上确认。</p>
+<p><strong>运行前先查看和修改命令文件，确认其中的时间、深度以及设备当前量程、倍率和触发设置适合实际信号。</strong> 建议先用交互方式走通同样的命令和实机观察，再用于重复任务。</p>
+<p>直接执行文件，结束后退出程序并释放会话：</p>
+<pre><code class="language-powershell">python examples/03_network_client/control_cli.py --host 192.0.2.10 --file examples/03_network_client/capture_task.txt
+</code></pre>
+<p>已在交互终端中连接时，可直接执行文件，成功结束后仍保持连接：</p>
+<pre><code class="language-text">source examples/03_network_client/capture_task.txt
+</code></pre>
+<p>路径包含空格时加双引号，例如 <code>source "D:\measurements\capture task.txt"</code>；相对路径以启动程序时的当前目录为准。文件中不支持嵌套 <code>source</code>。</p>
+<h3 id="顺序与失败处理">顺序与失败处理</h3>
+<ul>
+<li>执行前检查整个文件的命令、参数格式及公开范围；如果存在这类错误，不执行文件中的任何命令。直接 <code>--file</code> 启动时，这项检查在登录前完成。</li>
+<li>命令逐条执行；SCPI 发送完成即进入下一条，不等于设备执行完成。需要核对结果时在设置后加 <code>expect</code>，需要延时则加 <code>wait</code>。</li>
+<li><code>params</code>、<code>expect</code> 最多查询 3 次，约 3 秒超时。<code>expect</code> 不一致或超时、登录失败、断线等错误会停止文件中的后续命令，并尝试释放连接；不会继续 RUN。</li>
+<li>配置不是原子事务，中途失败不回滚已发送的设置。修正后重新连接、核对实际状态再执行。</li>
+<li><code>quit</code> 停止当前文件的后续命令并退出。<code>--file</code> 执行完毕、EOF 或 Ctrl+C 也会退出并尝试发送 LOGOUT。</li>
+<li>批量执行（<code>--file</code> 或标准输入）正常结束返回 <code>0</code>，检测到的文件、连接或执行错误返回 <code>1</code>；执行期间 Ctrl+C 返回 <code>130</code>，启动参数用法错误返回 <code>2</code>。交互命令出错时打印错误并返回提示符，之后正常退出不一定返回 <code>1</code>。退出码 <code>0</code> 不证明每条 SCPI 或采集在设备端执行成功。</li>
+</ul>
+<h2 id="4-命令速查">4. 命令速查</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discover [广播地址]</code></td>
+<td>约 2 秒内发送发现请求并汇总响应；仅未连接时使用</td>
+</tr>
+<tr>
+<td><code>connect IPv4</code></td>
+<td>登录模块；同一会话的业务、心跳、ACK 使用同一个 UDP socket</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>发送进入同步模式的 SCPI；需现场确认设备受控</td>
+</tr>
+<tr>
+<td><code>interpolation linear</code> / <code>interpolation sine</code></td>
+<td>设置全局插值方式为线性 / 正弦</td>
+</tr>
+<tr>
+<td><code>collect_mode realtime</code> / <code>collect_mode single</code></td>
+<td>设置全局采集模式为实时 / 单次；不自动发送 RUN 或 STOP</td>
+</tr>
+<tr>
+<td><code>:命令 0x参数,...</code></td>
+<td>发送一条公开 SCPI，按白名单和参数范围校验；返回“已发送”，无执行回执</td>
+</tr>
+<tr>
+<td><code>查看 [--json]</code> / <code>params [--json]</code></td>
+<td>读取易读参数列表；加 --json 输出原始字段和协议单位</td>
+</tr>
+<tr>
+<td><code>expect 字段 值</code></td>
+<td>读取参数直到该字段匹配或约 3 秒超时；值支持十进制和 <code>0x</code> 十六进制</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>发送 RUN；按模块保存的配置开始采集</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>发送 STOP；保留同步模式，可能触发波形上传</td>
+</tr>
+<tr>
+<td><code>local</code></td>
+<td>发送非同步请求以恢复本机操作；保持网络连接，不自动发送 STOP</td>
+</tr>
+<tr>
+<td><code>wait 秒数</code></td>
+<td>允许 0～86400 秒及小数；需已连接，等待期间保持心跳和 ACK</td>
+</tr>
+<tr>
+<td><code>source 文件路径</code></td>
+<td>交互模式中执行命令文件；不自动重新连接或隐式切换模式</td>
+</tr>
+<tr>
+<td><code>disconnect</code></td>
+<td>发送 LOGOUT 并关闭本地 socket；可随后重新发现或连接</td>
+</tr>
+<tr>
+<td><code>help</code> / <code>quit</code></td>
+<td>打印帮助 / 释放连接并退出</td>
+</tr>
+</tbody>
+</table>
+<p><code>sync</code>、<code>local</code>、<code>run</code>、<code>stop</code> 只是对应公开 SCPI 的简写，没有隐藏的额外业务命令。其他参数设置可输入本工具支持的原始 SCPI，使用 <code>help scpi</code> 查看列表，命令关键字区分大小写；完整公开定义见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令白名单</a>。</p>
+<p>插值方式和采集模式可使用上述友好命令，也可直接发送 <code>:Interpolation 0x0,0x1</code>、<code>:COLLECTmode 0x0,0x1</code>。两项都是全局设置，原始 SCPI 的第一参数固定填 <code>0</code>，第二参数仅接受 <code>0/1</code>，具体含义见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#43-%E6%8F%92%E5%80%BC%E6%96%B9%E5%BC%8F%E5%92%8C%E9%87%87%E9%9B%86%E6%A8%A1%E5%BC%8F">插值方式和采集模式</a>。</p>
+<p>已连接模块、发送 <code>sync</code> 并确认仪器受控后，可逐条执行或写入命令文件：</p>
+<pre><code class="language-text">interpolation sine
+expect interpolation 1
+collect_mode single
+expect collect_mode 1
+查看
+</code></pre>
+<p>预期两个字段均读回 <code>1</code>，易读列表显示插值方式 <code>sine</code>、采集模式 <code>single</code>。读回匹配后仍需核对仪器设置和采集表现；模式设置本身不表示采集已经开始、结束或上传。参数不匹配或超时时，命令文件停止后续操作，不继续 RUN。</p>
+<p>本工具要求 SCPI 的每个参数都有 <code>0x</code> 前缀，避免把十进制误当成十六进制，并自动补为协议推荐的 16 位宽度和换行。例如十进制 1000 应输入 <code>0x3E8</code>，而 <code>0x1000</code> 表示十进制 4096。不需要手写字面的 <code>\n</code>。</p>
+<p>工具按 DS4T252 公开档位校验，模式使能只接受 <code>0/1</code>，兼容参数按文档示例固定发送。位置码超出 <code>10～245</code> 时拒绝发送；本工具按 ADC 码值调节位置，不提供位置码与电压之间的换算。</p>
+<h2 id="5-参数读取与成功判据">5. 参数读取与成功判据</h2>
+<p><code>params --json</code> 输出扁平 JSON；<code>params</code> 显示易读列表。JSON 和 <code>expect</code> 的常用字段如下，其他字段及枚举见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md#8-%E5%8F%82%E6%95%B0%E6%95%B0%E6%8D%AE">参数数据</a>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>单位或含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time_base_ps</code></td>
+<td>10 格总采样时间，ps；不是每格时间</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>总采样点数；按新版参数负载偏移 16 读取</td>
+</tr>
+<tr>
+<td><code>interpolation</code></td>
+<td>插值方式：0 线性（linear），1 正弦（sine）；负载偏移 24，小端 <code>uint16</code></td>
+</tr>
+<tr>
+<td><code>collect_mode</code></td>
+<td>采集模式：0 实时（realtime），1 单次（single）；负载偏移 26，小端 <code>uint16</code></td>
+</tr>
+<tr>
+<td><code>sample_rate_divider</code> / <code>max_sample_rate_sps</code></td>
+<td>原始分频值 / 最高采样率 Sa/s；负载偏移分别为 28 / 32</td>
+</tr>
+<tr>
+<td><code>sample_rate_sps</code></td>
+<td>由最高采样率除以分频值计算；任一为零时 JSON 为 <code>null</code>、易读列表显示未知；非整除时保留小数</td>
+</tr>
+<tr>
+<td><code>ch1.enabled</code>、<code>ch2.enabled</code></td>
+<td>1 开启，0 关闭；SCPI 中 CH1、CH2 的通道参数分别为 0、1</td>
+</tr>
+<tr>
+<td><code>ch1.vdiv_uv</code>、<code>ch2.vdiv_uv</code></td>
+<td>µV/div</td>
+</tr>
+<tr>
+<td><code>ch1.ratio_x1000</code>、<code>ch2.ratio_x1000</code></td>
+<td>探头倍率乘以 1000</td>
+</tr>
+<tr>
+<td><code>ch1.offset_code</code>、<code>ch1.trigger_level_code</code></td>
+<td>CH1 垂直位置、触发位置的 ADC 码；CH2 同理</td>
+</tr>
+<tr>
+<td><code>trigger.mode</code> / <code>trigger.type</code></td>
+<td>模式 0 Auto、1 Normal；类型 0 上升沿、1 下降沿</td>
+</tr>
+<tr>
+<td><code>trigger.channel</code> / <code>trigger.position</code></td>
+<td>通道索引 / 触发采样点索引</td>
+</tr>
+<tr>
+<td><code>trigger.margin</code> / <code>trigger.holdoff_ps</code></td>
+<td>迟滞档位 / 释抑时间 ps</td>
+</tr>
+</tbody>
+</table>
+<p>例如 100 µs/div 的 10 格总时间是 1 ms，对应 <code>time_base_ps = 1000000000</code>。<code>expect time_base_ps 1000000000</code> 只核对这个字段，不验证所有参数。</p>
+<p><code>查看</code> 将插值方式和采集模式显示为对应枚举名称；收到公开范围外的值时显示“未知值”，JSON 保留原始整数，不自行解释成其他模式。<code>expect interpolation 1</code> 和 <code>expect collect_mode 1</code> 使用原始数值，不使用 <code>sine</code> 或 <code>single</code> 文本。</p>
+<p>原有命令文件和 <code>expect depth</code> 继续使用；<code>sample_rate_sps</code> 保留为计算字段，<code>expect</code> 目标仍仅接受非负整数。要核对非整数采样率，分别核对原始分频值与最高采样率。未知采样率不匹配任何数值目标；采样率字段不能用来证明刚发送的参数已生效。</p>
+<p><strong>必须区分：</strong> SCPI 的“已发送”、下行分片 ACK、参数读回匹配、示波器实际执行，分别是不同的结果。参数查询没有事务号，模块也会主动发送参数；<code>expect</code> 只核对查询期间新收到的参数内容，不能保证严格对应某一次请求，更不能证明设备已执行。</p>
+<p>RUN/STOP、进入同步和恢复本机操作以璞石示波器上的实际状态为准。这里没有图形界面的人工确认框，也没有固定测量任务的自动配置。</p>
+<h2 id="6-退出与故障恢复">6. 退出与故障恢复</h2>
+<p><code>disconnect</code> 和程序退出使用公开 LOGOUT 流程，不自动附带 STOP 或非同步命令；如果任务需要它们，应在文件中明确写出。LOGOUT 没有响应，模块收到退出后按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#7-%E7%BB%93%E6%9D%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BC%9A%E8%AF%9Dlogout">结束会话规则</a>处理恢复。</p>
+<p>普通 <code>disconnect</code>、Ctrl+C 或程序结束不等待整帧波形传输。退出即停止心跳和 ACK，可能结束尚未完成的传输；本示例不保存波形，也不将退出表示成“波形已完整接收”或“设备已恢复”。LOGOUT 丢失或异常退出时，仍需等待设备离线处理并现场核对。登录响应丢失时，客户端没有 token，不能发送有效 LOGOUT，应重新发现并按设备返回的连接状态处理。</p>
+<p>收到设备的 <code>EXIT_CTRL_MODE</code>（<code>user_cmd=11</code>）后，示例自动按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#64-%E6%9C%AC%E6%9C%BA%E8%AF%B7%E6%B1%82%E9%80%80%E5%87%BA%E5%90%8C%E6%AD%A5%E6%A8%A1%E5%BC%8F">本机请求退出流程</a>结束会话。已有 RUN 请求时只发送一次 STOP；已有 STOP 或已观察到未完成传输时沿用接收状态。未请求采集且没有未完成传输，或上一轮已结束并完成空闲等待时，直接 LOGOUT，不再请求新波形。需要等待传输时，暂停后续控制、保持心跳和 ACK，收到头与结束事件、完成 ACK 且空闲至少 1 秒后退出；从退出请求起最多等待 30 秒。模式切换本身不清除采集／传输待处理标志；这些标志仅记录客户端请求和收到的事件，不确认仪器真实状态。重复事件不重复 STOP 或延长期限，失败或超时明确提示未确认传输结束。退出流程开始后的 <code>disconnect</code> 或程序清理也等待该有限流程完成。命令文件中止，不自动继续。</p>
+<p>本示例每次 <code>connect</code> 都以 token 为零申请新会话，不保留断线 token，也不实现 OTA 重连。模块普通重连保护为 30 秒，OTA 重连保护为 60 秒，同源 IP 可提前新登录并替换旧 token。实际操作以发现结果和登录错误中的剩余时间为准，手动连接后重新 <code>sync</code> 并核对参数。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发现列表为空</td>
+<td>先断开其他 DSWave 窗口或客户端的设备连接；已连接模块不会回应发现。再核对广播地址、防火墙和网络</td>
+</tr>
+<tr>
+<td>登录被拒绝</td>
+<td>原客户端仍在线，先释放其会话再重试</td>
+</tr>
+<tr>
+<td>登录超时</td>
+<td>核对 IP、网络和固件；重新 discover，等待设备离线或重连保护结束后手动重试</td>
+</tr>
+<tr>
+<td>等待原客户端重连</td>
+<td>按返回的剩余秒数等待，再 discover / connect；不要循环抢占连接</td>
+</tr>
+<tr>
+<td>旧版登录响应或 token 无效</td>
+<td>核对模块固件版本；本示例要求新版 token 协议，断开后重新发现并连接</td>
+</tr>
+<tr>
+<td>提示先 sync</td>
+<td>当前会话未发送同步请求；先 sync，并在设备上确认受控</td>
+</tr>
+<tr>
+<td>SCPI 发送成功但没有效果</td>
+<td>检查实际模式、参数支持范围；用 params/expect 核对，并观察设备状态</td>
+</tr>
+<tr>
+<td>params/expect 超时或不一致</td>
+<td>文件会停止；交互模式可检查后重试。不要绕过失败继续 RUN</td>
+</tr>
+<tr>
+<td>心跳超时</td>
+<td>会话关闭，不自动重连或重新采集；恢复网络后 connect，再核对模式和配置</td>
+</tr>
+<tr>
+<td>提示设备请求退出同步</td>
+<td>等待自动退出，确认仪器恢复触摸；命令文件不会接着执行，重新连接前核对仪器</td>
+</tr>
+<tr>
+<td>采样率显示未知</td>
+<td>当前记录的分频值或最高采样率为零；其余参数仍可读取，不猜测采样率</td>
+</tr>
+<tr>
+<td>输入路径找不到</td>
+<td>相对路径相对于启动目录；带空格时用双引号。<code>#</code> 表示注释，不用于文件路径</td>
+</tr>
+<tr>
+<td>设备黑屏、无响应或无法恢复触摸</td>
+<td>停止任务，尝试断开并核对设备；仍无响应则按正常流程重启、排查固件和整机控制流程</td>
+</tr>
+</tbody>
+</table>
+<p>发现、会话及参数布局统一查阅<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>。完整参数响应和退出请求首次收到立即 ACK，其他分片按整批收齐或接收空闲合并确认；新批次到达后不再确认迟到的旧批次。</p>
+<h2 id="7-二次开发与首次使用检查">7. 二次开发与首次使用检查</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>代码入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本命令及文件预检查</td>
+<td><code>parse_line()</code>、<code>parse_scpi()</code>、<code>prepare_script()</code></td>
+</tr>
+<tr>
+<td>发现、登录、心跳</td>
+<td><code>NetworkClient.dispatch()</code>、<code>handle_packet()</code>、<code>tick()</code></td>
+</tr>
+<tr>
+<td>参数偏移、解析和核对</td>
+<td><code>PARAMETER_LAYOUT</code>、<code>decode_parameters()</code>、<code>handle_fragment()</code></td>
+</tr>
+<tr>
+<td>可靠分片 ACK 与去重</td>
+<td><code>handle_fragment()</code></td>
+</tr>
+<tr>
+<td>逐条执行和失败停止</td>
+<td><code>execute_command()</code>、<code>execute_script()</code></td>
+</tr>
+<tr>
+<td>设备请求退出、释放</td>
+<td><code>begin_device_exit()</code>、<code>finish_device_exit()</code>、<code>disconnect()</code>、<code>main()</code> 的 <code>finally</code></td>
+</tr>
+</tbody>
+</table>
+<p>这是一份可阅读、可修改的示例，不承诺为稳定 SDK。新增控制能力时优先增加命令文件中的公开 SCPI，不必增加界面或复制一套固件。完整接口以<a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">开发接入导航</a>为准。</p>
+<p>首次使用时，在自己的设备和网络环境中确认以下操作结果：</p>
+<ul>
+<li>交互控制与命令文件都按预期顺序执行；非法文件不执行前半段，参数不一致或超时后不执行后续 RUN。</li>
+<li>对照仪器核对存储深度、时基及通道参数；有效分频时采样率计算正确，分频或最高采样率为零时显示未知。</li>
+<li>切换插值方式和采集模式，对照仪器、易读显示与 JSON；原始 SCPI 和友好命令结果一致，非法输入在发送前被拒绝，未知读回值不映射为有效模式。</li>
+<li>等待或输入期间保持心跳和 ACK；断线不自动继续任务，Ctrl+C 与正常退出后确认本机操作恢复。</li>
+<li>在空闲、采集和 STOP 传输中分别从仪器端请求退出；重复请求、结束事件缺失、传输失败或断网不导致重复 RUN 或无限等待。</li>
+</ul>
+</template>
+
+<template data-document-path="docs/protocols/README.md" data-document-title="开发接入导航">
+<h1 id="开发接入导航">开发接入导航</h1>
+<p>本目录说明外部客户端如何通过 Wi-Fi 接口发现模块、建立会话、切换模式、发送受支持的 SCPI 命令并读取参数。客户端的应用形式不影响这条接入路线。二次开发支持远程控制，不包含原始波形接收保存、解析和显示；查看波形请使用 DSWave，见<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。</p>
+<p>开始前，模块应已完成烧录和<a href="reader.html?doc=docs%2F01_quick_start.md#3-%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%91">配网</a>，客户端与模块能够在同一局域网通信。</p>
+<blockquote>
+<p>可从<a href="reader.html?doc=examples%2F03_network_client%2FREADME.md">命令行远程控制示例</a>开始，逐条输入或通过命令文件执行。即使只做控制，也必须回复下行分片的 ACK；波形负载可丢弃，处理方法见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md#71-%E5%8F%AA%E5%81%9A%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6%E6%97%B6%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E6%B3%A2%E5%BD%A2%E6%8A%A5%E6%96%87">网络报文</a>。</p>
+</blockquote>
+<h2 id="按需查阅">按需查阅</h2>
+<p>根据当前要解决的问题选择文档，无需按编号依次阅读。</p>
+<div class="diagram-scroll"><pre class="mermaid">flowchart TD
+    need{你想了解什么？}
+    need --&gt;|如何连接和切换模式| connection[连接与模式]
+    need --&gt;|数据包怎样收发| packet[网络报文]
+    need --&gt;|能发哪些控制命令| scpi[SCPI 命令]
+</pre></div>
+<ul>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a>：发现、登录、心跳、退出及同步/非同步模式。</li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>：UDP 端口、命令编号、逐字节布局、可靠分片和 ACK。</li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a>：命令封装、文本格式、当前命令白名单和执行结果判断。</li>
+</ul>
+<h2 id="当前可用范围">当前可用范围</h2>
+<p>以下网络协议适用于模块固件 <code>1.0.0</code>。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>公开内容</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设备发现</td>
+<td>发现请求与响应</td>
+<td>仅 Wi-Fi/UDP；模块已有客户端连接时不回应发现</td>
+</tr>
+<tr>
+<td>会话登录</td>
+<td>登录报文和固定协议识别值</td>
+<td>单客户端会话；识别值不提供身份认证</td>
+</tr>
+<tr>
+<td>心跳与退出</td>
+<td>心跳、LOGOUT 和本机退出请求</td>
+<td>上行附加会话 token；示例使用同一 socket</td>
+</tr>
+<tr>
+<td>同步/非同步模式</td>
+<td>模式切换流程</td>
+<td>实时控制前先进入同步模式</td>
+</tr>
+<tr>
+<td>SCPI 控制</td>
+<td>命令格式、参数和响应规则</td>
+<td>命令没有逐条成功响应</td>
+</tr>
+<tr>
+<td>参数数据</td>
+<td>参数报文的二进制布局</td>
+<td>分频计算采样率；零分频显示未知；旧版同长度布局不兼容</td>
+</tr>
+<tr>
+<td>下行分片确认</td>
+<td>分片编号和 ACK 位图</td>
+<td>参数按协议读取；波形报文确认后可丢弃负载</td>
+</tr>
+<tr>
+<td>支持型号</td>
+<td>模块网络接口适用于 DS4T252、DS4T1012</td>
+<td>连接前确认型号；两个示例的参数档位和输入校验按 DS4T252 设置，详见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#1-%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6">连接与模式</a></td>
+</tr>
+</tbody>
+</table>
+</template>
+
+<template data-document-path="docs/protocols/01_connection_and_modes.md" data-document-title="连接与模式">
+<h1 id="连接与模式">连接与模式</h1>
+<p>本文说明外部客户端如何通过 Wi-Fi 发现璞石示波器（DSTouch）的无线扩展模块、建立和维持 UDP 会话，以及在同步和非同步模式之间切换。报文的逐字节定义见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>。</p>
+<p><strong>适配基线：固件 <code>1.0.0</code>。</strong></p>
+<h2 id="1-前置条件">1. 前置条件</h2>
+<ul>
+<li>模块已经完成配网，联网指示灯为绿色。</li>
+<li>客户端与模块位于同一 IPv4 局域网，路由器没有开启客户端隔离。</li>
+<li>客户端能够收发 UDP 广播和单播。</li>
+</ul>
+<p><strong>模块网络接口适用型号：DS4T252、DS4T1012。</strong> 客户端可读取发现响应中的设备名称和产品标识，确认连接的设备，并按对应型号选择参数档位。两个示例的参数档位和输入校验按 DS4T252 设置。</p>
+<h2 id="2-完整连接顺序">2. 完整连接顺序</h2>
+<div class="diagram-scroll"><pre class="mermaid">sequenceDiagram
+    participant C as 外部客户端
+    participant M as 无线扩展模块
+    C-&gt;&gt;M: UDP 广播发现请求（端口 63333）
+    M--&gt;&gt;C: 发现响应（设备标识、名称、产品标识、IP）
+    C-&gt;&gt;M: 建立会话请求（LOGIN，端口 8888）
+    M--&gt;&gt;C: 会话建立结果
+    loop 会话存续期间
+        C-&gt;&gt;M: 心跳（建议每 1 秒一次）
+        M--&gt;&gt;C: 心跳响应
+    end
+    C-&gt;&gt;M: 模式或控制命令
+    C-&gt;&gt;M: 结束会话请求（LOGOUT）
+</pre></div>
+<h2 id="3-发现模块">3. 发现模块</h2>
+<ol>
+<li>客户端创建 IPv4 UDP socket，并允许发送广播。</li>
+<li>向当前子网广播地址的 UDP <code>63333</code> 端口发送 4 字节发现请求。</li>
+<li>在发送该请求的同一个 UDP socket 上接收当前版本的 214 字节发现响应。</li>
+<li>读取模块 ID、设备名称、产品标识、IPv4 地址、固件版本、连接状态和保护剩余秒数。</li>
+</ol>
+<p>发现请求中的 <code>ask_port</code> 是兼容字段；当前固件不会使用它，而是直接回复请求报文的 UDP 源地址和源端口。</p>
+<p><strong>模块已有 DSWave 窗口或其他客户端连接时，不回应发现请求。</strong> 因此，再打开一个窗口搜索时，不会列出这个已连接模块。先在原窗口断开设备连接或关闭对应设备标签页，再重新搜索；原客户端异常退出时，需要等待模块判定其离线。</p>
+<p>发现结果不是对会话的预约，发现后仍可能由其他客户端先登录。当前只有一个有效会话；已知 IP 时，同一客户端 IP 的新登录仍可能使旧 token 失效。使用示例前先退出 DSWave，避免同机多个程序互相替换会话。</p>
+<p><strong>成功判据：</strong> 客户端收到命令号为 <code>666</code> 的当前版本响应，能解析出非空设备信息，并显示版本和连接状态。旧版 68 字节响应只能作发现信息，不证明示例与其业务报文兼容。</p>
+<h2 id="4-建立客户端会话login">4. 建立客户端会话（LOGIN）</h2>
+<p>这里的“登录”是网络协议对建立客户端会话的称呼。模块接受请求后，会记录当前客户端，后续控制命令和数据传输通过这个会话进行；不需要用户登录账号。Wi-Fi 配网应在建立会话前完成。</p>
+<p>客户端向发现响应给出的 IPv4 地址、UDP <code>8888</code> 端口发送 24 字节登录请求，包含固定的 64 位协议识别值和 32 位 token。示例每次新登录均令 token=0。</p>
+<p>固定协议识别值为 <code>0x18192A3B4C5D6FBB</code>，按小端 <code>uint64</code> 编码。该值只是协议识别字段，不是 Wi-Fi 密码、用户密码、加密密钥或安全认证机制。</p>
+<p>登录结果：</p>
+<table>
+<thead>
+<tr>
+<th><code>error</code></th>
+<th>含义</th>
+<th>客户端处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>登录成功</td>
+<td>保存非零 token，开始心跳，之后才发送业务命令</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>已有一个客户端在线</td>
+<td>不发送业务命令；等待原客户端退出或离线后重新发现和登录</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>重连保护中</td>
+<td>按剩余秒数等待，之后手动重新登录</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>token 无效</td>
+<td>不沿用旧会话，核对连接状态后手动重新登录</td>
+</tr>
+</tbody>
+</table>
+<p>后续心跳、ACK、退出和业务报文均在命令号后附加当前 token。两个示例继续使用同一 socket 收发；不能再依靠旧版的地址与端口说明省略 token。当前实现中，同源 IP 新登录可替换原会话；不同 IP 的登录受在线状态、token 和重连保护约束。</p>
+<p><strong>成功判据：</strong> 收到命令号为 <code>100</code>、<code>error=0</code>、token 非零的 16 字节登录响应。</p>
+<h2 id="5-心跳和离线判断">5. 心跳和离线判断</h2>
+<p>登录成功后，客户端应在同一 socket 上每 1 秒发送一次 6 字节心跳命令（命令号及 token）。模块回复 2 字节心跳响应。</p>
+<p>当前固件每秒检查一次客户端活动；连续 5 次检查没有有效心跳、ACK 或业务活动时，判定离线并进入普通重连保护。示例保留更早的本地失联判断（Python 3 秒、S3 3.5 秒），不应把心跳间隔设置到超时边界。</p>
+<p>客户端连续没有收到心跳响应时，应停止控制，清除本地 token，手动重新发现和登录，不自动继续任务。当前实现普通重连保护为 30 秒、OTA 重连保护为 60 秒；同源 IP 新登录可提前建立新会话。以发现状态、登录结果和剩余秒数为准；两个示例不保留断线 token，不实现 OTA 恢复。</p>
+<h2 id="6-连接后如何控制示波器">6. 连接后，如何控制示波器？</h2>
+<p>登录成功后，客户端已经可以与模块通信。如果还需要从客户端修改参数、开始或停止采集，就要开启远程控制，也就是进入产品中所称的“同步模式”。</p>
+<div class="diagram-scroll"><pre class="mermaid">flowchart TD
+    choice{你希望在哪里操作示波器？}
+    choice --&gt;|在璞石示波器上操作| localUse[非同步模式]
+    localUse --&gt; upload[在本机设置参数和采集；查看波形使用 DSWave]
+    choice --&gt;|在客户端操作| remoteUse[开启远程控制：同步模式]
+    remoteUse --&gt; control[客户端设置参数、开始或停止采集]
+    control --&gt; restore[结束远程控制，恢复本机操作]
+</pre></div>
+<h3 id="61-在璞石示波器上操作非同步模式">6.1 在璞石示波器上操作（非同步模式）</h3>
+<p>使用非同步模式，在璞石示波器上设置参数、开始和停止采集。需要上传和查看波形时，使用 DSWave，操作见<a href="reader.html?doc=docs%2F01_quick_start.md#5-%E9%9D%9E%E5%90%8C%E6%AD%A5%E6%A8%A1%E5%BC%8F%E5%9C%A8%E7%A4%BA%E6%B3%A2%E5%99%A8%E4%B8%8A%E9%87%87%E9%9B%86%E5%B9%B6%E4%B8%8A%E4%BC%A0">快速开始</a>。本项目的客户端示例用于 SCPI 远程控制，不包含波形接收保存、解析和显示。</p>
+<p>该模式下，外部 SCPI 参数命令不会实时接收和生效。需要客户端控制时，按下一节开启远程控制；当前已处于同步模式时，按 6.3 节恢复本机操作。</p>
+<h3 id="62-开启远程控制进入同步模式">6.2 开启远程控制（进入同步模式）</h3>
+<p>保持登录和心跳，发送以下 SCPI 命令。文本需按<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a>中的 UDP 格式封装：</p>
+<pre><code class="language-text">:CONTROLenabled 0x0000000000000000,0x0000000000000001\n
+</code></pre>
+<p>确认进入同步模式后，即可从客户端发送受支持的参数、RUN 和 STOP 命令。</p>
+<p><strong>成功判据：</strong> 璞石示波器显示受控状态，本机触摸操作被禁用。当前没有独立的模式切换成功报文，不能仅凭 UDP 发送成功判断已经切换，应结合设备状态和后续参数行为确认。</p>
+<h3 id="63-恢复璞石示波器本机操作">6.3 恢复璞石示波器本机操作</h3>
+<p>可以按需要选择以下方式，无需在结束会话前单独退出同步模式：</p>
+<table>
+<thead>
+<tr>
+<th>你想做什么</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在示波器上发起恢复本机操作</td>
+<td>短按璞石示波器侧面的电源键；当前固件向客户端发送退出请求，示例按 6.4 节完成退出</td>
+</tr>
+<tr>
+<td>从客户端切回非同步模式，继续保持连接</td>
+<td>发送下方模式切换命令</td>
+</tr>
+<tr>
+<td>结束与模块的通信</td>
+<td>在 DSWave 中关闭对应设备标签页；自研客户端按第 7 节结束会话，模块会通知璞石示波器退出同步模式</td>
+</tr>
+</tbody>
+</table>
+<p>客户端切回非同步模式的命令：</p>
+<pre><code class="language-text">:CONTROLenabled 0x0000000000000000,0x0000000000000000\n
+</code></pre>
+<p><strong>成功判据：</strong> 璞石示波器左下角锁图标消失，本机触摸操作恢复。</p>
+<p>客户端异常离线时，模块会尝试停止采集并让璞石示波器退出同步模式；重连后仍应核对实际状态。DSWave 界面的具体操作见<a href="reader.html?doc=docs%2F01_quick_start.md#6-%E5%90%8C%E6%AD%A5%E6%A8%A1%E5%BC%8F%E5%9C%A8-dswave-%E4%B8%AD%E6%8E%A7%E5%88%B6%E9%87%87%E9%9B%86%E5%B9%B6%E4%B8%8A%E4%BC%A0">快速开始</a>。</p>
+<h3 id="64-本机请求退出同步模式">6.4 本机请求退出同步模式</h3>
+<p>保持登录并进入同步模式后，在璞石示波器本机发起退出操作。当前固件通过可靠分片发送 <code>user_cmd=11</code>、空负载的请求；它不表示设备已经退出。</p>
+<p>两个示例按以下顺序自动处理：</p>
+<ol>
+<li>校验并 ACK 请求，停止后续参数修改和 RUN；重复分片只确认，不重复启动退出。</li>
+<li>如果正在处理已发出的 STOP，继续接收该轮传输；已有 RUN 请求而尚未请求停止时发送一次 STOP。两个示例在没有待停止的 RUN、也没有未完成传输时，直接发送 LOGOUT 结束会话，不再请求新波形。</li>
+<li>仅在需要等待传输时，继续心跳与所有下行分片 ACK；收到波形头、结束事件，待发 ACK 处理完且分片空闲至少 1 秒后发送 LOGOUT、关闭会话。第 2 步已直接退出的空闲路径不等待波形头或结束事件。</li>
+<li>传输失败、取消或退出等待超时，尝试 LOGOUT 并提示检查仪器；心跳或网络故障则结束本地会话，不自动重新采集。</li>
+</ol>
+<p>需要等待传输时，Python 从收到退出请求起最多等待 30 秒；S3 沿用 STOP 起的 30 秒期限，重复请求不会延长。Python 命令文件在该流程完成后报告中止，后续控制命令不执行。</p>
+<p><strong>成功判据：</strong> 请求到达后无新 RUN 或参数设置，并按退出时的采集和传输状态分别判断：</p>
+<ul>
+<li>没有待停止的 RUN，也没有未完成传输：直接发送 LOGOUT，不发送 STOP，不等待新波形。</li>
+<li>有待停止的 RUN 或未完成传输：按上述步骤处理停止和传输，正常路径在收到波形头、结束事件、完成 ACK 且分片空闲至少 1 秒后发送 LOGOUT。</li>
+</ul>
+<p>两种路径均需确认璞石示波器锁图标消失、触摸恢复。ACK、本地发送成功及 1 秒空闲均不能单独证明实际恢复；需要等待传输却缺少波形结束时，不能报告传输成功。</p>
+<h2 id="7-结束客户端会话logout">7. 结束客户端会话（LOGOUT）</h2>
+<p>结束会话表示客户端不再与模块通信。在 DSWave 中，关闭对应设备标签页即可；无需先在界面中切回非同步模式。</p>
+<p>自研客户端主动结束会话时：</p>
+<ol>
+<li>使用建立会话时的同一个 socket，向模块 UDP <code>8888</code> 发送 6 字节 LOGOUT：小端 <code>uint16 cmd=101</code>，再接小端 <code>uint32 token</code>。</li>
+<li>停止心跳并关闭 socket。LOGOUT 没有响应，无需等待退出确认报文。</li>
+</ol>
+<div class="diagram-scroll"><pre class="mermaid">flowchart TD
+    logout[模块收到 LOGOUT] --&gt; ended[结束客户端会话]
+    timeout[模块判定客户端超时离线] --&gt; ended
+    ended --&gt; mode{当前处于同步模式？}
+    mode --&gt;|是| restore[停止正在进行的采集，通知璞石示波器退出同步模式]
+    mode --&gt;|否| available[正常退出释放会话；异常离线进入重连保护]
+    restore --&gt; available
+</pre></div>
+<p>仅关闭 UDP socket 不会自动产生网络断开通知。若模块没有收到 LOGOUT，会在第 5 节所述的活动超时后处理离线，同样会通知璞石示波器退出同步模式。</p>
+<p>只做控制的客户端在会话存续期间仍应持续处理下行分片 ACK，波形负载可丢弃，见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md#71-%E5%8F%AA%E5%81%9A%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6%E6%97%B6%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E6%B3%A2%E5%BD%A2%E6%8A%A5%E6%96%87">网络报文</a>。</p>
+<p><strong>成功判据：</strong> 原客户端结束后，可重新发现模块并建立会话；原先处于同步模式时，璞石示波器应恢复本机操作。</p>
+<h2 id="8-最小故障处理">8. 最小故障处理</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收不到发现响应</td>
+<td>先确认模块未被其他 DSWave 窗口或客户端连接；已有连接时先断开，异常退出后等待模块判定离线。再核对局域网、广播地址和路由器隔离设置</td>
+</tr>
+<tr>
+<td>登录返回 <code>error=1</code></td>
+<td>停止重发业务命令，等待原客户端退出或离线，再重新发现和登录</td>
+</tr>
+<tr>
+<td>登录返回 <code>error=2/3</code></td>
+<td>检查保护剩余秒数和 token；示例等待后手动申请新会话，不自动重试</td>
+</tr>
+<tr>
+<td>登录后很快离线</td>
+<td>确认心跳使用同一 UDP socket，并将间隔控制在 1 秒左右</td>
+</tr>
+<tr>
+<td>SCPI 没有效果</td>
+<td>确认已经登录并进入同步模式；检查命令大小写、参数数量和换行结束符</td>
+</tr>
+<tr>
+<td>断线后璞石示波器状态不明确</td>
+<td>重新连接后先核对模式和采集状态，不直接沿用断线前的本地状态</td>
+</tr>
+<tr>
+<td>无法退出同步模式</td>
+<td>检查客户端是否收到并处理命令 <code>11</code>，退出后观察锁图标和触摸；仍未恢复时按正常流程重启并排查</td>
+</tr>
+</tbody>
+</table>
+</template>
+
+<template data-document-path="docs/protocols/02_network_protocol.md" data-document-title="网络报文">
+<h1 id="网络报文">网络报文</h1>
+<p>本文定义 SCPI 远程控制所需的 IPv4/UDP 报文，包括参数读取和下行分片确认。连接顺序见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a>，控制命令见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a>。</p>
+<p><strong>适配基线：固件 <code>1.0.0</code>。</strong> 本文说明会话 token、参数布局、40 字节波形头和退出同步请求，不承诺兼容旧参数布局。</p>
+<p>适用型号为 <strong>DS4T252、DS4T1012</strong>。两款型号使用相同的网络报文布局，参数档位按<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#41-%E6%8C%89%E5%9E%8B%E5%8F%B7%E9%80%89%E6%8B%A9%E6%A1%A3%E4%BD%8D">SCPI 命令说明</a>区分；两个示例的参数档位和输入校验按 DS4T252 设置。</p>
+<table>
+<thead>
+<tr>
+<th>你要做什么</th>
+<th>查阅位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查找模块</td>
+<td><a href="#3-发现报文">发现报文</a></td>
+</tr>
+<tr>
+<td>建立或结束通信、维持连接</td>
+<td><a href="#4-建立会话结束会话和心跳">会话报文</a></td>
+</tr>
+<tr>
+<td>请求参数或发送控制命令</td>
+<td><a href="#5-客户端业务报文">客户端业务报文</a></td>
+</tr>
+<tr>
+<td>处理模块返回的数据</td>
+<td><a href="#6-模块可靠下行分片">接收分片</a>与 <a href="#7-ack">ACK</a></td>
+</tr>
+<tr>
+<td>只做控制，但收到波形报文</td>
+<td><a href="#71-只做远程控制时如何处理波形报文">波形报文的处理</a></td>
+</tr>
+<tr>
+<td>读取通道、时基和触发参数</td>
+<td><a href="#8-参数数据">参数数据</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-基本规则">1. 基本规则</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络层</td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>传输层</td>
+<td>UDP</td>
+</tr>
+<tr>
+<td>发现端口</td>
+<td><code>63333</code></td>
+</tr>
+<tr>
+<td>业务端口</td>
+<td><code>8888</code></td>
+</tr>
+<tr>
+<td>多字节整数</td>
+<td>小端字节序</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td>固定长度字节区，内容为 ASCII，以区内首个 <code>0x00</code> 结束</td>
+</tr>
+<tr>
+<td>普通客户端报文上限</td>
+<td>100 字节；客户端不得依赖固件处理更长的业务报文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="如何按表格组装报文">如何按表格组装报文</h3>
+<p>“偏移”是字段从第几个字节开始，编号从 <code>0</code> 起；“长度”是该字段占多少字节。除非表格标为“负载偏移”或“通道内偏移”，偏移都从 UDP 数据内容的第一个字节计算，不包含 IP 和 UDP 协议头。</p>
+<p>按指定位置和长度填写各字段。标为“保留”的字节也占空间，不能省略或用来放自定义内容。客户端发送时统一填 <code>0</code>；接收时跳过，不要求收到的值必须是 <code>0</code>。</p>
+<p>例如，建立会话请求的 24 字节布局如下：</p>
+<pre><code class="language-text">字节位置    0～1      2～7        8～15          16～19     20～23
+内容        命令号    保留区     协议识别值     token      保留区
+</code></pre>
+<p>小端表示低位字节在前。例如命令号 <code>100</code> 是十六进制 <code>0x0064</code>，在报文中写成 <code>64 00</code>。下文的字节示例均为十六进制，每组两位表示一个字节；实际发送二进制字节，不发送这些数字的文本。</p>
+<h2 id="2-命令号">2. 命令号</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">十进制</th>
+<th>名称</th>
+<th>方向</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td>PARAM_LIST</td>
+<td>双向</td>
+<td>客户端请求当前参数；模块也可主动发送参数</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>4</code></td>
+<td>SCPI</td>
+<td>客户端到模块</td>
+<td>ASCII SCPI 命令</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>6</code></td>
+<td>WAVE_HEAD</td>
+<td>模块到客户端</td>
+<td>波形元数据</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>7</code></td>
+<td>WAVE_DATA_SECTION</td>
+<td>模块到客户端</td>
+<td>波形原始字节</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>8</code></td>
+<td>WAVE_END</td>
+<td>模块到客户端</td>
+<td>波形完成</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>9</code></td>
+<td>ERROR</td>
+<td>模块到客户端</td>
+<td>波形传输失败；当前不携带原因码</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>10</code></td>
+<td>WAVE_CANCEL</td>
+<td>模块到客户端</td>
+<td>波形传输被取消</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>11</code></td>
+<td>EXIT_CTRL_MODE</td>
+<td>模块到客户端</td>
+<td>本机请求退出同步；通过可靠分片发送，不是已退出回执</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>100</code></td>
+<td>LOGIN</td>
+<td>双向</td>
+<td>建立客户端会话的请求和结果</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>101</code></td>
+<td>LOGOUT</td>
+<td>客户端到模块</td>
+<td>退出会话</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>102</code></td>
+<td>HEARTBEAT</td>
+<td>客户端到模块</td>
+<td>心跳请求</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>103</code></td>
+<td>ACK</td>
+<td>客户端到模块</td>
+<td>可靠下行分片确认</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>104</code></td>
+<td>HEARTBEAT_ANSWER</td>
+<td>模块到客户端</td>
+<td>心跳响应</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>500</code></td>
+<td>INDEX_PACKET</td>
+<td>模块到客户端</td>
+<td>带批次和序号的可靠分片外层</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>666</code></td>
+<td>DISCOVER</td>
+<td>双向</td>
+<td>发现请求和响应</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-发现报文">3. 发现报文</h2>
+<p><strong>发到哪里：</strong> 当前子网广播地址的 UDP <code>63333</code> 端口。使用同一个 socket 接收模块响应。</p>
+<h3 id="31-请求4-字节">3.1 请求：4 字节</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>值或说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>666</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>ask_port</code></td>
+<td>兼容字段；当前固件忽略，建议写客户端 socket 的本地端口</td>
+</tr>
+</tbody>
+</table>
+<p>请求发送到广播地址的 UDP <code>63333</code> 端口。模块回复请求报文的 UDP 源地址和源端口。</p>
+<p>例如客户端本地端口为 <code>50000</code>（<code>0xC350</code>），发送：</p>
+<pre><code class="language-text">9A 02 50 C3
+</code></pre>
+<p>其中 <code>9A 02</code> 是命令号 <code>666</code>，<code>50 C3</code> 是端口 <code>50000</code>。端口应填写客户端实际使用的值。</p>
+<h3 id="32-响应214-字节">3.2 响应：214 字节</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>cmd</code></td>
+<td><code>666</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">15</td>
+<td><code>id</code></td>
+<td>12 位大写十六进制 Wi-Fi STA MAC 文本，以 <code>0x00</code> 结束</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">15</td>
+<td><code>name</code></td>
+<td>设备名称，以 <code>0x00</code> 结束</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">20</td>
+<td><code>pid</code></td>
+<td>产品标识文本，以 <code>0x00</code> 结束</td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">16</td>
+<td><code>ip</code></td>
+<td>点分十进制 IPv4 文本，以 <code>0x00</code> 结束</td>
+</tr>
+<tr>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">16</td>
+<td><code>firmware_version</code></td>
+<td>当前固件版本文本</td>
+</tr>
+<tr>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">128</td>
+<td><code>compatible_firmware_versions</code></td>
+<td>兼容旧固件版本文本，以 <code>;</code> 分隔；<code>1.0.0</code> 当前为空</td>
+</tr>
+<tr>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">1</td>
+<td><code>connection_state</code></td>
+<td><code>0</code> 空闲、<code>1</code> 在线、<code>2</code> 重连保护中；当前实现处于在线状态时不发送发现响应</td>
+</tr>
+<tr>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">1</td>
+<td><code>reconnect_remaining_seconds</code></td>
+<td>重连保护剩余秒数</td>
+</tr>
+</tbody>
+</table>
+<p>固定字符串区中终止符后的字节没有协议含义，客户端必须忽略。</p>
+<p><strong>如何判断成功：</strong> 收到 214 字节、<code>cmd=666</code> 的当前版本响应后，读取设备信息、版本和连接状态。模块已有客户端连接时不回应发现，新打开的 DSWave 窗口不会搜索到该模块；先断开原连接再搜索。收到发现响应也不保证随后一定可以登录，仍须检查登录结果。示例允许显示旧版 68 字节前缀，但不因此承诺兼容旧会话或参数布局。收不到响应时，按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#8-%E6%9C%80%E5%B0%8F%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86">连接文档</a>检查连接占用和网络。</p>
+<h2 id="4-建立会话结束会话和心跳">4. 建立会话、结束会话和心跳</h2>
+<p>这些请求发到模块 IP 的 UDP <code>8888</code> 端口。建立会话后，业务报文、心跳和 ACK 都继续使用同一个 socket。</p>
+<h3 id="41-建立会话请求login24-字节">4.1 建立会话请求（LOGIN）：24 字节</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td>-</td>
+<td>保留</td>
+<td>写 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>key</code></td>
+<td>固定协议识别值 <code>0x18192A3B4C5D6FBB</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>token</code></td>
+<td>新会话填 <code>0</code>；恢复会话使用已持有的 token，示例不实现恢复</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4</td>
+<td>-</td>
+<td>保留</td>
+<td>写 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>该值用于协议识别，不提供加密或身份认证。</p>
+<p>新会话的完整请求字节如下：</p>
+<pre><code class="language-text">64 00 00 00 00 00 00 00 BB 6F 5D 4C 3B 2A 19 18 00 00 00 00 00 00 00 00
+</code></pre>
+<h3 id="42-建立会话响应16-字节">4.2 建立会话响应：16 字节</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td><code>int32</code></td>
+<td><code>error</code></td>
+<td><code>0</code> 成功；<code>1</code> 已有客户端；<code>2</code> 重连保护；<code>3</code> token 无效</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>token</code></td>
+<td>成功时返回非零会话 token</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>reconnect_remaining_seconds</code></td>
+<td>保护剩余秒数</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>如何处理：</strong> 只有收到完整响应、<code>cmd=100</code>、<code>error=0</code> 且 token 非零时才保存 token、开始心跳并发送业务请求。失败时按错误和剩余秒数处理，不发送业务命令。token 用于区分会话，不提供加密。</p>
+<p>当前实现允许同一客户端 IP 用 token=0 建立新会话并使旧 token 失效，包括原会话尚在线或处于重连保护时；不同 IP 受在线和保护规则限制。不要在同一电脑同时连接 DSWave 与本示例。示例只做手动新登录。</p>
+<h3 id="43-退出和心跳">4.3 退出和心跳</h3>
+<table>
+<thead>
+<tr>
+<th>报文</th>
+<th style="text-align: right;">长度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>退出请求</td>
+<td style="text-align: right;">6</td>
+<td><code>uint16 cmd=101</code> + <code>uint32 token</code></td>
+</tr>
+<tr>
+<td>心跳请求</td>
+<td style="text-align: right;">6</td>
+<td><code>uint16 cmd=102</code> + <code>uint32 token</code></td>
+</tr>
+<tr>
+<td>心跳响应</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16 cmd=104</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>实际发送字节</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>维持会话</td>
+<td><code>66 00 78 56 34 12</code></td>
+<td>收到 <code>68 00</code></td>
+</tr>
+<tr>
+<td>结束会话</td>
+<td><code>65 00 78 56 34 12</code></td>
+<td>没有响应，发送后停止心跳并关闭 socket</td>
+</tr>
+</tbody>
+</table>
+<p>以上字节仅以 token=<code>0x12345678</code> 示意，必须替换为登录响应实际返回的 token。</p>
+<p>心跳间隔和断线恢复见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#5-%E5%BF%83%E8%B7%B3%E5%92%8C%E7%A6%BB%E7%BA%BF%E5%88%A4%E6%96%AD">连接文档</a>。结束会话无需先手动退出同步模式，见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#7-%E7%BB%93%E6%9D%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BC%9A%E8%AF%9Dlogout">结束客户端会话</a>。</p>
+<h2 id="5-客户端业务报文">5. 客户端业务报文</h2>
+<p>客户端登录后向 UDP <code>8888</code> 发送业务报文。前 2 字节是命令号，偏移 2～5 是小端 <code>uint32 token</code>，偏移 6 起是业务内容。</p>
+<ul>
+<li>参数请求：<code>uint16 cmd=1</code> + <code>uint32 token</code>，共 6 字节。</li>
+<li>SCPI：<code>uint16 cmd=4</code> + <code>uint32 token</code> 后跟 ASCII 命令，详见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a>。</li>
+<li>业务报文、心跳和 ACK 均携带当前 token；示例始终使用登录 socket。下行报文不插入 token。</li>
+</ul>
+<p>模块不会为未知业务命令发送网络错误响应。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>发送内容</th>
+<th>收到后怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取当前参数</td>
+<td><code>01 00</code> 后接 4 字节 token</td>
+<td>接收 <code>cmd=500、user_cmd=1</code> 的分片，回复 ACK，再按第 8 节读取参数</td>
+</tr>
+<tr>
+<td>发送 SCPI</td>
+<td><code>04 00</code> 后接 4 字节 token，再接 ASCII 命令和结束符</td>
+<td>没有逐条成功响应；按 <a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#6-%E5%93%8D%E5%BA%94%E5%92%8C%E6%88%90%E5%8A%9F%E5%88%A4%E6%8D%AE">SCPI 文档</a>检查执行结果</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-模块可靠下行分片">6. 模块可靠下行分片</h2>
+<p>模块发来的参数和波形会装在带批次号、分片号的数据包中。客户端用这两个编号处理重复和乱序，并回复 ACK，让模块知道哪些分片已经收到。</p>
+<div class="diagram-scroll"><pre class="mermaid">flowchart TD
+    receive[收到模块报文] --&gt; kind{读取前 2 字节命令号}
+    kind --&gt;|500| header[读取批次号、分片号和业务命令]
+    header --&gt; check[检查长度，按编号去重和整理数据]
+    check --&gt; ack[回复该批次 ACK 位图]
+    ack --&gt; business{按 user_cmd 处理负载}
+    business --&gt;|1| params[读取参数]
+    business --&gt;|6 至 10| wave[波形报文已确认，丢弃负载]
+    business --&gt;|11| exit_state{有待停止的 RUN 或未完成传输？}
+    exit_state --&gt;|否| logout[发送 LOGOUT，结束会话]
+    exit_state --&gt;|是| finish_transfer[按需发送一次 STOP，等待传输结束和 ACK]
+    finish_transfer --&gt; logout
+    kind --&gt;|其他已定义响应| response[按对应响应格式处理]
+</pre></div>
+<p><code>cmd=500</code> 表示这是分片报文，<code>user_cmd</code> 才说明里面装的是参数、波形还是事件。两者不可混淆。分片格式如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>section_index</code></td>
+<td>当前批次内的分片号，范围 <code>0..31</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>batch_id</code></td>
+<td>批次号</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>user_cmd</code></td>
+<td>实际业务命令，如 <code>1</code>、<code>6</code>、<code>7</code>、<code>8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">可变</td>
+<td>-</td>
+<td><code>payload</code></td>
+<td>业务负载；纯事件命令可为 0 字节</td>
+</tr>
+</tbody>
+</table>
+<p>当前单个可靠分片最多携带 1462 字节业务负载，对应 UDP 数据报最长 1472 字节。接收端应使用 <code>(batch_id, section_index)</code> 去重和排序，并根据 <code>user_cmd</code> 分派业务数据。</p>
+<p><code>section_index</code> 是批次内序号，不会为每一种 <code>user_cmd</code> 单独从 0 开始。客户端不能仅依赖序号判断业务类型。</p>
+<h2 id="7-ack">7. ACK</h2>
+<p>客户端收到可靠分片后累计确认。带 token 的 ACK 固定 16 字节：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>103</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>token</code></td>
+<td>当前会话 token</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>保留</td>
+<td>写 <code>0</code>；插入 token 后仍保留原 ACK 填充</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>batch_id</code></td>
+<td>被确认的批次号</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>received_sections</code></td>
+<td>位图；bit N=1 表示已收到分片 N</td>
+</tr>
+</tbody>
+</table>
+<p>位图按小端 <code>uint32</code> 发送。客户端可以在同一批次内累计置位后重复发送 ACK。模块最多保留 32 个待确认分片；进入等待后，会重发位图中未确认的分片，最多重发 3 轮。</p>
+<p>ACK 同时维持会话活跃，但不能替代空闲期间的心跳。ACK 只确认 UDP 下行分片到达，不表示 SCPI 命令执行成功。</p>
+<p>当前两个示例都在完整参数响应或退出同步请求首次到达时立即确认。Python 示例在整批 32 个分片收齐时立即确认，其余分片在接收空闲约 200 ms 后合并确认。S3 示例在新分片使整批 32 位收齐时立即确认；不完整批次和重复分片在当前模块报文接收空闲约 200 ms 后合并确认，心跳响应也重新开始该空闲计时，没有待确认分片时不周期性重发 ACK。两者在模块进入新批次后均取消旧批次待发 ACK、丢弃迟到的旧批次分片。以上为控制示例自身的调度策略。</p>
+<p>例如批次 <code>1</code> 中，已经收到分片 <code>0</code> 和 <code>2</code>，尚未收到分片 <code>1</code>：</p>
+<pre><code class="language-text">分片编号          2  1  0
+已收到的位        1  0  1  → 位图值 0x00000005
+
+ACK 字节：67 00 78 56 34 12 00 00 01 00 00 00 05 00 00 00
+          （token 仅示意为 0x12345678，实际使用登录响应值）
+</code></pre>
+<p>收到分片 <code>1</code> 后，该批次位图更新为 <code>0x00000007</code>。重复收到同一分片时仍回复累计位图，但不要重复追加业务数据。</p>
+<h3 id="71-只做远程控制时如何处理波形报文">7.1 只做远程控制时，如何处理波形报文？</h3>
+<p>同步模式下发送 STOP 后，模块会请求上传波形。因此，即使客户端只提供 SCPI 控制，也要持续接收下行报文并回复 ACK。直接停止接收或忽略 ACK 会让模块等待和重传，可能导致传输失败。</p>
+<p>处理方法：</p>
+<ol>
+<li>使用建立会话时的同一个 socket 接收模块报文；确认来自当前模块，并检查可靠分片至少有 10 字节、<code>cmd=500</code>、<code>section_index</code> 在 <code>0～31</code> 内。</li>
+<li>按 <code>batch_id</code> 分别维护接收位图，将当前分片对应的位置为 <code>1</code>，及时发送第 7 节定义的 ACK。位图涵盖该批次所有业务类型，不为参数和波形分别计数，也不因波形开始或结束而清零。</li>
+<li><code>user_cmd=1</code> 时按第 8 节读取参数；<code>user_cmd=6～11</code> 时按下表处理。控制示例只检查波形头长度和命令号，无需累计、保存原始波形数据。</li>
+<li>重复分片仍回复该批次的累计 ACK，业务事件不要重复处理。保持心跳和接收循环，不能只确认波形头或结束报文。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>user_cmd</code></th>
+<th>控制客户端的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>6</code>、<code>7</code></td>
+<td>ACK 后丢弃波形头或原始数据负载</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>8</code></td>
+<td>ACK；表示模块发送了波形结束事件，不表示客户端已保存完整波形</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>9</code>、<code>10</code></td>
+<td>ACK；表示波形传输失败或取消，不作为 SCPI 命令的成功或失败响应</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>11</code></td>
+<td>空负载，ACK 后按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#64-%E6%9C%AC%E6%9C%BA%E8%AF%B7%E6%B1%82%E9%80%80%E5%87%BA%E5%90%8C%E6%AD%A5%E6%A8%A1%E5%BC%8F">本机请求退出</a>处理；不是已恢复触摸的回执</td>
+</tr>
+</tbody>
+</table>
+<p><code>user_cmd=6</code> 的负载在 <code>1.0.0</code> 中为 <strong>40 字节</strong>（含可靠分片外层共 50 字节），布局如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">负载偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td>命令号 <code>6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td>通道交叉标记；控制示例忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td>启用通道数</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>保留</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td>采样率分频值</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td>-</td>
+<td>保留</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td>波形字节数</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td>选择的采样深度</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td>最高采样率，Sa/s</td>
+</tr>
+</tbody>
+</table>
+<p><code>user_cmd=8～11</code> 是无负载事件，含外层共 10 字节。旧版 24 字节波形头不适用于此基线。</p>
+<p><strong>检查是否处理正确：</strong> STOP 后即使收到波形报文，客户端仍持续回复 ACK；传输结束后能继续收到心跳响应并请求、解析当前参数。ACK 和参数返回都不能单独证明示波器已经执行控制命令，执行结果按 <a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#6-%E5%93%8D%E5%BA%94%E5%92%8C%E6%88%90%E5%8A%9F%E5%88%A4%E6%8D%AE">SCPI 成功判据</a>检查。</p>
+<p>会话中断时，按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#5-%E5%BF%83%E8%B7%B3%E5%92%8C%E7%A6%BB%E7%BA%BF%E5%88%A4%E6%96%AD">连接与模式</a>重新建立会话并核对设备状态，不通过无限重发 STOP 来恢复。</p>
+<h2 id="8-参数数据">8. 参数数据</h2>
+<p>客户端发送命令 <code>1</code> 后，模块通过可靠分片返回 <code>user_cmd=1</code>。当前参数负载固定 152 字节；负载内部第一个字段再次包含命令号。</p>
+<p>先去掉第 6 节定义的分片外层，再按以下布局读取参数。下表与后续字段表的“负载偏移”都从 <code>payload</code> 的第一个字节起算。</p>
+<pre><code class="language-text">152 字节参数负载（示意块宽不代表字节数量）
+┌─────────────────┬────────────────┬────────────────┬────────────────┐
+│ 公共参数        │ 模拟通道 0     │ 模拟通道 1     │ 触发参数       │
+│ 字节 0～39      │ 字节 40～79    │ 字节 80～119   │ 字节 120～151  │
+└─────────────────┴────────────────┴────────────────┴────────────────┘
+</code></pre>
+<p>只读取完整的 152 字节负载。保留字段按表中说明忽略；需要显示或换算数据时，使用表中明确的单位。</p>
+<h3 id="81-顶层和公共参数">8.1 顶层和公共参数</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">负载偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>单位或说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>cmd</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>time_base</code></td>
+<td>10 格的总横向采样时间，ps；除以 10 得到 ps/div</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>select_depth</code></td>
+<td>总采样点数</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>interpolation</code></td>
+<td>插值方式；取值与 <a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#4-%E5%BD%93%E5%89%8D%E5%8F%82%E6%95%B0%E5%91%BD%E4%BB%A4%E7%99%BD%E5%90%8D%E5%8D%95">SCPI 命令表</a>一致</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>collect_mode</code></td>
+<td>采集模式；取值与 <a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#4-%E5%BD%93%E5%89%8D%E5%8F%82%E6%95%B0%E5%91%BD%E4%BB%A4%E7%99%BD%E5%90%8D%E5%8D%95">SCPI 命令表</a>一致</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">4</td>
+<td><code>uint32</code></td>
+<td><code>sample_rate_divider</code></td>
+<td>采样率分频值；初始可能为 0</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>max_sample_rate</code></td>
+<td>最高采样率，Sa/s</td>
+</tr>
+</tbody>
+</table>
+<p>分频值和最高采样率均非零时，按 <code>max_sample_rate / sample_rate_divider</code> 计算采样率；否则显示“未知”，不能除以零或将其当作 0 Sa/s。字段来自模块当前记录，不能由读回推定新设置已在仪器生效。旧版与新版参数负载均为 152 字节，长度相同不表示布局兼容。</p>
+<p><code>interpolation</code> 和 <code>collect_mode</code> 均已实现，可通过对应 SCPI 命令设置，并从上述字段读回。设置步骤、参数范围和成功判据见<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#43-%E6%8F%92%E5%80%BC%E6%96%B9%E5%BC%8F%E5%92%8C%E9%87%87%E9%9B%86%E6%A8%A1%E5%BC%8F">插值方式和采集模式</a>。读回值超出公开取值时，客户端应报告未知值，不自行映射为其他模式；读回匹配仍不等于仪器已经执行。</p>
+<h3 id="82-两个模拟通道">8.2 两个模拟通道</h3>
+<p>通道 0 从负载偏移 40 开始，通道 1 从偏移 80 开始；每个通道占 40 字节：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">通道内偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>单位或说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>enabled</code></td>
+<td><code>0</code> 关闭，<code>1</code> 开启</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>invert</code></td>
+<td><code>0</code> 关闭，<code>1</code> 开启</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>coupling</code></td>
+<td><code>0</code> DC，<code>1</code> AC</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>bandwidth</code></td>
+<td><code>0</code> 全带宽，<code>1</code> 20 MHz</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>offset</code></td>
+<td>通道垂直偏移 ADC 码：<code>0x0A</code> 对应显示区域最下端，<code>0xF5</code> 对应最上端</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>trig_level</code></td>
+<td>通道触发电平 ADC 码：<code>0x0A</code> 对应显示区域最下端，<code>0xF5</code> 对应最上端</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>vdiv</code></td>
+<td>µV/div</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>unit</code></td>
+<td><code>0</code> 电压，<code>1</code> 电流</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">6</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>ratio</code></td>
+<td>探头倍率 ×1000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-触发参数">8.3 触发参数</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">负载偏移</th>
+<th style="text-align: right;">长度</th>
+<th>类型</th>
+<th>字段</th>
+<th>单位或说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>trig_mode</code></td>
+<td><code>0</code> Auto，<code>1</code> Normal</td>
+</tr>
+<tr>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>trig_type</code></td>
+<td><code>0</code> 上升沿，<code>1</code> 下降沿</td>
+</tr>
+<tr>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">2</td>
+<td><code>uint16</code></td>
+<td><code>trig_channel</code></td>
+<td>通道索引</td>
+</tr>
+<tr>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>保留</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>trig_margin</code></td>
+<td>触发迟滞档位，<code>0</code>～<code>15</code>，与示波器界面一致</td>
+</tr>
+<tr>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>trig_position</code></td>
+<td>采样点索引</td>
+</tr>
+<tr>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">8</td>
+<td><code>uint64</code></td>
+<td><code>trig_holdoff_time</code></td>
+<td>ps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-错误和恢复">9. 错误和恢复</h2>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>当前行为</th>
+<th>客户端处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报文短于命令号</td>
+<td>模块丢弃</td>
+<td>修正报文长度</td>
+</tr>
+<tr>
+<td>token 缺失、为零或与当前会话不符</td>
+<td>模块丢弃</td>
+<td>取得有效 token 后发送；示例继续使用登录 socket，断线后手动重新登录</td>
+</tr>
+<tr>
+<td>未知命令</td>
+<td>不返回网络错误响应</td>
+<td>客户端超时后停止重试，检查命令白名单</td>
+</tr>
+<tr>
+<td>ACK 缺失</td>
+<td>模块重发未确认分片；会话也可能因无活动而离线</td>
+<td>及时累计并发送 ACK；失败后重新连接并重新发起完整操作</td>
+</tr>
+<tr>
+<td>UDP 重复或乱序</td>
+<td>UDP 本身不保证顺序</td>
+<td>使用批次号、分片号和位图去重、排序</td>
+</tr>
+</tbody>
+</table>
+</template>
+
+<template data-document-path="docs/protocols/03_scpi.md" data-document-title="SCPI 命令">
+<h1 id="scpi-命令">SCPI 命令</h1>
+<p>本文列出当前固件真正启用的外部 SCPI 命令。未列入本表的宏、注释或源码符号不构成公开命令。</p>
+<p>本文适用于固件 <code>1.0.0</code>；网络封装和报文字段见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>。</p>
+<p>适用的璞石示波器（DSTouch）型号为 <strong>DS4T252、DS4T1012</strong>，两款型号的时基、存储深度和垂直档位范围不同。两个示例的参数档位和输入校验按 DS4T252 设置。</p>
+<h2 id="1-发送条件">1. 发送条件</h2>
+<ol>
+<li>客户端已经按<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a>登录并维持心跳。</li>
+<li>需要实时控制时，先进入同步模式。</li>
+<li>使用登录时的同一 UDP socket 向模块 UDP <code>8888</code> 端口发送命令。</li>
+</ol>
+<p>非同步模式下不要依赖外部 SCPI 参数命令实时生效。</p>
+<h2 id="2-udp-封装和文本格式">2. UDP 封装和文本格式</h2>
+<p>每个 SCPI UDP 报文由以下内容组成：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">长度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td>小端 <code>uint16</code> 命令号 <code>4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td>小端 <code>uint32</code>，登录成功返回的会话 token</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">可变</td>
+<td>ASCII SCPI 文本，以 <code>\n</code> 或 <code>0x00</code> 结束</td>
+</tr>
+</tbody>
+</table>
+<p>整个 UDP 报文不得超过 100 字节，包括 6 字节命令号与 token。推荐始终使用 <code>\n</code> 结束，且一个 UDP 报文只发送一条命令。</p>
+<p>当前解析规则：</p>
+<ul>
+<li>命令关键字按本文给出的大小写发送；</li>
+<li>命令与第一个参数之间使用空格；</li>
+<li>多参数使用英文逗号分隔；</li>
+<li>数值按十六进制解析，推荐固定发送 <code>0x</code> 加 16 位十六进制数字；</li>
+<li>参数数量必须与表格一致，即使某个兼容参数在当前固件中未参与运算。</li>
+</ul>
+<h2 id="3-模式和采集">3. 模式和采集</h2>
+<p>同步使能、开始采集和停止采集的命令格式如下：</p>
+<pre><code class="language-text">:CONTROLenabled 0x0000000000000000,0x0000000000000001\n
+:Work:RUN 0x0000000000000002,0x0000000000000000\n
+:Work:STOP 0x0000000000000002,0x0000000000000000\n
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>命令</th>
+<th>参数</th>
+<th>当前行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同步使能</td>
+<td><code>:CONTROLenabled</code></td>
+<td><code>兼容参数,enabled</code></td>
+<td>第二参数 <code>0</code> 为非同步，非零为同步；第一参数当前未使用，按示例发送 <code>0</code></td>
+</tr>
+<tr>
+<td>采集</td>
+<td><code>:Work:RUN</code></td>
+<td><code>兼容参数1,兼容参数2</code></td>
+<td>仅同步模式有效；按示例发送 <code>2,0</code>，按当前参数开始采集</td>
+</tr>
+<tr>
+<td>采集</td>
+<td><code>:Work:STOP</code></td>
+<td><code>兼容参数1,兼容参数2</code></td>
+<td>仅同步模式有效；按示例发送 <code>2,0</code>，模块停止采集并请求波形传输</td>
+</tr>
+</tbody>
+</table>
+<p>同步与非同步模式的用途、切换方法及恢复本机操作的方式，见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md#6-%E8%BF%9E%E6%8E%A5%E5%90%8E%E5%A6%82%E4%BD%95%E6%8E%A7%E5%88%B6%E7%A4%BA%E6%B3%A2%E5%99%A8">连接与模式</a>。本节只说明命令及其参数。</p>
+<h2 id="4-当前参数命令白名单">4. 当前参数命令白名单</h2>
+<p>表中的 <code>ch</code> 使用 <code>0</code> 表示第 1 模拟通道、<code>1</code> 表示第 2 模拟通道。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>命令</th>
+<th style="text-align: right;">参数数量</th>
+<th>参数</th>
+<th>单位或取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时基</td>
+<td><code>:SAMPLEtime</code></td>
+<td style="text-align: right;">1</td>
+<td><code>total_time</code></td>
+<td>填写 10 格的总横向采样时间，单位 ps，不是每格时间</td>
+</tr>
+<tr>
+<td>采样深度</td>
+<td><code>:STORAGEdepth</code></td>
+<td style="text-align: right;">1</td>
+<td><code>depth</code></td>
+<td>总采样点数</td>
+</tr>
+<tr>
+<td>插值方式</td>
+<td><code>:Interpolation</code></td>
+<td style="text-align: right;">2</td>
+<td><code>兼容参数,code</code></td>
+<td><code>0</code> 线性（linear），<code>1</code> 正弦（sine）；第一参数当前忽略，发送 <code>0</code></td>
+</tr>
+<tr>
+<td>采集模式</td>
+<td><code>:COLLECTmode</code></td>
+<td style="text-align: right;">2</td>
+<td><code>兼容参数,code</code></td>
+<td><code>0</code> 实时（realtime），<code>1</code> 单次（single）；第一参数当前忽略，发送 <code>0</code></td>
+</tr>
+<tr>
+<td>触发模式</td>
+<td><code>:TRIGger:Mode</code></td>
+<td style="text-align: right;">1</td>
+<td><code>code</code></td>
+<td><code>0</code> 自动（Auto），<code>1</code> 普通（Normal）</td>
+</tr>
+<tr>
+<td>触发类型</td>
+<td><code>:TRIGger:Type</code></td>
+<td style="text-align: right;">1</td>
+<td><code>code</code></td>
+<td><code>0</code> 上升沿，<code>1</code> 下降沿</td>
+</tr>
+<tr>
+<td>触发源通道</td>
+<td><code>:TRIGger:Channel</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,channel_type</code></td>
+<td><code>ch</code> 选 <code>0</code> 或 <code>1</code>；当前使用模拟通道，第二参数固定填 <code>1</code></td>
+</tr>
+<tr>
+<td>触发迟滞</td>
+<td><code>:TRIGger:Margin</code></td>
+<td style="text-align: right;">1</td>
+<td><code>value</code></td>
+<td>与示波器界面的 <code>0</code>～<code>15</code> 档一致，按十六进制发送 <code>0x0</code>～<code>0xF</code></td>
+</tr>
+<tr>
+<td>触发位置</td>
+<td><code>:TRIGger:SAMPLEindex</code></td>
+<td style="text-align: right;">1</td>
+<td><code>index</code></td>
+<td>触发位置采样点索引；超过当前深度时按末端处理</td>
+</tr>
+<tr>
+<td>触发释抑时间</td>
+<td><code>:TRIGger:HOLDtime</code></td>
+<td style="text-align: right;">1</td>
+<td><code>value</code></td>
+<td>ps</td>
+</tr>
+<tr>
+<td>通道使能</td>
+<td><code>:ANALOG:CHANNEL:Enable</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,enabled</code></td>
+<td><code>0</code> 关闭，<code>1</code> 开启</td>
+</tr>
+<tr>
+<td>通道波形反相</td>
+<td><code>:ANALOG:CHANNEL:Invert</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,enabled</code></td>
+<td><code>0</code> 关闭反相，<code>1</code> 开启反相</td>
+</tr>
+<tr>
+<td>通道耦合方式</td>
+<td><code>:ANALOG:CHANNEL:Coupling</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,code</code></td>
+<td><code>0</code> 直流耦合（DC），<code>1</code> 交流耦合（AC）</td>
+</tr>
+<tr>
+<td>通道带宽限制</td>
+<td><code>:ANALOG:CHANNEL:BWlimit</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,code</code></td>
+<td><code>0</code> 全带宽，<code>1</code> 限制为 20 MHz</td>
+</tr>
+<tr>
+<td>通道垂直偏移</td>
+<td><code>:ANALOG:CHANNEL:Offset</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,value</code></td>
+<td>DS4T252、DS4T1012 使用 ADC 码值，有效范围为 <code>10</code>～<code>245</code>（含端点）；见 4.2 节</td>
+</tr>
+<tr>
+<td>通道触发电平</td>
+<td><code>:ANALOG:CHANNEL:TRIGGERlevel</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,value</code></td>
+<td>DS4T252、DS4T1012 使用 ADC 码值，有效范围为 <code>10</code>～<code>245</code>（含端点）；见 4.2 节</td>
+</tr>
+<tr>
+<td>通道垂直档位</td>
+<td><code>:ANALOG:CHANNEL:Vdiv</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,value</code></td>
+<td>µV/div；必须是当前型号支持的档位</td>
+</tr>
+<tr>
+<td>通道单位</td>
+<td><code>:PROBEunit</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,code</code></td>
+<td><code>0</code> 电压，<code>1</code> 电流</td>
+</tr>
+<tr>
+<td>通道比率</td>
+<td><code>:PROBEfactor</code></td>
+<td style="text-align: right;">2</td>
+<td><code>ch,value</code></td>
+<td>探头倍率 ×1000，例如 1×=<code>1000</code>、10×=<code>10000</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-按型号选择档位">4.1 按型号选择档位</h3>
+<p>以下按固件的型号配置列出 DS4T252、DS4T1012 的档位。数值列使用十进制便于阅读，发送时转换为第 5 节所述的十六进制文本。开发客户端时先确认设备型号，不要将 DS4T252 的档位表直接用于 DS4T1012。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>DS4T252</th>
+<th>DS4T1012</th>
+<th>命令参数如何填写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时基：ns/div</td>
+<td>5、10、20、50、100、200、500</td>
+<td>1、2、5、10、20、50、100、200、500</td>
+<td>每格时间换算成 ps 后乘以 10</td>
+</tr>
+<tr>
+<td>时基：µs/div</td>
+<td>1、2、5、10、20、50、100、200、500</td>
+<td>与 DS4T252 相同</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>时基：ms/div</td>
+<td>1、2、5、10、20、50、100、200、500</td>
+<td>与 DS4T252 相同</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>时基：s/div</td>
+<td>1、2、5、10</td>
+<td>与 DS4T252 相同</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>采样深度</td>
+<td>20 kSa、200 kSa、2 MSa</td>
+<td>20 kSa、200 kSa、2 MSa、8 MSa、16 MSa</td>
+<td>填写采样点数，例如 2 MSa 填 <code>2000000</code>，16 MSa 填 <code>16000000</code></td>
+</tr>
+<tr>
+<td>通道垂直档位：mV/div</td>
+<td>1、2、5、10、20、50、100、200、500</td>
+<td>10、20、50、100、200、500</td>
+<td>换算成 µV/div，例如 10 mV/div 填 <code>10000</code></td>
+</tr>
+<tr>
+<td>通道垂直档位：V/div</td>
+<td>1、2、5</td>
+<td>与 DS4T252 相同</td>
+<td>换算成 µV/div，例如 1 V/div 填 <code>1000000</code></td>
+</tr>
+<tr>
+<td>通道比率</td>
+<td>0.1×、0.2×、0.5×、1×、2×、5×、10×、20×、50×、100×、200×、500×、1000×</td>
+<td>与 DS4T252 相同</td>
+<td>倍率乘以 1000，例如 0.1× 填 <code>100</code></td>
+</tr>
+</tbody>
+</table>
+<p>例如设置 1 µs/div，<code>:SAMPLEtime</code> 的参数为 <code>10000000</code> ps，即 <code>0x0000000000989680</code>。客户端填写实际时间、采样点数或档位数值，不填写档位序号。</p>
+<p>触发源从已使能的模拟通道中选择：选择通道 0 时发送 <code>0,1</code>，选择通道 1 时发送 <code>1,1</code>（实际使用十六进制文本）。这条命令用于选择触发源，不用于关闭触发。</p>
+<h3 id="42-ds4t252ds4t1012-通道垂直偏移与触发电平">4.2 DS4T252、DS4T1012 通道垂直偏移与触发电平</h3>
+<p>通道垂直偏移与触发电平参数均为 <strong>ADC 码值</strong>，有效范围为 <strong>10～245（0x0A～0xF5，含端点）</strong>，对应电压随通道垂直档位变化。客户端发送前应将码值限制在此范围内：小于 10 按 10，大于 245 按 245。</p>
+<p>两项参数的码值都按以下方向对应显示区域中的位置：</p>
+<pre><code class="language-text">显示区域最上端 ── 0xF5（245）
+                  ↑ 码值增大，位置上移
+                  ↓ 码值减小，位置下移
+显示区域最下端 ── 0x0A（10）
+</code></pre>
+<p>客户端可按这个方向增减码值，调节通道垂直偏移或触发电平的位置。这里的码值表示位置，不直接表示电压。</p>
+<p>这两项命令使用 ADC 码值设置位置，不直接接受电压值；不能仅凭显示区域的端点位置推算电压与码值的换算关系。</p>
+<h3 id="43-插值方式和采集模式">4.3 插值方式和采集模式</h3>
+<p>插值方式和采集模式均已实现，属于全局设置，第一参数不表示通道；两个参数都必须发送。第二参数只接受命令表中的 <code>0</code> 或 <code>1</code>，超出该范围的数值会被拒绝，当前没有对应的网络错误响应。</p>
+<p>已登录并进入同步模式后，以设置正弦插值和单次采集模式为例：</p>
+<ol>
+<li>按第 2 节的封装分别发送以下两条命令，每个 UDP 报文一条。文本中的 <code>\n</code> 表示实际换行字节。</li>
+</ol>
+<p><code>text
+   :Interpolation 0x0000000000000000,0x0000000000000001\n
+   :COLLECTmode 0x0000000000000000,0x0000000000000001\n</code></p>
+<ol start="2">
+<li>发送参数请求 <code>cmd=1</code>，接收完整参数负载并回复 ACK，按<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md#81-%E9%A1%B6%E5%B1%82%E5%92%8C%E5%85%AC%E5%85%B1%E5%8F%82%E6%95%B0">参数报文定义</a>读取 <code>interpolation</code> 和 <code>collect_mode</code>。</li>
+<li>预期两个读回字段均为 <code>1</code>；再结合璞石示波器的对应设置和实际采集表现确认生效。读回匹配反映模块当前记录，不代表设备已经执行。</li>
+</ol>
+<p>这两条命令用于设置参数。开始或停止采集使用第 3 节的 RUN/STOP；不要仅凭 <code>collect_mode=1</code> 推定采集已开始、已结束或波形已上传。没有读回、读回不匹配或仪器表现异常时，按第 6 节检查模式、格式和取值，不无限重发。</p>
+<h2 id="5-十六进制参数示例">5. 十六进制参数示例</h2>
+<p>源码按十六进制解析参数。十进制数值必须先转换为十六进制文本。例如：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">业务值</th>
+<th>固定宽度参数文本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>0</code></td>
+<td><code>0x0000000000000000</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td><code>0x0000000000000001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td><code>0x0000000000000002</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>1000</code></td>
+<td><code>0x00000000000003E8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>10000</code></td>
+<td><code>0x0000000000002710</code></td>
+</tr>
+</tbody>
+</table>
+<p>示例：将通道 0 的通道比率设置为 1×（探头倍率）：</p>
+<pre><code class="language-text">:PROBEfactor 0x0000000000000000,0x00000000000003E8\n
+</code></pre>
+<h2 id="6-响应和成功判据">6. 响应和成功判据</h2>
+<p>当前固件不会为每条合法 SCPI 命令返回成功响应，也不会把未知命令或非法参数转换成网络错误报文。</p>
+<p>以下以设置参数后读取参数列表为例，说明如何检查设置结果。前提是已经登录并进入同步模式，具体报文布局见<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a>。</p>
+<div class="diagram-scroll"><pre class="mermaid">sequenceDiagram
+    participant C as 外部客户端
+    participant M as 无线扩展模块
+    C-&gt;&gt;M: 发送参数设置命令（cmd=4）
+    Note over C,M: 没有逐条 SCPI 成功响应
+    C-&gt;&gt;M: 请求当前参数（cmd=1）
+    M--&gt;&gt;C: 可靠分片返回参数（user_cmd=1）
+    C-&gt;&gt;M: ACK 确认分片到达
+    Note over C: 比较返回字段与目标值，判断设置结果
+</pre></div>
+<p>因此：</p>
+<ul>
+<li>UDP 发送成功不等于设备已经执行命令；</li>
+<li>下行分片 ACK 也不等于 SCPI 执行成功；</li>
+<li>参数命令可通过重新请求参数列表并比较相应字段进行检查，但返回值匹配可能只证明模块保存了设置，仍需结合璞石示波器实际状态确认执行结果；</li>
+<li>RUN/STOP 应结合璞石示波器实际采集状态检查；STOP 后可能收到波形报文，只做控制的客户端按<a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md#71-%E5%8F%AA%E5%81%9A%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6%E6%97%B6%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E6%B3%A2%E5%BD%A2%E6%8A%A5%E6%96%87">网络报文</a>回复 ACK 并丢弃波形负载，无需显示波形来完成客户端功能；</li>
+<li>超时或设备无预期状态变化时，应停止当前操作并检查模式、命令格式和参数范围，不无限重发。</li>
+</ul>
+<h2 id="7-未公开命令">7. 未公开命令</h2>
+<p>未列入本文的命令不属于当前公开接口，客户端不应依赖。</p>
+</template>
+
+<template data-document-path="hardware/README.md" data-document-title="璞石示波器（DSTouch）无线扩展模块硬件资料">
+<h1 id="璞石示波器dstouch无线扩展模块硬件资料">璞石示波器（DSTouch）无线扩展模块硬件资料</h1>
+<p>本目录提供璞石示波器无线扩展模块的硬件设计与制板资料，用于查看原理图和 PCB、修改设计、核对物料及准备 PCB 制板。模块通过 Wi-Fi 将璞石示波器连接到 DSWave，模块安装和使用方法见<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。</p>
+<p>当前硬件工程为 <a href="../hardware/DSTOUCH_ESP32_V221_P20260921"><code>DSTOUCH_ESP32_V221_P20260921</code></a>，工程文件、BOM、工程本地库和 Gerber 压缩包均位于该目录中。</p>
+<p>本项目原创的板卡设计与制造资料采用 CERN-OHL-W-2.0。第三方封装及本文档的许可见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+<h2 id="资料目录">资料目录</h2>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>内容与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/DSTOUCH_ESP32_V221_P20260921.kicad_pro">KiCad 工程（.kicad_pro）</a></td>
+<td>打开整套硬件工程的入口。</td>
+</tr>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/DSTOUCH_ESP32_V221_P20260921.kicad_sch">原理图（.kicad_sch）</a></td>
+<td>查看电路连接和器件信息。</td>
+</tr>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/DSTOUCH_ESP32_V221_P20260921.kicad_pcb">PCB（.kicad_pcb）</a></td>
+<td>查看或修改元件布局、走线及板层。</td>
+</tr>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/DSTOUCH_ESP32_V221_P20260921_Gerber.zip">Gerber 压缩包</a></td>
+<td>向板厂提交 PCB 制板文件，使用方法见<a href="#gerber">第 5 章</a>。</td>
+</tr>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/BOM">BOM/</a></td>
+<td>基础物料清单，用于核对元器件和准备采购；选型与装配约定见<a href="#project-files">第 3 章</a>。</td>
+</tr>
+<tr>
+<td><a href="reader.html?doc=hardware%2FDSTOUCH_ESP32_V221_P20260921%2Flibraries%2FREADME.md">libraries/</a></td>
+<td>工程使用的本地符号库和封装库，以及库的来源与使用说明。</td>
+</tr>
+<tr>
+<td><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/sym-lib-table">sym-lib-table</a>、<a href="../hardware/DSTOUCH_ESP32_V221_P20260921/fp-lib-table">fp-lib-table</a></td>
+<td>登记工程本地库；复制工程时与 <code>libraries/</code> 一起保留。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从哪里开始">从哪里开始</h2>
+<table>
+<thead>
+<tr>
+<th>你的目标</th>
+<th>阅读入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先了解工程文件、物料清单和本地库</td>
+<td>查看<a href="#project-files">第 3 章：工程文件介绍</a>。</td>
+</tr>
+<tr>
+<td>已安装 KiCad，准备查看或修改设计</td>
+<td>直接进入<a href="#open-project">第 4 章：文件打开</a>，按工程入口打开原理图和 PCB。</td>
+</tr>
+<tr>
+<td>尚未安装 KiCad，准备查看或修改设计</td>
+<td>从<a href="#software-download">第 1 章：软件下载</a>开始，再按<a href="#installation">第 2 章</a>安装。</td>
+</tr>
+<tr>
+<td>使用现成 Gerber 压缩包进行 PCB 打板</td>
+<td>直接查看<a href="#gerber">第 5 章：Gerber 压缩包使用</a>，无需先安装 KiCad。</td>
+</tr>
+<tr>
+<td>已有完成烧录和测试的模块，准备连接 DSWave</td>
+<td>查看<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。</td>
+</tr>
+</tbody>
+</table>
+<p>模块固件的构建与烧录方法见<a href="reader.html?doc=docs%2F02_build_and_flash.md">开发环境、接线、烧录与调试</a>。</p>
+<h2 id="璞石示波器无线扩展硬件工程介绍与打开指南">璞石示波器无线扩展硬件工程介绍与打开指南</h2>
+<p>KiCad 软件安装与工程使用手册</p>
+<p>本手册介绍 KiCad 的下载与安装、工程文件及 BOM 和 libraries 文件夹的用途、原理图和 PCB 的打开方法，以及 Gerber 压缩包的打板用法。按操作顺序阅读，即可完成软件准备、图纸查看和制板文件提交。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程名称</td>
+<td><code>DSTOUCH_ESP32_V221_P20260921</code></td>
+</tr>
+<tr>
+<td>建议软件版本</td>
+<td>KiCad 10.0.3 或更新的稳定版本，以下操作以 Windows 为例</td>
+</tr>
+<tr>
+<td>工程入口</td>
+<td><code>DSTOUCH_ESP32_V221_P20260921.kicad_pro</code></td>
+</tr>
+<tr>
+<td>制板文件</td>
+<td><code>DSTOUCH_ESP32_V221_P20260921_Gerber.zip</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>首次打开工程时，先启动 KiCad，选择 .kicad_pro 工程文件，再从左侧工程列表打开原理图或 PCB。</strong></p>
+<h2 id="内容导航">内容导航</h2>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#software-download">1 软件下载</a></td>
+<td>下载链接、版本与安装包选择</td>
+</tr>
+<tr>
+<td><a href="#installation">2 软件安装</a></td>
+<td>启动安装包、选择组件及完成安装</td>
+</tr>
+<tr>
+<td><a href="#project-files">3 工程文件介绍</a></td>
+<td>常用工程文件、BOM 物料清单与 libraries 本地库</td>
+</tr>
+<tr>
+<td><a href="#open-project">4 文件打开</a></td>
+<td>选择工程、打开原理图和 PCB</td>
+</tr>
+<tr>
+<td><a href="#gerber">5 Gerber 压缩包使用</a></td>
+<td>导入下单助手进行 PCB 打板</td>
+</tr>
+</tbody>
+</table>
+<p><a id="software-download"></a></p>
+<h2 id="1-软件下载">1 软件下载</h2>
+<p><strong>本工程使用 KiCad 10.0.3 制作，建议使用该版本或更新的稳定版本。</strong></p>
+<p>KiCad 软件包含工程管理器、原理图编辑器、PCB 编辑器及 Gerber 查看器。安装后可按<a href="#open-project">第 4 章</a>的步骤打开本工程。</p>
+<p>KiCad 官方软件下载地址如下，打开后选择对应平台的下载入口。</p>
+<p><a href="https://www.kicad.org/download/">https://www.kicad.org/download/</a></p>
+<ol>
+<li>
+<p>打开上述网页，选择 Windows，下载正式稳定版安装程序（完整版）。如需与本手册的安装界面保持一致，可进入历史稳定版本页面选择 KiCad 10.0.3；不要选择文件名带 <code>rc</code> 的候选版本或调试符号压缩包。</p>
+</li>
+<li>
+<p>根据电脑类型选择安装包。常见 Intel 或 AMD 电脑选择 x86_64；Windows ARM 电脑选择 arm64。下图显示了两个架构的 10.0.3 安装包。</p>
+</li>
+<li>
+<p>下载完成后，按<a href="#installation">第 2 章</a>的图解安装软件。</p>
+</li>
+</ol>
+<p><img alt="KiCad Windows 稳定版下载页面，显示 10.0.3 版本的 arm64 与 x86_64 完整版安装包" src="../hardware/images/figure-01.png"></p>
+<p>图 1  KiCad Windows 稳定版下载页面</p>
+<p>以网页实际列出的版本为准，建议选择 10.0.3 或更新的正式稳定版本。使用新主版本保存工程前，请备份完整目录；新主版本保存的文件可能无法由旧主版本打开，详见 <a href="https://docs.kicad.org/10.0/en/introduction/introduction.html">KiCad 官方版本兼容说明</a>。</p>
+<p><a id="installation"></a></p>
+<h2 id="2-软件安装">2 软件安装</h2>
+<p>本节以 KiCad 10.0.3 的 Windows 安装包为例，按安装向导完成个人安装。</p>
+<h3 id="21-启动安装包">2.1 启动安装包</h3>
+<p>找到已下载的 KiCad 安装包，双击安装程序，进入软件安装。</p>
+<p><img alt="图 2  双击 KiCad 安装包" src="../hardware/images/figure-02.png"></p>
+<p>图 2  双击 KiCad 安装包</p>
+<h3 id="22-进入安装向导">2.2 进入安装向导</h3>
+<p>进入“欢迎使用 KiCad 10.0.3 安装程序”页面后，点击“下一步”。</p>
+<p><img alt="图 3  安装欢迎页面" src="../hardware/images/figure-03.png"></p>
+<p>图 3  安装欢迎页面</p>
+<h3 id="23-选择个人安装">2.3 选择个人安装</h3>
+<p>在“选择用户”页面，一般选择“对于我”，即仅为当前用户安装；确认后点击“下一步”。</p>
+<p><img alt="图 4  选择对于我进行个人安装" src="../hardware/images/figure-04.png"></p>
+<p>图 4  选择对于我进行个人安装</p>
+<p>图中电脑已安装过 KiCad，因此底部出现重装与卸载提示；首次安装时通常不会出现该提示。本图用于说明“对于我”选项，安装过程请以当前电脑的实际提示为准。</p>
+<h3 id="24-勾选安装组件">2.4 勾选安装组件</h3>
+<p>在“选择组件”页面，将组件全部勾选，保留原理图库、封装库和封装 3D 模型等内容，然后点击“下一步”。</p>
+<p><img alt="图 5  全部勾选安装组件" src="../hardware/images/figure-05.png"></p>
+<p>图 5  全部勾选安装组件</p>
+<h3 id="25-选择安装位置">2.5 选择安装位置</h3>
+<p>选择软件的安装位置，可按需要使用默认位置或设置其他路径。确认安装位置后，点击“安装”，开始安装软件。</p>
+<h3 id="26-等待安装完成">2.6 等待安装完成</h3>
+<p>进入安装进度页面后，等待程序复制文件并安装所选组件。安装过程中保持安装程序运行，直至提示安装完成。</p>
+<p><img alt="图 6  正在安装 KiCad 10.0.3" src="../hardware/images/figure-06.png"></p>
+<p>图 6  正在安装 KiCad 10.0.3</p>
+<p>安装完成后，按界面提示结束安装向导，启动 KiCad。随后按<a href="#open-project">第 4 章</a>的步骤打开工程，即可查看原理图和 PCB。</p>
+<p><a id="project-files"></a></p>
+<h2 id="3-工程文件介绍">3 工程文件介绍</h2>
+<p>进入工程文件夹后，可看到 BOM、libraries 文件夹及 KiCad 工程文件。下面介绍常用文件的打开方式，以及物料清单和本地库的用途。</p>
+<p><img alt="图 7  工程目录中的 BOM、libraries 文件夹及 KiCad 工程文件" src="../hardware/images/figure-07.png"></p>
+<p>图 7  工程目录中的 BOM、libraries 文件夹及 KiCad 工程文件</p>
+<h3 id="31-常用工程文件">3.1 常用工程文件</h3>
+<table>
+<thead>
+<tr>
+<th>文件后缀</th>
+<th>文件类型与用途</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.kicad_pro</code></td>
+<td>工程文件，是打开整套 KiCad 工程的入口，保存工程级设置。</td>
+<td>使用 KiCad 工程管理器打开。</td>
+</tr>
+<tr>
+<td><code>.kicad_sch</code></td>
+<td>原理图文件，保存器件符号、引脚连接和网络标签。</td>
+<td>使用 KiCad 原理图编辑器打开。</td>
+</tr>
+<tr>
+<td><code>.kicad_pcb</code></td>
+<td>PCB 文件，保存元件布局、走线、焊盘、板层和板边。</td>
+<td>使用 KiCad PCB 编辑器打开。</td>
+</tr>
+<tr>
+<td><code>_Gerber.zip</code></td>
+<td>PCB 制板输出压缩包，内含板厂加工所需的图层与钻孔等文件。</td>
+<td>打板时导入立创下单助手；<br>本地预览可先解压后用<br>GerbView 查看。</td>
+</tr>
+</tbody>
+</table>
+<p>首次查看工程时，优先打开 .kicad_pro 文件，再从工程管理器进入原理图或 PCB。具体操作见<a href="#open-project">第 4 章</a>。</p>
+<p>Gerber 压缩包的下单用法见<a href="#gerber">第 5 章</a>。</p>
+<h3 id="32-bom-文件夹物料清单">3.2 BOM 文件夹：物料清单</h3>
+<p><code>BOM</code> 文件夹保存本工程的物料清单，用于核对元器件、采购备料及焊接装配。当前清单为：</p>
+<p><a href="../hardware/DSTOUCH_ESP32_V221_P20260921/BOM/DSTOUCH_ESP32-V221-P0921-BOM-260921.csv"><code>DSTOUCH_ESP32-V221-P0921-BOM-260921.csv</code></a></p>
+<p>清单包含序号、数量、位号、元件参数或型号、封装等信息。例如，位号可帮助在原理图和 PCB 中定位器件，数量可用于统计单块电路板的备料需求。可使用 Excel、WPS 表格或文本编辑器打开。</p>
+<p><strong>装配约定：J2 下载调试接口的排针有意不装。</strong>其封装为 <code>PinHeader_1x04_P1.27mm_Vertical</code>，PCB 保留对应焊盘，但不采购、不焊接该排针，因此 BOM 未列入 J2，不属于物料遗漏。</p>
+<p>工程中的 J2 已标记为不装配（DNP），并排除在 BOM 和元件位置文件之外；对应符号与封装仍保留在工程和本地库中。</p>
+<p><strong>采购时需结合原理图、PCB 和器件规格选型。</strong>CSV 提供基础物料信息；还需核对电容的耐压与介质、电阻的精度与功率，以及 J1 接口的完整厂家型号和机械尺寸，不能仅凭容量、阻值或通用名称确定替代器件。</p>
+<p>采购或装配前，应结合原理图和 PCB 核对清单版本、元件型号及封装；修改设计后，也应同步更新 BOM。</p>
+<h3 id="33-libraries-文件夹工程本地库">3.3 libraries 文件夹：工程本地库</h3>
+<p><code>libraries</code> 文件夹保存本工程使用的符号库和封装库，便于随完整工程一起复制和使用。目录内容如下：</p>
+<table>
+<thead>
+<tr>
+<th>文件或文件夹</th>
+<th>内容与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>library.kicad_sym</code></td>
+<td>本工程使用的 7 类原理图符号。</td>
+</tr>
+<tr>
+<td><code>Library.pretty</code></td>
+<td>本工程使用的 7 种自定义封装，包括电阻、电容、接口和 ESP32 模块等封装。</td>
+</tr>
+<tr>
+<td><code>Button_Switch_SMD.pretty</code></td>
+<td>本工程使用的按钮封装。</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>本地库的组成、来源及使用说明。</td>
+</tr>
+</tbody>
+</table>
+<p>工程根目录中的 <code>sym-lib-table</code> 和 <code>fp-lib-table</code> 分别登记符号库和封装库，并通过 <code>${KIPRJMOD}/libraries/...</code> 引用工程内的库文件，其中 <code>${KIPRJMOD}</code> 表示当前工程目录。复制或分享工程时，请一并保留 <code>libraries</code> 文件夹和这两个库表文件，保持相对目录结构不变，再通过 <code>.kicad_pro</code> 打开工程。</p>
+<p>本工程未配置外部 3D 模型，复制工程时无需额外准备 3D 模型文件。详细说明见 <a href="reader.html?doc=hardware%2FDSTOUCH_ESP32_V221_P20260921%2Flibraries%2FREADME.md">libraries/README.md</a>。</p>
+<p><a id="open-project"></a></p>
+<h2 id="4-文件打开">4 文件打开</h2>
+<p>安装完成后，先打开 KiCad 工程管理器，再选择工程文件，即可从左侧列表进入原理图和 PCB。</p>
+<h3 id="41-启动-kicad-软件">4.1 启动 KiCad 软件</h3>
+<p>在桌面找到 KiCad 图标，用鼠标左键双击，运行软件。也可从 Windows 开始菜单启动 KiCad。</p>
+<p><img alt="图 8  双击 KiCad 桌面图标" src="../hardware/images/figure-08.png"></p>
+<p>图 8  双击 KiCad 桌面图标</p>
+<h3 id="42-选择打开工程">4.2 选择“打开工程”</h3>
+<p>进入 KiCad 主界面后，依次点击“文件 → 打开工程…”，进入工程文件选择窗口。也可使用快捷键 Ctrl+O。</p>
+<p><img alt="图 9  在文件菜单中选择打开工程" src="../hardware/images/figure-09.png"></p>
+<p>图 9  在文件菜单中选择打开工程</p>
+<h3 id="43-找到并打开-kicad_pro">4.3 找到并打开 .kicad_pro</h3>
+<p>在弹出的窗口中找到工程所在目录，选中以 .kicad_pro 结尾的工程文件，然后点击“打开”。</p>
+<p><code>DSTOUCH_ESP32_V221_P20260921.kicad_pro</code></p>
+<p><img alt="图 10  选择 .kicad_pro 工程文件并点击打开" src="../hardware/images/figure-10.png"></p>
+<p>图 10  选择 .kicad_pro 工程文件并点击打开</p>
+<p>.kicad_pro 是整套工程的入口，保存工程共用设置，例如设计规则、网络类及输出配置。原理图和 PCB 图形分别保存在同目录的 .kicad_sch 与 .kicad_pcb 文件中。</p>
+<p>打开时保持整个工程目录完整；需要修改时，先复制完整目录作为工作副本。若 Windows 已关联 KiCad，也可直接双击 .kicad_pro 文件打开工程。</p>
+<h3 id="44-查看左侧工程文件列表">4.4 查看左侧工程文件列表</h3>
+<p>工程打开后，KiCad 左侧“工程文件”区域会显示工程目录及相关文件。双击对应的文件条目，即可打开原理图或 PCB。</p>
+<p><img alt="图 11  工程管理器左侧显示原理图和 PCB 文件" src="../hardware/images/figure-11.png"></p>
+<p>图 11  工程管理器左侧显示原理图和 PCB 文件</p>
+<p>图 10、图 11 示意工程文件的选择与打开入口。图中已解压的 Gerber 文件夹不是打开工程的必需项；项目目录以图 7 为准，包含 BOM、libraries 和 Gerber 压缩包。</p>
+<p><strong>打开原理图：在左侧列表中双击下面的 .kicad_sch 文件。</strong></p>
+<p><code>DSTOUCH_ESP32_V221_P20260921.kicad_sch</code></p>
+<p><strong>打开 PCB：在左侧列表中双击下面的 .kicad_pcb 文件。</strong></p>
+<p><code>DSTOUCH_ESP32_V221_P20260921.kicad_pcb</code></p>
+<p>也可点击右侧“原理图编辑器”或“PCB 编辑器”图标。</p>
+<h3 id="45-查看原理图">4.5 查看原理图</h3>
+<p>原理图显示器件符号、编号、引脚连接及网络标签，可查看主控、电源、接口和按键电路。滚轮可缩放；选中器件后按 E 可查看属性。</p>
+<p><img alt="图 12  打开后的原理图编辑器" src="../hardware/images/figure-12.png"></p>
+<p>图 12  打开后的原理图编辑器</p>
+<p>图 12 为操作示意截图，J2 按第 3.2 节和工程文件中的 DNP 标记不装配。</p>
+<h3 id="46-查看-pcb">4.6 查看 PCB</h3>
+<p>PCB 显示封装、焊盘、走线、过孔、铜区及板边。在右侧“外观”面板切换图层；使用“查看 → 3D 查看器”可查看板体、焊盘等立体外观。本工程未配置元件 3D 模型，因此不会显示完整的元件立体外形；如需查看元件外形，需另行获取并关联对应模型。</p>
+<p><img alt="图 13  打开后的 PCB 编辑器" src="../hardware/images/figure-13.png"></p>
+<p>图 13  打开后的 PCB 编辑器</p>
+<p><a id="gerber"></a></p>
+<h2 id="5-gerber-文件压缩包使用">5 GERBER 文件压缩包使用</h2>
+<p><strong>Gerber 压缩包用于 PCB 实物打板。确认制造文件版本后，可直接将压缩包导入嘉立创下单助手（立创下单助手），按解析结果填写制板参数并提交订单。</strong></p>
+<p><code>DSTOUCH_ESP32_V221_P20260921_Gerber.zip</code></p>
+<h3 id="51-导入压缩包">5.1 导入压缩包</h3>
+<ol>
+<li>
+<p>启动立创下单助手并登录账号，进入 PCB“计价 / 下单”入口。</p>
+</li>
+<li>
+<p>上传本工程的 _Gerber.zip 压缩包，等待系统解析。用于下单时直接上传 ZIP 即可，无需先解压或转换成其他设计格式。</p>
+</li>
+</ol>
+<h3 id="52-确认文件和制板参数">5.2 确认文件和制板参数</h3>
+<ol start="3">
+<li>
+<p>查看系统解析出的电路板预览，核对板框、铜层、丝印及钻孔的位置，确认各层对齐、板形正确。</p>
+</li>
+<li>
+<p>核对识别的板尺寸和层数，再按实际需要选择数量、板厚及其他工艺。本工程 PCB 设置为双层板、板厚 <strong>1 mm</strong>，外形约 23 × 35 mm。请在下单页面明确选择 <strong>1 mm 板厚</strong>，不要仅依赖平台的默认值；下单参数仍需与最终确认的制造文件及制板要求一致。</p>
+</li>
+</ol>
+<h3 id="53-提交订单进行打板">5.3 提交订单进行打板</h3>
+<ol start="5">
+<li>确认文件预览与制板参数后，按下单助手提示提交订单、完成审核及付款流程，由板厂安排 PCB 实物生产。</li>
+</ol>
+</template>
+
+<template data-document-path="hardware/DSTOUCH_ESP32_V221_P20260921/libraries/README.md" data-document-title="工程本地库">
+<h1 id="工程本地库">工程本地库</h1>
+<p>本工程使用 KiCad 10.0.3 制作，建议使用该版本或更新的稳定版本打开工程目录中的 .kicad_pro 文件。项目库表使用 ${KIPRJMOD}，复制工程时请保留 libraries、fp-lib-table 和 sym-lib-table。</p>
+<table>
+<thead>
+<tr>
+<th>库名称</th>
+<th>项目内位置</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Library</td>
+<td>Library.pretty</td>
+<td>本工程使用的 7 种自定义封装</td>
+</tr>
+<tr>
+<td>Button_Switch_SMD</td>
+<td>Button_Switch_SMD.pretty</td>
+<td>本工程使用的按钮封装</td>
+</tr>
+<tr>
+<td>library</td>
+<td>library.kicad_sym</td>
+<td>本工程使用的 7 类符号</td>
+</tr>
+</tbody>
+</table>
+<p>符号与自定义封装来自本项目原工程库。按钮封装 <code>Button_Switch_SMD.pretty/SW_SPST_TS-1088-xR020.kicad_mod</code> 来自 KiCad 社区的 <a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/10.0.3/Button_Switch_SMD.pretty/SW_SPST_TS-1088-xR020.kicad_mod">kicad-footprints 10.0.3</a>。本工程移除了该封装的外部 3D 模型引用。</p>
+<p>该按钮封装沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC-BY-SA-4.0</a> 及 KiCad 的设计例外。使用该封装设计电路板时，可为板卡设计选择单独的许可证。重新分发封装库时，保留<a href="../hardware/DSTOUCH_ESP32_V221_P20260921/libraries/kicad_footprints_license.txt">随附的 KiCad 库许可及例外原文</a>。</p>
+<p>J2 对应的 <code>PinHeader_1x04_P1.27mm_Vertical</code> 排针有意不装，工程中已标记为不装配并排除在 BOM 和元件位置文件之外。PCB 焊盘、原理图符号和本地封装定义均保留；不装配设置仅作用于本工程中的 J2，不改变库内通用定义。</p>
+<p>本工程不配置外部 3D 模型。PCB 和本地封装库均无 model 引用，复制工程无需准备 3D 模型文件。</p>
+</template>
+
+<template data-document-path="docs/README.md" data-document-title="文档中心">
+<h1 id="文档中心">文档中心</h1>
+<p>根据当前要完成的事情选择文档，无需按编号依次阅读。已烧录的模块可直接开始配网和连接 DSWave。</p>
+<p>本项目编写的使用手册、公开网络协议说明和原创说明图采用 CC-BY-4.0，详见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+<p>二次开发支持通过 SCPI 远程控制设备和读取参数，不包含原始波形接收保存、解析和显示。需要查看波形时使用 DSWave，操作见快速开始。</p>
+<h2 id="按需查阅">按需查阅</h2>
+<div class="diagram-scroll"><pre class="mermaid">flowchart TD
+    goal{你要做什么？}
+    goal --&gt;|连接 DSWave| quick[快速开始]
+    goal --&gt;|烧录现成 BIN 或自行编译| flash[开发环境、接线、烧录与调试]
+    goal --&gt;|自行开发客户端| access[开发接入导航]
+</pre></div>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>对应文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用 DSWave</td>
+<td><a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a></td>
+</tr>
+<tr>
+<td>烧录现成 BIN，无需安装 ESP-IDF</td>
+<td><a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md">预编译固件说明</a>；<a href="reader.html?doc=docs%2F02_build_and_flash.md#prebuilt-firmware">完整烧录流程</a></td>
+</tr>
+<tr>
+<td>修改源码，自行构建和烧录</td>
+<td><a href="reader.html?doc=docs%2F02_build_and_flash.md#source-build">开发环境与源码构建</a>，随后在同篇文档完成接线与烧录</td>
+</tr>
+<tr>
+<td>自行开发客户端，通过网络控制模块</td>
+<td><a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">开发接入导航</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="文档清单">文档清单</h2>
+<ul>
+<li><a href="reader.html?doc=docs%2F01_quick_start.md">01_quick_start.md</a>：安装、配网、连接 DSWave，以及同步和非同步波形传输。</li>
+<li><a href="reader.html?doc=docs%2F02_build_and_flash.md">02_build_and_flash.md</a>：现成 BIN 与源码构建两条路线，以及共用的接线、供电、下载模式、复位、串口调试和配置清除说明。</li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2FREADME.md">protocols/README.md</a>：客户端接入路线、协议分工和当前可用范围。</li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a></li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F02_network_protocol.md">网络报文</a></li>
+<li><a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md">SCPI 命令</a></li>
+</ul>
+<p>配网、连接或传输失败时，查看快速开始中的故障处理；构建、接线和烧录问题查看<a href="reader.html?doc=docs%2F02_build_and_flash.md#troubleshooting">问题速查</a>。</p>
+</template>
+
+<template data-document-path="examples/README.md" data-document-title="预编译固件与二次开发示例">
+<h1 id="预编译固件与二次开发示例">预编译固件与二次开发示例</h1>
+<p>本目录提供无线扩展模块预编译固件入口，以及通过公开网络接口控制璞石示波器（DSTouch）的两类二次开发示例。</p>
+<p>本项目编写的示例代码采用 Apache-2.0，配套使用说明采用 CC-BY-4.0。预编译固件的许可范围见<a href="reader.html?doc=LICENSES%2FREADME.md">项目许可说明</a>。</p>
+<h2 id="直接烧录模块固件">直接烧录模块固件</h2>
+<p>无线扩展模块的合并 BIN 与说明见 <a href="reader.html?doc=examples%2F01_prebuilt_firmware%2FREADME.md"><code>01_prebuilt_firmware/</code></a>。接线、烧录和复位运行统一按<a href="reader.html?doc=docs%2F02_build_and_flash.md#prebuilt-firmware">完整烧录流程</a>操作；已烧录模块直接阅读<a href="reader.html?doc=docs%2F01_quick_start.md">快速开始</a>。</p>
+<h2 id="二次开发示例">二次开发示例</h2>
+<p>两个示例适用于模块固件 <strong><code>1.0.0</code></strong> 和 <strong>DS4T252</strong>，通过公开 Wi-Fi 接口控制仪器和读取参数。无线模块也支持 <strong>DS4T1012</strong>；如需自行开发该型号的客户端，应按<a href="reader.html?doc=docs%2Fprotocols%2F03_scpi.md#41-%E6%8C%89%E5%9E%8B%E5%8F%B7%E9%80%89%E6%8B%A9%E6%A1%A3%E4%BD%8D">对应型号的参数档位</a>调整设置与输入校验。示例会确认收到的下行分片并丢弃波形负载，不保存、解析或显示完整波形；查看波形请使用 DSWave。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>目标</th>
+<th>示例范围</th>
+<th>使用入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02</td>
+<td>制作硬件控制器</td>
+<td>ESP32-S3 外接六键控制采集、停止、时基循环、CH1 Invert、垂直档位和探头比率循环；BOOT 长按退出</td>
+<td><a href="reader.html?doc=examples%2F02_physical_controller%2FREADME.md">无线按键演示</a></td>
+</tr>
+<tr>
+<td>03</td>
+<td>开发自己的控制程序</td>
+<td>通过命令行发现连接、发送 SCPI、读取参数；将命令写入文件连续执行任务</td>
+<td><a href="reader.html?doc=examples%2F03_network_client%2FREADME.md">命令行远程控制示例</a></td>
+</tr>
+</tbody>
+</table>
+<p>需要实时控制时，应先进入同步模式，规则见<a href="reader.html?doc=docs%2Fprotocols%2F01_connection_and_modes.md">连接与模式</a>。命令行示例建议先逐条操作，再把已确认的命令写入任务文件重复执行。</p>
+<p>首次使用时，按各自说明核对设备实际状态；命令发送成功和参数读回不能代替仪器执行结果。</p>
+<p>发布示例时只包含源码、默认配置、命令文件和说明。本地 Wi-Fi 配置、<code>build/</code>、<code>sdkconfig</code>、<code>sdkconfig.old</code>、个人 IDE 设置及缓存不应进入发布包；Git 忽略规则不会自动排除直接压缩工作目录时的这些文件。</p>
+<p>需要修改模块固件时，使用 <a href="reader.html?doc=firmware%2FREADME.md"><code>firmware/</code></a> 中的工程，按<a href="reader.html?doc=docs%2F02_build_and_flash.md#source-build">开发环境与源码构建</a>开始操作。</p>
+</template>
+
+<template data-document-path="LICENSES/README.md" data-document-title="璞石示波器（DSTouch）无线扩展项目许可说明">
+<h1 id="璞石示波器dstouch无线扩展项目许可说明">璞石示波器（DSTouch）无线扩展项目许可说明</h1>
+<h2 id="固件与示例代码">固件与示例代码</h2>
+<p><code>firmware/</code> 中本项目编写的 ESP32-C5 无线扩展固件代码，以及 <code>examples/</code> 中本项目编写的 ESP32-S3 按键控制器、Python 网络客户端及配套命令示例，采用 <a href="../LICENSES/Apache-2.0.txt">Apache-2.0</a>。预编译固件中的项目自有代码适用相同许可，第三方组件的版权声明和许可原文见<a href="../LICENSES/firmware_1.0.0_third_party.txt">固件 1.0.0 第三方许可</a>。</p>
+<h2 id="无线扩展硬件">无线扩展硬件</h2>
+<p><code>hardware/</code> 中本项目原创的无线扩展板设计，包括 KiCad 原理图、PCB、自定义符号与封装、BOM 和相应的 Gerber 制造资料，采用 <a href="../LICENSES/CERN-OHL-W-2.0.txt">CERN-OHL-W-2.0</a>。随工程分发的 KiCad 按钮封装适用下方列出的第三方许可。</p>
+<h2 id="协议说明与文档">协议说明与文档</h2>
+<p>本项目编写的公开网络协议说明、使用手册、各目录 README 及原创说明图，采用 <a href="../LICENSES/CC-BY-4.0.txt">CC-BY-4.0</a>。离线阅读页收录的这些内容适用相同许可。</p>
+<h2 id="第三方材料与商标">第三方材料与商标</h2>
+<ul>
+<li>硬件工程使用的 KiCad 按钮封装采用带 KiCad 设计例外的 CC-BY-SA-4.0。具体文件、来源、修改及许可见<a href="reader.html?doc=hardware%2FDSTOUCH_ESP32_V221_P20260921%2Flibraries%2FREADME.md">工程本地库说明</a>。</li>
+<li>离线阅读器随附的 Mermaid 使用 <a href="../web/html_assets/mermaid.LICENSE">MIT 许可证</a>。</li>
+</ul>
+<p>其他第三方材料沿用各自的许可。上述许可不授予 DreamSourceLab 名称或标识的商标权。</p>
+</template>
+
+<template data-document-path="LICENSE" data-document-title="Apache License 2.0">
+<h1 id="apache-license-20">Apache License 2.0</h1>
+<pre><code class="language-text">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</code></pre>
+</template>
+  <!-- END GENERATED DOCUMENTS -->
+  <script>
+    (() => {
+      "use strict";
+      const documentTemplates = Array.from(document.querySelectorAll("template[data-document-path]"));
+      const documentSelect = document.getElementById("document-select");
+      const documentBody = document.getElementById("document-body");
+      const tocLinks = document.getElementById("toc-links");
+      const requestedPath = new URLSearchParams(window.location.search).get("doc") || "README.md";
+      const selectedTemplate = documentTemplates.find((template) => template.dataset.documentPath === requestedPath);
+
+      for (const template of documentTemplates) {
+        const option = document.createElement("option");
+        option.value = template.dataset.documentPath;
+        option.textContent = template.dataset.documentTitle;
+        documentSelect.append(option);
+      }
+      if (!selectedTemplate) {
+        document.title = "未找到文档 · 璞石示波器（DSTouch）无线扩展";
+        document.getElementById("reader-sidebar").hidden = true;
+        documentBody.hidden = true;
+        document.getElementById("reader-error").hidden = false;
+        document.getElementById("source-caption").textContent = "请选择项目指南中已有的文档。";
+        return;
+      }
+      documentSelect.value = requestedPath;
+      const documentTitle = selectedTemplate.dataset.documentTitle;
+      document.title = documentTitle.startsWith("璞石示波器（DSTouch）")
+        ? `${documentTitle} · 图文手册`
+        : `${documentTitle} · 璞石示波器（DSTouch）无线扩展`;
+      document.getElementById("document-location").textContent = requestedPath;
+      document.getElementById("source-caption").textContent = `正文来源：${requestedPath}`;
+      documentBody.replaceChildren(selectedTemplate.content.cloneNode(true));
+      documentSelect.addEventListener("change", () => {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.search = new URLSearchParams({ doc: documentSelect.value }).toString();
+        nextUrl.hash = "";
+        window.location.assign(nextUrl.href);
+      });
+
+      for (const table of documentBody.querySelectorAll("table")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-scroll";
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("aria-label", "文档表格，可横向滚动查看完整内容");
+        table.before(wrapper);
+        wrapper.append(table);
+      }
+      for (const heading of documentBody.querySelectorAll("h2[id], h3[id]")) {
+        const link = document.createElement("a");
+        link.href = `#${encodeURIComponent(heading.id)}`;
+        link.textContent = heading.textContent;
+        link.dataset.level = heading.tagName.slice(1);
+        tocLinks.append(link);
+      }
+      const documentToc = document.getElementById("document-toc");
+      documentToc.hidden = !tocLinks.children.length;
+      if (window.matchMedia("(max-width:760px)").matches) documentToc.open = false;
+
+      function scrollToRequestedSection() {
+        let fragment;
+        try { fragment = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+        const target = fragment ? document.getElementById(fragment) : null;
+        if (target) target.scrollIntoView({ block: "start" });
+        for (const link of tocLinks.children) {
+          if (link.hash === window.location.hash) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
+      window.addEventListener("hashchange", scrollToRequestedSection);
+      if (document.readyState === "complete") scrollToRequestedSection();
+      else window.addEventListener("load", scrollToRequestedSection, { once: true });
+
+      const diagrams = Array.from(documentBody.querySelectorAll(".mermaid"));
+      if (diagrams.length) {
+        const diagramScript = document.createElement("script");
+        diagramScript.src = "html_assets/mermaid.min.js";
+        function showDiagramError() {
+          const message = document.createElement("p");
+          message.className = "diagram-note";
+          message.textContent = "流程图未能显示，请保留完整项目目录后重新打开。本页文字与表格仍可阅读。";
+          diagrams[0].parentElement.before(message);
+        }
+        diagramScript.addEventListener("load", async () => {
+          try {
+            window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral", fontFamily: '"Microsoft YaHei", "Segoe UI", sans-serif' });
+            await window.mermaid.run({ nodes: diagrams });
+            scrollToRequestedSection();
+          } catch { showDiagramError(); }
+        });
+        diagramScript.addEventListener("error", showDiagramError, { once: true });
+        document.head.append(diagramScript);
+      }
+    })();
+  </script>
+</body>
+</html>

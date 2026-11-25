@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc"><title id="title">首次使用流程</title><desc id="desc">从已烧录和测试的模块开始，安装、配网、连接 DSWave，再采集上传并查看波形。按两行从左向右阅读。</desc><rect width="1000" height="420" fill="#f8fafc"/><g font-family="Microsoft YaHei, sans-serif"><text x="40" y="48" font-size="26" fill="#0f172a">首次使用：从模块安装到波形显示</text>
+<rect x='40' y='85' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='175' y='144' text-anchor='middle' font-size='24' fill='#0c4a6e'>1. 安装模块</text>
+<text x='324' y='144' font-size='28' fill='#0284c7'>→</text>
+<rect x='365' y='85' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='500' y='144' text-anchor='middle' font-size='24' fill='#0c4a6e'>2. 连接 Wi-Fi</text>
+<text x='649' y='144' font-size='28' fill='#0284c7'>→</text>
+<rect x='690' y='85' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='825' y='144' text-anchor='middle' font-size='24' fill='#0c4a6e'>3. DSWave 连接</text>
+<rect x='40' y='240' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='175' y='299' text-anchor='middle' font-size='24' fill='#0c4a6e'>4. 设置并采集</text>
+<text x='324' y='299' font-size='28' fill='#0284c7'>→</text>
+<rect x='365' y='240' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='500' y='299' text-anchor='middle' font-size='24' fill='#0c4a6e'>5. 停止并上传</text>
+<text x='649' y='299' font-size='28' fill='#0284c7'>→</text>
+<rect x='690' y='240' width='270' height='100' rx='12' fill='#e0f2fe' stroke='#0284c7'/><text x='825' y='299' text-anchor='middle' font-size='24' fill='#0c4a6e'>6. 查看波形</text>
+<text x="40" y="392" font-size="19" fill="#475569">先完成非同步上传，再按教程体验 DSWave 控制的同步采集。</text></g></svg>

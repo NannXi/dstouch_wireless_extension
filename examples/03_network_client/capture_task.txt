@@ -1,0 +1,26 @@
+# 通用命令文件示例。运行前在设备上核对输入信号、量程、倍率和触发设置。
+# --host 指定模块 IP；本文件不保存设备地址。参数值按实际测量任务修改。
+sync
+wait 0.2
+
+# 开启 CH1；SCPI 通道 0 对应 CH1。
+ch1.enabled on
+expect ch1.enabled 1
+
+# 100 us/div：10 格总时间 1 ms = 1,000,000,000 ps。
+timebase 100us
+expect time_base_ps 1000000000
+
+# 20 kSa；触发采样点设为深度的一半。
+depth 20k
+expect depth 20000
+trigger.position 10000
+expect trigger.position 10000
+
+# 当前量程、倍率、触发模式和触发源等未在此文件修改。
+params
+run
+wait 1
+stop
+wait 1
+local

@@ -1,0 +1,7 @@
+sync
+wait 0.5
+timebase 1ms
+ch1.scale 2V
+ch2.scale 2V
+ch1.ratio 1x
+ch2.ratio 1x
